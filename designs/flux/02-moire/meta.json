@@ -1,0 +1,57 @@
+{
+  "id": "02",
+  "name": "MOIRÉ",
+  "frame": "The panel as two radio stations slightly out of tune",
+  "read": "it shimmers and moves when I walk past",
+  "size_mm": [
+    240,
+    240
+  ],
+  "wall": "#b7b4ae",
+  "plates": {
+    "ground": {
+      "place": [
+        0,
+        0,
+        0
+      ],
+      "keyholes": [
+        [
+          -60,
+          40
+        ],
+        [
+          60,
+          40
+        ]
+      ]
+    }
+  },
+  "parts": [
+    {
+      "name": "ground",
+      "plate": "ground",
+      "color": "#F1EFEA",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory White",
+      "ams": 1
+    },
+    {
+      "name": "lines",
+      "plate": "ground",
+      "color": "#1E1E1E",
+      "finish": "matte",
+      "filament": "PLA Matte Charcoal / Black",
+      "ams": 2
+    }
+  ],
+  "print": {
+    "orientation": "face up, as exported",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "5 / 4 (the black rings are the top 0.8 mm of the ground)",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "colour_changes": "1 per layer over 4 layers only (black rings)"
+  }
+}

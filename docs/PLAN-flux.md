@@ -27,7 +27,7 @@ without supports and hang flush on Ø4 screws in printed keyholes.
 - [x] T5 `tools/flux/check.py` + `tests/flux/test_checks.py` (each check fails on its broken sample)
 - [x] T6 `tools/flux/build.py` + `render_blender.py` (wall, raking light, light-switch scale cue)
 - [x] T7 Design 01 STREAM end-to-end (check fails first → build → check passes → render)
-- [ ] T8 Design 02 MOIRÉ
+- [x] T8 Design 02 MOIRÉ
 - [ ] T9 Design 03 RIPPLE
 - [ ] T10 Design 04 SUNRISE
 - [ ] T11 Design 05 HALFTONE

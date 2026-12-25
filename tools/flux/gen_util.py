@@ -78,3 +78,35 @@ def scad_value(name, v):
 
 def write(path: Path, gen: str, body: str):
     Path(path).write_text(HEADER.format(gen=gen) + body)
+
+
+def superset_regions(field, x0, y0, step, thresholds, clip=None, min_feat=1.0, min_gap=0.8):
+    """Regions {field >= t} for increasing thresholds, as shapely geometry.
+
+    Each region is opened (drops features < min_feat) and closed (fills gaps <
+    min_gap), clipped, and forced inside the previous one so terraces nest
+    (every upper terrace sits on the one below: no overhangs).
+    field[j, i] is sampled at (x0 + i*step, y0 + j*step).
+    """
+    from skimage import measure
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    pad = np.pad(field, 1, constant_values=field.min() - 1.0)
+    out, prev = [], clip
+    for t in thresholds:
+        geom = Polygon()
+        for c in measure.find_contours(pad, t):
+            if len(c) < 4:
+                continue
+            pts = np.stack([x0 + (c[:, 1] - 1) * step, y0 + (c[:, 0] - 1) * step], 1)
+            pg = Polygon(pts).buffer(0)
+            geom = geom.symmetric_difference(pg)
+        r = min_feat / 2
+        g = geom.buffer(-r).buffer(r)
+        g = g.buffer(min_gap / 2).buffer(-min_gap / 2)
+        if prev is not None:
+            g = g.intersection(prev)
+        g = g.buffer(-r).buffer(r)
+        out.append(g)
+        prev = g
+    return out

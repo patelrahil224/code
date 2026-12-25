@@ -260,6 +260,15 @@ def check_design(d: Path, meta: dict) -> list[str]:
                 bad(k, "declared bridge span", f"{span:.1f} mm", f"{C['BRIDGE_MAX']:.0f} mm")
             allowed |= (cen[:, 0] >= x0) & (cen[:, 0] <= x1) & (cen[:, 1] >= y0) & (cen[:, 1] <= y1) & (cen[:, 2] <= zt)
         viol = down & ~allowed
+        # a down-facing face with material within 0.2 mm below is a seam void between two
+        # touching colour bodies (float rounding), not an overhang: probe below it
+        seen = {}
+        for i in np.where(viol)[0]:
+            key = tuple(np.round(cen[i] / 0.5).astype(int))
+            if key not in seen:
+                seen[key] = solid_at(u, cen[i, 0], cen[i, 1], cen[i, 2] - 0.2, s=0.1)
+            if seen[key]:
+                viol[i] = False
         if area[viol].sum() > 0.5:
             i = np.argmax(np.where(viol, area, 0))
             ang = 90 - math.degrees(math.asin(min(1, -n[i, 2])))

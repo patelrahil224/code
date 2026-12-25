@@ -1,23 +1,160 @@
 {
   "attributes": {
-    "outline": ["square", "circle", "portrait rectangle", "landscape rectangle", "polyptych", "hexagon", "arch", "organic pebble"],
-    "rule": ["flow field", "wave interference", "radial grating", "nested offsets", "tone sampling", "lattice weave", "layered bands", "height field", "image pair"],
-    "relief": ["ridges", "terraces up", "stepped recess", "pins", "fins", "prisms", "grille over ground", "interlaced"],
-    "colour": ["monochrome + accent", "two-tone contrast", "tonal gradient", "complementary pair", "warm earth multi", "cool tonal"],
-    "composition": ["all-over field", "centred radial", "horizon band", "asymmetric focal", "sequence across panels", "symmetric axial"],
-    "style": ["Swiss minimal", "Op art", "mid-century modern", "Japanese/Scandi calm", "hard-edge", "parametricism", "Bauhaus textile", "Art deco / postmodern"],
-    "viewer effect": ["raking shadow", "parallax moiré", "image flip", "tonal read at distance", "depth illusion"]
+    "outline": [
+      "square",
+      "circle",
+      "portrait rectangle",
+      "landscape rectangle",
+      "polyptych",
+      "hexagon",
+      "arch",
+      "organic pebble"
+    ],
+    "rule": [
+      "flow field",
+      "wave interference",
+      "ring grating",
+      "nested offsets",
+      "tone sampling",
+      "lattice weave",
+      "layered bands",
+      "height field",
+      "image pair"
+    ],
+    "relief": [
+      "ridges",
+      "terraces up",
+      "stepped recess",
+      "pins",
+      "fins",
+      "prisms",
+      "grille over ground",
+      "interlaced"
+    ],
+    "colour": [
+      "monochrome + accent",
+      "two-tone contrast",
+      "tonal gradient",
+      "complementary pair",
+      "warm earth multi",
+      "cool tonal"
+    ],
+    "composition": [
+      "all-over field",
+      "centred radial",
+      "horizon band",
+      "asymmetric focal",
+      "sequence across panels",
+      "symmetric axial"
+    ],
+    "style": [
+      "Swiss minimal",
+      "Op art",
+      "mid-century modern",
+      "Japanese/Scandi calm",
+      "hard-edge",
+      "parametricism",
+      "Bauhaus textile",
+      "Art deco / postmodern"
+    ],
+    "viewer effect": [
+      "raking shadow",
+      "parallax moiré",
+      "image flip",
+      "tonal read at distance",
+      "depth illusion"
+    ]
   },
   "designs": {
-    "01-stream":   ["square", "flow field", "ridges", "monochrome + accent", "all-over field", "Swiss minimal", "raking shadow"],
-    "02-moire":    ["circle", "radial grating", "grille over ground", "two-tone contrast", "centred radial", "Op art", "parallax moiré"],
-    "03-ripple":   ["organic pebble", "wave interference", "terraces up", "cool tonal", "asymmetric focal", "Japanese/Scandi calm", "raking shadow"],
-    "04-sunrise":  ["polyptych", "nested offsets", "terraces up", "warm earth multi", "sequence across panels", "mid-century modern", "raking shadow"],
-    "05-halftone": ["portrait rectangle", "tone sampling", "pins", "complementary pair", "horizon band", "Swiss minimal", "tonal read at distance"],
-    "06-weave":    ["hexagon", "lattice weave", "interlaced", "warm earth multi", "all-over field", "Bauhaus textile", "raking shadow"],
-    "07-strata":   ["polyptych", "layered bands", "terraces up", "tonal gradient", "horizon band", "hard-edge", "depth illusion"],
-    "08-portal":   ["arch", "nested offsets", "stepped recess", "tonal gradient", "symmetric axial", "Art deco / postmodern", "depth illusion"],
-    "09-twoface":  ["square", "image pair", "prisms", "complementary pair", "symmetric axial", "Op art", "image flip"],
-    "10-fin":      ["landscape rectangle", "height field", "fins", "two-tone contrast", "asymmetric focal", "parametricism", "raking shadow"]
+    "01-stream": [
+      "square",
+      "flow field",
+      "ridges",
+      "monochrome + accent",
+      "all-over field",
+      "Swiss minimal",
+      "raking shadow"
+    ],
+    "02-moire": [
+      "circle",
+      "ring grating",
+      "fins",
+      "two-tone contrast",
+      "centred radial",
+      "Op art",
+      "parallax moiré"
+    ],
+    "03-ripple": [
+      "organic pebble",
+      "wave interference",
+      "terraces up",
+      "cool tonal",
+      "asymmetric focal",
+      "Japanese/Scandi calm",
+      "raking shadow"
+    ],
+    "04-sunrise": [
+      "polyptych",
+      "nested offsets",
+      "terraces up",
+      "warm earth multi",
+      "sequence across panels",
+      "mid-century modern",
+      "raking shadow"
+    ],
+    "05-halftone": [
+      "portrait rectangle",
+      "tone sampling",
+      "pins",
+      "complementary pair",
+      "horizon band",
+      "Swiss minimal",
+      "tonal read at distance"
+    ],
+    "06-weave": [
+      "hexagon",
+      "lattice weave",
+      "interlaced",
+      "warm earth multi",
+      "all-over field",
+      "Bauhaus textile",
+      "raking shadow"
+    ],
+    "07-strata": [
+      "polyptych",
+      "layered bands",
+      "terraces up",
+      "tonal gradient",
+      "horizon band",
+      "hard-edge",
+      "depth illusion"
+    ],
+    "08-portal": [
+      "arch",
+      "nested offsets",
+      "stepped recess",
+      "tonal gradient",
+      "symmetric axial",
+      "Art deco / postmodern",
+      "depth illusion"
+    ],
+    "09-twoface": [
+      "square",
+      "image pair",
+      "prisms",
+      "complementary pair",
+      "symmetric axial",
+      "Op art",
+      "image flip"
+    ],
+    "10-fin": [
+      "landscape rectangle",
+      "height field",
+      "fins",
+      "two-tone contrast",
+      "asymmetric focal",
+      "parametricism",
+      "raking shadow"
+    ]
   }
 }

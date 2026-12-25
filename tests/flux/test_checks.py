@@ -63,6 +63,8 @@ CASES = [
      GOOD_META, "min gap"),
     ("overhang", {"base": GOOD_BASE + " translate([-30,-30,9]) cylinder(d=4,h=4); translate([-40,-40,13]) cube([20,20,2]);"},
      GOOD_META, "overhang"),
+    ("overhang over a 0.5 mm gap", {"base": GOOD_BASE + " translate([-30,-30,9]) cylinder(d=4,h=0.6); translate([-40,-40,9.5]) cube([20,20,2]);"},
+     GOOD_META, "overhang"),
     ("back not flat", {"base": "with_keyholes([[-60,20],[60,20]]) translate([-100,-70,0]) difference(){cube([200,140,9]); translate([10,10,-1]) cube([180,120,4]);}"},
      GOOD_META, "flat back contact"),
     ("off-centre single keyhole", {"base": "with_keyholes([[-60,20]]) translate([-80,-70,0]) cube([160,140,9]);"},
