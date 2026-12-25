@@ -1,0 +1,109 @@
+{
+ "lib": {
+  "puck15_d": 55.9,
+  "puck15_t": 5.5,
+  "puck25_d": 55.4,
+  "puck25_t": 4.5,
+  "pocket_d": 56.2,
+  "pocket_depth": 3.5,
+  "rib_id": 55.3,
+  "boss_r": 30,
+  "boss_h": 3.7,
+  "flange_r": 38,
+  "head_t": 9.7,
+  "cable_d": 4,
+  "r_sweep": 98,
+  "phone_t": 11.4,
+  "cam_r": 30.5,
+  "cam_depth": 4.5,
+  "desk_clr": 3,
+  "phone_g": 270,
+  "puck_g": 50,
+  "recline_min": 15,
+  "recline_max": 25,
+  "min_tip": 15,
+  "tap_n": 1,
+  "pin_x": 31,
+  "pin_d": 6
+ },
+ "head": [
+  0,
+  0,
+  102,
+  18
+ ],
+ "cable": [
+  [
+   0,
+   -8.86608,
+   70.1825
+  ],
+  [
+   0,
+   -12.0751,
+   59.6591
+  ],
+  [
+   0,
+   -6.91535,
+   54.8282
+  ],
+  [
+   0,
+   5.44839,
+   50.811
+  ],
+  [
+   0,
+   5.44839,
+   43
+  ],
+  [
+   0,
+   5.44839,
+   3.2
+  ],
+  [
+   0,
+   61.064,
+   3.2
+  ]
+ ],
+ "ballast": [],
+ "parts": {
+  "ring": {
+   "print_bbox": [
+    184.0,
+    168.8,
+    15.0
+   ],
+   "volume_cm3": 123.87,
+   "mass_g": 113.6,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -104.6182695623997,
+    -16.51971558559286
+   ]
+  },
+  "horizon": {
+   "print_bbox": [
+    204.0,
+    78.0,
+    40.0
+   ],
+   "volume_cm3": 577.13,
+   "mass_g": 254.4,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -10.0640287399292,
+    -0.0
+   ]
+  }
+ },
+ "plates": [
+  "eclipse-ring.3mf",
+  "eclipse-horizon.3mf"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "eclipse",
+ "title": "ECLIPSE",
+ "frame": "The stand as a sunset",
+ "one_second_read": "a sun setting behind the phone",
+ "analogy": "Total eclipse at the horizon: sun = gold ring, moon = the phone, horizon = ink block, corona = the rim left visible around the phone",
+ "rule": "Concentric circles and one chord: ring, hub and puck share one centre; the horizon chord cuts the ring 0.65 R below it; spokes on the ring's thirds",
+ "discipline": "Art Deco sunburst geometry cut back to Japanese ma; TRIZ 7 nesting",
+ "parts": [
+  {"name": "ring", "colour": {"name": "warm gold", "hex": "#D9A441"}, "material": "PETG",
+   "print_rotate": [-72, 0, 0], "infill": 20, "plate": "ring",
+   "note": "Lies flat, back down; the puck pocket faces up."},
+  {"name": "horizon", "colour": {"name": "deep ink", "hex": "#1F2A44"}, "material": "PETG",
+   "print_rotate": [0, 0, 0], "infill": 25, "plate": "horizon",
+   "note": "Stands on its base; slots and cable hole open at the top."}
+ ],
+ "process": {"layer_height": 0.2, "walls": 4, "top_bottom_layers": 5, "supports": "none", "brim": "none"},
+ "bridges": [
+  {"part": "horizon", "box": [-4.5, 4.5, 0, 120, 4.0, 7.5], "why": "roof of the cable groove under the block, 7 mm span"}
+ ],
+ "assembly": "Lay the cable into the notch at 6 o'clock, press the puck into the pocket, take the cable back through the gap under the hub, down through the hole in the horizon and out of the groove at the back. Push the ring's two tenons into the horizon (glue optional)."
+}
