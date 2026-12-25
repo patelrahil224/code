@@ -8,6 +8,7 @@ Two 3D-printable stands that hold the toothbrush's **original charger** and stea
 |---|---|---|
 | | ![](renders/minimal-oralb-2-empty.png) | ![](renders/organizer-sonicare-1-empty.png) |
 | Holds | charger(s) + brush(es) | charger(s) + brush(es) + toothpaste, interdental brushes, floss |
+| In a bathroom | ![](renders/bathroom-minimal-sonicare-2.jpg) | ![](renders/bathroom-organizer-sonicare-2.jpg) |
 | Files | [designs/01_minimal](designs/01_minimal/README.md) | [designs/02_organizer](designs/02_organizer/README.md) |
 
 ## How it works
@@ -34,6 +35,7 @@ brushstand/
   tools/check.py             10 automatic checks (below)
   tools/test_checks.py       proves every check can fail
   tools/render.py            Blender renders with generic stand-in props
+  tools/render_bathroom.py   photoreal bathroom renders (oak top, subway tiles, basin, window light)
   tools/contact_sheet.py, gen_docs.py
 docs/SPEC-brushstand.md, DESIGN_BRIEFS-brushstand.md, PLAN-brushstand.md
 ```
@@ -47,6 +49,9 @@ python3 brushstand/tools/build.py         # 8 stands + 2 fit tests
 python3 brushstand/tools/check.py         # must print "all variants pass"
 python3 brushstand/tools/test_checks.py   # must print "all checks proven"
 python3 brushstand/tools/render.py && python3 brushstand/tools/contact_sheet.py
+# bathroom scenes need a Blender with OpenImageDenoise (Ubuntu's has none):
+uv venv -p 3.11 bpyenv && uv pip install -p bpyenv/bin/python "bpy==4.2.*"
+BPY_PYTHON=bpyenv/bin/python python3 brushstand/tools/render_bathroom.py minimal-sonicare-2 organizer-sonicare-2
 ```
 
 Checks: watertight · fits the bed and lies flat · pocket matches the library · charger + 0.5 mm clearance is free · Ø 31 mm handle is free · lift-and-tilt removal path is free · no wall under 1.2 mm · no overhang over 45° except the cord-channel bridges · bays at least their library size · tip angle ≥ 15° with toothpaste, floss and interdentals loaded.
