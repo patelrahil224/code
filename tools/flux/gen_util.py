@@ -53,7 +53,7 @@ def polys_of(geom):
 
 
 def poly_entry(poly: Polygon, simplify=0.02):
-    poly = orient(poly.simplify(simplify, preserve_topology=True), 1.0)
+    poly = orient(poly.simplify(simplify, preserve_topology=True) if simplify else poly, 1.0)
     pts, paths, i = [], [], 0
     for ring in [poly.exterior, *poly.interiors]:
         c = list(ring.coords)[:-1]

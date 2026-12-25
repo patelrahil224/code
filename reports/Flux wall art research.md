@@ -15,3 +15,16 @@ Three research threads, notes in `research_notes/flux/`:
 - Keyhole fit with the actual screw (print `calibration/keyhole_test.scad`).
 - Thin-fin stability (design FIN) and moiré grille stiffness on a first print.
 - No electrical / heat / food / child-specific risks; PLA heat creep noted.
+
+---
+
+## FLUX XL (large format, up to 1 m) — addendum
+Notes: [research_notes/flux/4_xl_large_format.md](../research_notes/flux/4_xl_large_format.md).
+- **Joining:** butt joints with sharp front edges + teardrop edge dowels (printed pins, align & flush) + back bowtie keys
+  (tension), all glued; seams placed in grooves / along design edges; one design cut along its own cell gaps.
+- **Hanging:** the glued piece hangs as one on 2–4 keyholes; ≤ 1.5 kg estimated (≤ 4 kg even if printed solid) per screw,
+  ≥ 2.6× below the weakest plasterboard plug rating found.
+- **New rules:** Schroeder diffuser sequences, Hankin star patterns, Chladni nodal lines, DLA growth, Voronoi cells,
+  shape interpolation, shading-from-normals facets, spiral waves, daylight data, spline ribbons.
+- **Needs a physical check:** dowel/key fit (calibration piece), flatness of 250 mm tiles, the glued assembly's stiffness
+  before hanging, the real wall's plug rating.

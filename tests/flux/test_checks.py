@@ -84,6 +84,43 @@ CASES = [
 ]
 
 
+# ---------------------------------------------------------------- XL (tiled) samples
+def xl_tile(side, gap=0.0, dowel=True, pocket=True, keyholes=((-50, 20),)):
+    """One 100 x 80 tile left (side=-1) or right (+1) of the seam x=0."""
+    x0 = -100 - gap / 2 if side < 0 else gap / 2
+    cuts = []
+    if dowel:
+        cuts += [f"dowel_cut({side * gap / 2}, {y}, {0 if side > 0 else 180});" for y in (-25, 25)]
+    if pocket:
+        cuts.append(f"bowtie_cut({side * gap / 2}, 0, 0);")
+    kh = "[" + ",".join(f"[{side * abs(x)},{y}]" for x, y in keyholes) + "]"
+    return (f"difference() {{ translate([{x0},-40,0]) cube([100,80,XL_BASE_T]); "
+            f"{' '.join(cuts)} for (k = {kh}) keyhole_cut(k[0], k[1]); }}")
+
+
+def xl_meta(keyholes=((-50, 20),), bowties=True):
+    kh = lambda side: [[side * abs(x), y] for x, y in keyholes]  # noqa: E731
+    return {"rigid": True,
+            "plates": {"t00": {"place": [0, 0, 0], "keyholes": kh(-1),
+                               "bridges": [{"c": [0, 0], "l": 40, "w": 10, "ang": 0, "z": 3.05}]},
+                       "t01": {"place": [0, 0, 0], "keyholes": kh(1),
+                               "bridges": [{"c": [0, 0], "l": 40, "w": 10, "ang": 0, "z": 3.05}]}},
+            "parts": [{"name": "a", "plate": "t00", "color": "#fff", "ams": 1},
+                      {"name": "b", "plate": "t01", "color": "#fff", "ams": 1}],
+            "xl": {"tiles": 2, "dowels": [[0, -25, 180, 0, 1], [0, 25, 180, 0, 1]],
+                   "bowties": [[0, 0, 0, 0, 1]] if bowties else []}}
+
+
+XL_CASES = [
+    ("XL: gap between tiles", {"a": xl_tile(-1, gap=0.5), "b": xl_tile(1, gap=0.5)}, xl_meta(), "tiles butt without a gap"),
+    ("XL: dowel hole missing", {"a": xl_tile(-1), "b": xl_tile(1, dowel=False)}, xl_meta(), "pin fits its holes"),
+    ("XL: bowtie pocket missing", {"a": xl_tile(-1), "b": xl_tile(1, pocket=False)}, xl_meta(), "key fits its pocket"),
+    ("XL: seam without a key", {"a": xl_tile(-1), "b": xl_tile(1)}, xl_meta(bowties=False), "seam carries a bowtie key"),
+    ("XL: CoM above the screws", {"a": xl_tile(-1, keyholes=((-50, -30),)), "b": xl_tile(1, keyholes=((-50, -30),))},
+     xl_meta(keyholes=((-50, -30),)), "centre of mass below the seated screws"),
+]
+
+
 def main():
     fails = []
     with tempfile.TemporaryDirectory() as t:
@@ -103,6 +140,15 @@ def main():
         cases = [("non-watertight", nw, GOOD_META, "watertight")]
         for name, parts, meta, rule in CASES:
             cases.append((name, make(td, name.replace(" ", "_"), parts, meta), meta, rule))
+        xg = make(td, "xl_good", {"a": xl_tile(-1), "b": xl_tile(1)}, xl_meta())
+        p = check_design(xg, xl_meta())
+        print(f"XL good sample: {'PASS' if not p else 'UNEXPECTED FAIL'}")
+        for x in p:
+            print("   ", x)
+        if p:
+            fails.append("XL good sample")
+        for name, parts, meta, rule in XL_CASES:
+            cases.append((name, make(td, name.replace(" ", "_").replace(":", ""), parts, meta), meta, rule))
         for name, d, meta, rule in cases:
             probs = check_design(d, meta)
             hit = any(rule in x for x in probs)

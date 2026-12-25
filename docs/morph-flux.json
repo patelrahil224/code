@@ -8,7 +8,10 @@
       "polyptych",
       "hexagon",
       "arch",
-      "organic pebble"
+      "organic pebble",
+      "octagon",
+      "ellipse",
+      "free-form cut-out"
     ],
     "rule": [
       "flow field",
@@ -19,7 +22,17 @@
       "lattice weave",
       "layered bands",
       "height field",
-      "image pair"
+      "image pair",
+      "number sequence",
+      "star construction",
+      "normal shading",
+      "spline sweep",
+      "dataset",
+      "eigenmode",
+      "growth",
+      "shape interpolation",
+      "cell partition",
+      "spiral wave"
     ],
     "relief": [
       "ridges",
@@ -29,7 +42,15 @@
       "fins",
       "prisms",
       "grille over ground",
-      "interlaced"
+      "interlaced",
+      "blocks",
+      "strapwork",
+      "facets",
+      "layered sheets",
+      "flat bars",
+      "engraved inlay",
+      "domed cells",
+      "raised tiles"
     ],
     "colour": [
       "monochrome + accent",
@@ -37,7 +58,12 @@
       "tonal gradient",
       "complementary pair",
       "warm earth multi",
-      "cool tonal"
+      "cool tonal",
+      "monochrome white",
+      "jewel tones",
+      "seasonal",
+      "gold on black",
+      "two-hue gradient"
     ],
     "composition": [
       "all-over field",
@@ -45,7 +71,11 @@
       "horizon band",
       "asymmetric focal",
       "sequence across panels",
-      "symmetric axial"
+      "symmetric axial",
+      "modular repeat",
+      "diagonal sweep",
+      "growth from edge",
+      "gradient sweep"
     ],
     "style": [
       "Swiss minimal",
@@ -55,14 +85,24 @@
       "hard-edge",
       "parametricism",
       "Bauhaus textile",
-      "Art deco / postmodern"
+      "Art deco / postmodern",
+      "Brutalist",
+      "Islamic geometric",
+      "white relief",
+      "gestural",
+      "data visualisation",
+      "scientific",
+      "biomorphic",
+      "space-age"
     ],
     "viewer effect": [
       "raking shadow",
       "parallax moiré",
       "image flip",
       "tonal read at distance",
-      "depth illusion"
+      "depth illusion",
+      "functional (acoustic)",
+      "image appears with light"
     ]
   },
   "designs": {
@@ -155,6 +195,96 @@
       "all-over field",
       "parametricism",
       "raking shadow"
+    ],
+    "11-diffuser": [
+      "landscape rectangle",
+      "number sequence",
+      "blocks",
+      "tonal gradient",
+      "modular repeat",
+      "Brutalist",
+      "functional (acoustic)"
+    ],
+    "12-girih": [
+      "octagon",
+      "star construction",
+      "strapwork",
+      "jewel tones",
+      "centred radial",
+      "Islamic geometric",
+      "tonal read at distance"
+    ],
+    "13-facet": [
+      "square",
+      "normal shading",
+      "facets",
+      "monochrome white",
+      "centred radial",
+      "white relief",
+      "image appears with light"
+    ],
+    "14-ribbon": [
+      "free-form cut-out",
+      "spline sweep",
+      "layered sheets",
+      "warm earth multi",
+      "diagonal sweep",
+      "gestural",
+      "depth illusion"
+    ],
+    "15-daylight": [
+      "landscape rectangle",
+      "dataset",
+      "flat bars",
+      "seasonal",
+      "symmetric axial",
+      "data visualisation",
+      "tonal read at distance"
+    ],
+    "16-chladni": [
+      "square",
+      "eigenmode",
+      "engraved inlay",
+      "gold on black",
+      "symmetric axial",
+      "scientific",
+      "raking shadow"
+    ],
+    "17-frost": [
+      "portrait rectangle",
+      "growth",
+      "ridges",
+      "cool tonal",
+      "growth from edge",
+      "biomorphic",
+      "raking shadow"
+    ],
+    "18-metamorph": [
+      "landscape rectangle",
+      "shape interpolation",
+      "raised tiles",
+      "tonal gradient",
+      "gradient sweep",
+      "hard-edge",
+      "tonal read at distance"
+    ],
+    "19-cells": [
+      "circle",
+      "cell partition",
+      "domed cells",
+      "two-hue gradient",
+      "all-over field",
+      "biomorphic",
+      "raking shadow"
+    ],
+    "20-vortex": [
+      "ellipse",
+      "spiral wave",
+      "terraces up",
+      "jewel tones",
+      "centred radial",
+      "space-age",
+      "depth illusion"
     ]
   }
 }

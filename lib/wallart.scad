@@ -69,3 +69,50 @@ module keyhole_pad2d(x, y, margin = 4) {
         translate([0, KH_TRAVEL]) circle(d = KH_HEAD_D + 2 * margin);
     }
 }
+
+// ===================================================================
+//  FLUX XL — large pieces assembled from tiles (docs/SPEC-flux-xl.md)
+// ===================================================================
+XL_MAX        = 1000;  // assembly size per axis ("up to 1 meter")
+XL_BASE_T     = 9;     // tile slab thickness (dowel hole + keyhole fit inside)
+DOWEL_D       = 4.0;   // printed pin
+DOWEL_HOLE    = 4.4;   // teardrop hole (round part), apex up -> prints unsupported
+DOWEL_LEN     = 20;    // pin length
+DOWEL_DEPTH   = 10.6;  // hole depth into each tile (2 x 10.6 > DOWEL_LEN)
+DOWEL_Z       = 4.2;   // hole axis height
+DOWEL_PITCH   = 100;   // max spacing of dowels along a seam
+SEAM_MIN_DOWEL= 24;    // seams shorter than this get no dowel
+SEAM_MIN_KEY  = 44;    // seams shorter than this get no bowtie
+BOWTIE_L      = 40;    // bowtie key length (across the seam)
+BOWTIE_W      = 10;    // width at the ends (= pocket bridge span <= BRIDGE_MAX)
+BOWTIE_NECK   = 6;     // width at the seam
+BOWTIE_DEPTH  = 3.0;   // pocket depth from the back
+KEY_T         = 2.6;   // key thickness
+KEY_CLEAR     = 0.2;   // key clearance per side
+XL_MASS_PER_SCREW  = 1.5;  // kg, estimated printed mass (shell + infill model)
+XL_SOLID_PER_SCREW = 4.0;  // kg, solid-PLA upper bound (= weakest plasterboard plug rating found)
+SHELL_T       = 1.0;   // mass model: effective shell thickness (walls + top/bottom)
+INFILL        = 0.12;  // mass model: infill fraction
+KEYHOLE_SPACING = 300; // target spacing of keyholes along the top
+
+module teardrop2d(r) {   // apex toward +y
+    circle(r = r, $fn = 32);
+    polygon([[0, r * sqrt(2)], [r / sqrt(2), r / sqrt(2)], [-r / sqrt(2), r / sqrt(2)]]);
+}
+// horizontal teardrop hole from the seam point (x, y) into the tile, direction ang (deg)
+module dowel_cut(x, y, ang) translate([x, y, DOWEL_Z]) rotate([0, 0, ang]) rotate([90, 0, 90])
+    translate([0, 0, -2.5]) linear_extrude(DOWEL_DEPTH + 2.5) teardrop2d(DOWEL_HOLE / 2);   // starts behind the seam: tilted axes
+module bowtie2d(inset = 0) offset(delta = -inset) polygon([
+    [-BOWTIE_L / 2, -BOWTIE_W / 2], [0, -BOWTIE_NECK / 2], [BOWTIE_L / 2, -BOWTIE_W / 2],
+    [BOWTIE_L / 2, BOWTIE_W / 2], [0, BOWTIE_NECK / 2], [-BOWTIE_L / 2, BOWTIE_W / 2]]);
+// back pocket centred on the seam point, key axis along ang (across the seam)
+module bowtie_cut(x, y, ang) translate([x, y, -0.01]) rotate(ang) linear_extrude(BOWTIE_DEPTH + 0.01) bowtie2d(0);
+// all joint and hanging cuts of one tile: dowels [[x,y,ang]], bowties [[x,y,ang]], keyholes [[x,y]]
+module xl_cuts(dowels, bowties, keyholes) {
+    for (d = dowels) dowel_cut(d[0], d[1], d[2]);
+    for (b = bowties) bowtie_cut(b[0], b[1], b[2]);
+    for (k = keyholes) keyhole_cut(k[0], k[1]);
+}
+// printable hardware
+module pin() { $fn = 32; hull() { cylinder(d = DOWEL_D - 0.6, h = DOWEL_LEN); translate([0, 0, 0.3]) cylinder(d = DOWEL_D, h = DOWEL_LEN - 0.6); } }
+module bowtie_key() linear_extrude(KEY_T) bowtie2d(KEY_CLEAR);
