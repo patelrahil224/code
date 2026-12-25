@@ -32,7 +32,7 @@ Fifteen briefs were drafted (1.5 × N); the ten strongest and most different wer
 ## 04 · SUNRISE
 - **Frame:** the panel as **a time-lapse**.
 - **Analogy:** photography sequence. Frames → three square panels; sun altitude → the arc's centre rising panel by panel; atmosphere → concentric bands.
-- **Rule:** sun disc + bands with Fibonacci widths (8, 13, 21 mm…) clipped by a common horizon; the sun's centre climbs −40 → 0 → +40 mm across the three panels. Each band is a terrace 1.8 mm higher toward the sun.
+- **Rule:** sun disc + bands with golden-ratio radii (26, 42, 68 mm) clipped by a common horizon; the sun's centre climbs −66 → −28 → +8 mm across the three panels. Each band is a terrace 1.8 mm higher toward the sun.
 - **Discipline:** mid-century modern, flat earth colours. **TRIZ 1 Segmentation:** a triptych, read left to right.
 - **Palette:** Cream ground, Terracotta, Mustard, Sage (one AMS load prints all three panels).
 - **One-second read:** "the sun rising in three pictures."

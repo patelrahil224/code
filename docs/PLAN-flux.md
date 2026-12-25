@@ -29,13 +29,13 @@ without supports and hang flush on Ø4 screws in printed keyholes.
 - [x] T7 Design 01 STREAM end-to-end (check fails first → build → check passes → render)
 - [x] T8 Design 02 MOIRÉ
 - [x] T9 Design 03 RIPPLE
-- [ ] T10 Design 04 SUNRISE
-- [ ] T11 Design 05 HALFTONE
-- [ ] T12 Design 06 WEAVE
-- [ ] T13 Design 07 STRATA
-- [ ] T14 Design 08 PORTAL
-- [ ] T15 Design 09 TWOFACE
-- [ ] T16 Design 10 FIN
+- [x] T10 Design 04 SUNRISE
+- [x] T11 Design 05 HALFTONE
+- [x] T12 Design 06 WEAVE
+- [x] T13 Design 07 STRATA
+- [x] T14 Design 08 PORTAL
+- [x] T15 Design 09 TWOFACE
+- [x] T16 Design 10 FIN
 - [ ] T17 Visual review loop (contact sheet, score 1–5 × 6 criteria, blind read, fix < 4, ≤ 4 rounds) → `docs/REVIEW-flux.md`
 - [ ] T18 Docs: collection README, per-design READMEs, `docs/PRINTING-flux.md`, `docs/INTERFACE-flux.md`, root README link
 - [ ] T19 Clean-checkout full build + check; merge into local `main`; push branch

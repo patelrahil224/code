@@ -114,7 +114,7 @@ def render(d: Path, meta: dict, samples: int) -> bool:
         pl = meta["plates"][p["plate"]].get("place", [0, 0, 0])
         parts.append({"file": str(d / "stl" / f"{p['name']}.stl"), "color": p["color"],
                       "finish": p.get("finish", "matte"), "place": pl})
-    scene = {"parts": parts, "wall": meta.get("wall", "#d8d4cc"), "samples": samples,
+    scene = {"parts": parts, "wall": meta.get("wall", "#d8d4cc"), "samples": samples, "res": int(os.environ.get("FLUX_RES", 1200)),
              "out": str(d / "render.png"), "light": meta.get("light", {})}
     sj = d / "stl" / "_scene.json"
     sj.write_text(json.dumps(scene))

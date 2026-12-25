@@ -19,8 +19,8 @@ from gen_util import DESIGNS, fmt, scad_list, write
 
 R_HEX = 124.0          # circumradius (across corners 248 mm)
 BORDER = 7.0           # plain ground border inside the outline
-S = 25.0               # strand spacing (normal distance between parallel strands)
-WIDTH = 9.0            # strand width
+S = 30.0               # strand spacing (normal distance between parallel strands)
+WIDTH = 8.4            # strand width; WIDTH/2 < S/6 leaves real triangular holes (inradius S/6 - WIDTH/2 = 0.8 mm)
 BASE_T = 8.0
 LOW, HIGH = 1.4, 5.6   # strand top above the ground: under / over crossings
 DS = 1.0               # sampling along strands
@@ -99,7 +99,7 @@ def prism(k, c, reach):
                   [b0, B0, B1, b1]]      # side +1
     faces += [[idx(-1, 0, 0), idx(-1, 0, 1), idx(1, 0, 1), idx(1, 0, 0)],
               [idx(-1, N - 1, 0), idx(1, N - 1, 0), idx(1, N - 1, 1), idx(-1, N - 1, 1)]]
-    return pts, faces
+    return pts, [f[::-1] for f in faces]   # OpenSCAD: clockwise seen from outside
 
 
 def band(k, c, reach):
@@ -117,15 +117,23 @@ def poly_scad(pts, faces):
 def main():
     reach = R_HEX + 10
     inner = hexagon(R_HEX).buffer(-BORDER, join_style=2)
+    # exact over/under footprints (the three colours tile with no gaps), then keep only
+    # whole strand pieces that lie inside the border: a woven selvedge, no clipped slivers
     bands = {k: unary_union([band(k, c, reach) for c in strands(k, reach)]) for k in range(3)}
     feet, prisms = {}, {}
     for k in range(3):
         over_me = [j for j in range(3) if OVER[j] == k][0]
-        f = bands[k].intersection(inner).difference(bands[over_me])
-        f = f.buffer(-0.6).buffer(0.6)          # opening: no slivers < 1.2 mm
-        feet[k] = f
+        f = bands[k].difference(bands[over_me])
+        keep = [g for g in getattr(f, "geoms", [f]) if g.within(inner.buffer(0.01))]
+        feet[k] = keep
+    # drop pieces that touch no other strand (loose islands at the selvedge)
+    allp = [(k, g) for k in range(3) for g in feet[k]]
+    for k in range(3):
+        feet[k] = unary_union([g for g in feet[k]
+                               if any(j != k and g.buffer(0.05).intersects(h) for j, h in allp)])
+    for k in range(3):
         prisms[k] = [prism(k, c, reach) for c in strands(k, reach)
-                     if band(k, c, reach).intersects(inner)]
+                     if band(k, c, reach).intersects(feet[k])]
     body = scad_list("HEX", [hexagon(R_HEX)], simplify=0.0)
     for k, nm in enumerate("ABC"):
         body += scad_list(f"FOOT_{nm}", [feet[k]])

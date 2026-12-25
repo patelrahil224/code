@@ -156,12 +156,13 @@ sc.cycles.sample_clamp_indirect = 3.0
 sc.cycles.max_bounces = 4
 sc.cycles.diffuse_bounces = 2
 sc.cycles.glossy_bounces = 2
-vt = [t.identifier for t in type(sc.view_settings).bl_rna.properties["view_transform"].enum_items]
-sc.view_settings.view_transform = "AgX" if "AgX" in vt else "Filmic"
-sc.view_settings.look = ("AgX - Medium High Contrast" if sc.view_settings.view_transform == "AgX"
-                         else "Medium High Contrast")
-sc.render.resolution_x = 1200
-sc.render.resolution_y = 1200
+# "Standard" keeps filament colours true (AgX/Filmic lift and desaturate them);
+# light levels are set so a white matte surface under the key lands just below 1.0
+sc.view_settings.view_transform = "Standard"
+sc.view_settings.look = "None"
+sc.view_settings.exposure = L.get("exposure", -1.25)
+sc.render.resolution_x = S.get("res", 1200)
+sc.render.resolution_y = S.get("res", 1200)
 sc.render.filepath = S["out"]
 sc.render.image_settings.file_format = "PNG"
 bpy.ops.render.render(write_still=True)

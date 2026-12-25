@@ -237,9 +237,16 @@ def check_design(d: Path, meta: dict) -> list[str]:
     for k, u in unions.items():
         tm = to_tm(u)
         zmax = tm.bounds[1][2]
+        # a slot: narrow at z AND still narrow 0.6 mm higher (V-valleys between sloped
+        # faces open upward and are not slots)
         worst = None
-        for z, geom in slices(u, heights(0, zmax)):
-            g = narrow_gaps(geom, C["MIN_GAP"])
+        hs = heights(0, zmax)
+        sl = dict(slices(u, hs + [z + 0.6 for z in hs]))
+        for z in hs:
+            if z not in sl or (z + 0.6) not in sl:
+                continue
+            up = unary_union(narrow_gaps(sl[z + 0.6], C["MIN_GAP"]))
+            g = [x for x in narrow_gaps(sl[z], C["MIN_GAP"]) if x.intersection(up).area > AREA_TOL / 3]
             if g and (worst is None or len(g) > worst[1]):
                 c = g[0].representative_point()
                 worst = (z, len(g), (c.x, c.y))

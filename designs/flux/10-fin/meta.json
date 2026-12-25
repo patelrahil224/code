@@ -1,0 +1,25 @@
+{
+  "id": "10",
+  "name": "FIN",
+  "frame": "The panel as a parametric façade",
+  "read": "a wave hidden in lines",
+  "size_mm": [240, 150],
+  "wall": "#cdc9c2",
+  "plates": {
+    "panel": {"place": [0, 0, 0], "keyholes": [[-70, 25], [70, 25]]}
+  },
+  "parts": [
+    {"name": "ground", "plate": "panel", "color": "#2C2B2A", "finish": "matte", "filament": "PLA Matte Charcoal", "ams": 1},
+    {"name": "fins",   "plate": "panel", "color": "#EEE9DF", "finish": "matte", "filament": "PLA Matte Ivory White", "ams": 2, "min_feature": 1.2}
+  ],
+  "print": {
+    "orientation": "face up, fins along the bed's Y axis (shortest travel), as exported",
+    "layer_height": 0.2,
+    "walls": 2,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid (fins print solid: 2 walls = 1.25 mm)",
+    "supports": "none",
+    "speed": "outer wall ≤ 150 mm/s for the fins; turn on 'avoid crossing walls'",
+    "colour_changes": "one change at z = 8 mm"
+  }
+}
