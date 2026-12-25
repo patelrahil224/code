@@ -1,0 +1,29 @@
+{
+  "id": "12",
+  "name": "ENSŌ",
+  "frame": "The clock as a single breath",
+  "methods": ["Japanese aesthetics: ensō, ma, wabi-sabi", "Rams: as little design as possible (no indices)", "The gap is the marker (TRIZ 2 Taking out)", "Brush dynamics modelled as width/height functions"],
+  "size_mm": [232, 238],
+  "face_z": 3,
+  "wall": "#ECE8E0",
+  "parts": [
+    {"name": "ink",    "role": "body", "color": "#141414", "finish": "matte", "filament": "PLA Matte Charcoal / Ink Black", "ams": 1, "above_hands": true},
+    {"name": "spokes", "role": "body", "color": "#ECE8E0", "finish": "matte", "filament": "PLA in your WALL colour (they vanish)", "ams": 2},
+    {"name": "seal",   "role": "body", "color": "#D2381F", "finish": "matte", "filament": "PLA Matte Vermilion / Scarlet", "ams": 3, "above_hands": true},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 54, "color": "#141414", "finish": "matte", "filament": "PLA Matte Black"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 80, "color": "#141414", "finish": "matte", "filament": "PLA Matte Black"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 84, "color": "#D2381F", "finish": "matte", "filament": "PLA Vermilion (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up. ink + spokes + seal as one object, 3 parts. The spokes join the stroke's underside; the seal nests into a cut-out in the stroke.",
+    "layer_height": "0.2 (try 0.28 for a visible 'brush grain')",
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "15% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~5 h"
+  }
+}

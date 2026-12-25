@@ -1,0 +1,29 @@
+{
+  "id": "15",
+  "name": "TRUCHET",
+  "frame": "The clock as a labyrinth",
+  "methods": ["Truchet tiling (Smith quarter-arc variant)", "Seeded generative design: unique yet reproducible", "Labyrinth walk analogy; hours = closed tiles", "Two-colour terracotta + bone"],
+  "size_mm": [236, 236],
+  "face_z": 3,
+  "wall": "#efe9df",
+  "parts": [
+    {"name": "plate",  "role": "body", "color": "#B5523B", "finish": "matte", "filament": "PLA Matte Terracotta", "ams": 1},
+    {"name": "paths",  "role": "body", "color": "#F3EBDD", "finish": "matte", "filament": "PLA Matte Bone White", "ams": 2},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 58, "color": "#1E1E1E", "finish": "matte", "filament": "PLA Matte Black"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 92, "color": "#1E1E1E", "finish": "matte", "filament": "PLA Matte Black"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 94, "color": "#F3EBDD", "finish": "matte", "filament": "PLA Bone (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up, plate + paths as one object (AMS 1/2).",
+    "layer_height": 0.2,
+    "walls": 2,
+    "top_bottom": "4 / 3",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~5 h",
+    "variation": "Set SEED in the Customizer for a different labyrinth."
+  }
+}

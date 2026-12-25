@@ -1,0 +1,29 @@
+{
+  "id": "17",
+  "name": "TYPECROP",
+  "frame": "The clock as a poster",
+  "methods": ["Swiss / International Typographic Style", "Cropping as composition (frame does the work)", "Flush AMS inlay type", "One red accent"],
+  "size_mm": [236, 236],
+  "face_z": 3,
+  "wall": "#cfd3d6",
+  "parts": [
+    {"name": "paper",  "role": "body", "color": "#F3F0E8", "finish": "matte", "filament": "PLA Matte Ivory / Paper White", "ams": 1},
+    {"name": "ink",    "role": "body", "color": "#161616", "finish": "matte", "filament": "PLA Matte Charcoal", "ams": 2},
+    {"name": "red",    "role": "body", "color": "#E1251B", "finish": "matte", "filament": "PLA Matte Scarlet Red", "ams": 3},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 62,  "color": "#161616", "finish": "matte", "filament": "PLA Matte Charcoal"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 96,  "color": "#161616", "finish": "matte", "filament": "PLA Matte Charcoal"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 100, "color": "#E1251B", "finish": "matte", "filament": "PLA Red (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Best: FACE DOWN on a textured or smooth PEI plate — the inlay is then the first 1 mm, the face is perfectly flat and purge is minimal. (Mirror nothing: Bambu Studio 'lay on face' handles it.)",
+    "layer_height": 0.2,
+    "walls": 2,
+    "top_bottom": "5 / 4",
+    "infill": "15% grid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~4.5 h"
+  }
+}

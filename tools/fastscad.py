@@ -353,7 +353,10 @@ def render(scad, out, defines=()):
     g = combine([ev(n) for n in tree], "union")
     if g.dim != 3 or g.obj.is_empty():
         raise RuntimeError("fastscad: result is empty or 2D")
-    mesh = g.obj.to_mesh()
+    # collapse sub-micron slivers (from the 6-digit .csg export) so the STL
+    # stays watertight after any reader merges coincident vertices
+    obj = g.obj.simplify(0.001)
+    mesh = obj.to_mesh()
     tm = trimesh.Trimesh(vertices=np.array(mesh.vert_properties)[:, :3],
                          faces=np.array(mesh.tri_verts), process=False)
     tm.export(out)

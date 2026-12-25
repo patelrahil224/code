@@ -1,0 +1,30 @@
+{
+  "id": "11",
+  "name": "NIGHTINGALE",
+  "frame": "The clock as a dataset",
+  "methods": ["Data visualisation: Nightingale polar-area rose", "Growth series r = 62·1.072^h (outline = data)", "Single-hue sequential palette (4 AMS tints)", "Hand overruns the chart: time exceeds the data"],
+  "size_mm": [192, 228],
+  "face_z": 3,
+  "wall": "#efece6",
+  "parts": [
+    {"name": "tint1", "role": "body", "color": "#CFE8E4", "finish": "matte", "filament": "PLA Matte Ice Blue / Mint", "ams": 1},
+    {"name": "tint2", "role": "body", "color": "#7FC1B8", "finish": "matte", "filament": "PLA Matte Aqua", "ams": 2},
+    {"name": "tint3", "role": "body", "color": "#2E8C84", "finish": "matte", "filament": "PLA Matte Teal", "ams": 3},
+    {"name": "tint4", "role": "body", "color": "#0F4C4A", "finish": "matte", "filament": "PLA Matte Dark Green/Teal", "ams": 4},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 50,  "color": "#1A1A1A", "finish": "matte", "filament": "PLA Black"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 96,  "color": "#1A1A1A", "finish": "matte", "filament": "PLA Black"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 100, "color": "#E4572E", "finish": "matte", "filament": "PLA Orange (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up. Four parts, one object (AMS 1–4). The darkest tint is also the 1.8 mm base, so the gaps between wedges read as dark lines.",
+    "layer_height": "0.2 (0.08–0.12 near the top with variable layer height so the 0.18 mm steps between wedges are resolved)",
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "15% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~5 h"
+  }
+}

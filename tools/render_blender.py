@@ -95,8 +95,18 @@ cam = bpy.data.objects.new("cam", cam_data)
 sc.collection.objects.link(cam)
 dist = size * 3.05
 cam.location = Vector((-dist * 0.10, -dist * 0.16, dist))
-direction = Vector((0, 0, 0)) - cam.location
-cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+
+
+def look_at(obj, target, up=Vector((0, 1, 0))):
+    """Aim obj's -Z at target with image-up = world +Y (no roll)."""
+    from mathutils import Matrix
+    f = (target - obj.location).normalized()
+    r = f.cross(up).normalized()
+    u = r.cross(f)
+    obj.rotation_euler = Matrix((r, u, -f)).transposed().to_euler()
+
+
+look_at(cam, Vector((0, 0, 0)))
 sc.camera = cam
 
 # key light: large area raking from upper-left (shows relief + shadows)

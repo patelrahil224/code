@@ -1,0 +1,29 @@
+{
+  "id": "19",
+  "name": "HARMONOGRAPH",
+  "frame": "The clock as a pendulum's drawing",
+  "methods": ["Physics / kinetic art: rotary harmonograph", "Beat frequency = 12 lobes = hours", "Detune → precession weave", "Openwork single line (ma)"],
+  "size_mm": [232, 232],
+  "face_z": 3,
+  "wall": "#efebe4",
+  "parts": [
+    {"name": "line",   "role": "body", "color": "#141414", "finish": "matte", "filament": "PLA Matte Charcoal / Black", "ams": 1},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 58, "color": "#B48A4A", "finish": "silk", "filament": "PLA Silk Bronze"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 92, "color": "#B48A4A", "finish": "silk", "filament": "PLA Silk Bronze"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 96, "color": "#D2381F", "finish": "matte", "filament": "PLA Red (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Flat, single colour. The line is 1.8 mm wide (4 lines at 0.45): set 'Wall generator: Arachne' so it prints as continuous perimeters.",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "3 / 3",
+    "infill": "100% (it is all wall anyway)",
+    "supports": "none",
+    "brim": "5 mm brim recommended — long thin line, lots of edge",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~3 h",
+    "variation": "Edit A, B, DET, TURNS in tools/gen_harmonograph.py: DET = 0 gives a crisp 12-petal rose; 0.1 a dense weave."
+  }
+}

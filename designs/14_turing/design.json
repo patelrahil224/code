@@ -1,0 +1,29 @@
+{
+  "id": "14",
+  "name": "TURING",
+  "frame": "The clock as a living pattern",
+  "methods": ["Biomimicry: animal markings, coral", "Gray–Scott reaction–diffusion with radial parameter drift", "Generative seeds at the hour positions", "Complementary palette: coral on deep sea"],
+  "size_mm": [236, 236],
+  "face_z": 3,
+  "wall": "#e7e3dc",
+  "parts": [
+    {"name": "sea",    "role": "body", "color": "#13294B", "finish": "matte", "filament": "PLA Matte Dark Blue / Navy", "ams": 1},
+    {"name": "coral",  "role": "body", "color": "#F28C7C", "finish": "matte", "filament": "PLA Matte Sakura Pink / Coral", "ams": 2},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 58, "color": "#F6F1E7", "finish": "matte", "filament": "PLA Matte Ivory"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 90, "color": "#F6F1E7", "finish": "matte", "filament": "PLA Matte Ivory"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 92, "color": "#F2C14E", "finish": "matte", "filament": "PLA Yellow (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up, sea + coral as one object (AMS 1/2). Colour changes only in the top 1.6 mm (~8 layers).",
+    "layer_height": 0.2,
+    "walls": 2,
+    "top_bottom": "4 / 3",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~5 h",
+    "variation": "Change the rng seed / ITERS in tools/gen_turing.py for a one-off pattern per print."
+  }
+}

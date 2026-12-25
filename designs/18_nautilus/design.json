@@ -1,0 +1,29 @@
+{
+  "id": "18",
+  "name": "NAUTILUS",
+  "frame": "The clock as growth by proportion",
+  "methods": ["Golden logarithmic spiral (×φ per quarter turn)", "Biomimicry: chambered nautilus septa", "Hours repeat at every scale (self-similarity)", "Asymmetric silhouette around a true pole"],
+  "size_mm": [206, 150],
+  "face_z": 3,
+  "wall": "#d9dfe0",
+  "parts": [
+    {"name": "shell",  "role": "body", "color": "#F2EAE0", "finish": "satin", "filament": "PLA Silk/Satin Pearl White", "ams": 1},
+    {"name": "septa",  "role": "body", "color": "#9A6B3F", "finish": "silk",  "filament": "PLA Silk Bronze / Copper", "ams": 2},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 56, "color": "#3B2A1E", "finish": "satin", "filament": "PLA Dark Brown"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 92, "color": "#3B2A1E", "finish": "satin", "filament": "PLA Dark Brown"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 96, "color": "#9A6B3F", "finish": "silk", "filament": "PLA Silk Copper (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up, shell + septa one object (AMS 1/2).",
+    "layer_height": 0.16,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "15% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~4 h",
+    "balance": "The shell is asymmetric: hang it from the keyhole foot nearest the top of the silhouette, or add a 20 g coin in the large chamber back pocket to level it."
+  }
+}

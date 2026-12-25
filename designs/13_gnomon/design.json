@@ -1,0 +1,28 @@
+{
+  "id": "13",
+  "name": "GNOMON",
+  "frame": "The clock as light and shadow",
+  "methods": ["Sundial / brise-soleil architecture", "TRIZ 15 Dynamics (borrowed from the room's light)", "Parametric height field: sharpened cosine over 60 fins", "Mono warm white — shadow is the only colour"],
+  "size_mm": [240, 240],
+  "face_z": 3,
+  "wall": "#e9e3d8",
+  "parts": [
+    {"name": "disc",   "role": "body", "color": "#F1ECE2", "finish": "matte", "filament": "PLA Matte Ivory White", "ams": 1, "above_hands": false},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 56, "color": "#B08D57", "finish": "silk", "filament": "PLA Silk Bronze"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 82, "color": "#B08D57", "finish": "silk", "filament": "PLA Silk Bronze"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 84, "color": "#B08D57", "finish": "silk", "filament": "PLA Silk Bronze (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up. Fins are 1.6 mm vertical walls (4 perimeters at 0.4 mm): set walls = 4 so they print solid; slow outer wall to 120 mm/s above 10 mm.",
+    "layer_height": 0.2,
+    "walls": 4,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~5 h",
+    "tip": "Hang it beside a window or under a wall-washer lamp: the shadows sweep across the day."
+  }
+}
