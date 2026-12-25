@@ -1,0 +1,60 @@
+{
+  "id": "10",
+  "name": "FIN",
+  "frame": "The panel as a parametric façade",
+  "read": "a wave hidden in lines",
+  "size_mm": [
+    240,
+    150
+  ],
+  "generator": "tools/flux/gen_fin.py",
+  "wall": "#d6d1c8",
+  "plates": {
+    "panel": {
+      "place": [
+        0,
+        0,
+        0
+      ],
+      "keyholes": [
+        [
+          -70,
+          25
+        ],
+        [
+          70,
+          25
+        ]
+      ]
+    }
+  },
+  "parts": [
+    {
+      "name": "ground",
+      "plate": "panel",
+      "color": "#24423A",
+      "finish": "matte",
+      "filament": "PLA Matte Dark Green / Forest",
+      "ams": 1
+    },
+    {
+      "name": "fins",
+      "plate": "panel",
+      "color": "#E8DCC4",
+      "finish": "matte",
+      "filament": "PLA Matte Latte / Sand",
+      "ams": 2,
+      "min_feature": 1.2
+    }
+  ],
+  "print": {
+    "orientation": "face up, as exported (fins run along Y)",
+    "layer_height": 0.2,
+    "walls": 2,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid (fins print solid: 2 walls ≈ 1.3 mm)",
+    "supports": "none",
+    "speed": "outer wall ≤ 150 mm/s for the fins; turn on 'avoid crossing walls'",
+    "colour_changes": "one change at z = 8 mm"
+  }
+}

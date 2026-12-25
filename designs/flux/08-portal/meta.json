@@ -1,0 +1,26 @@
+{
+  "id": "08",
+  "name": "PORTAL",
+  "frame": "The panel as a doorway you could walk through",
+  "read": "an arch tunnel going back into the wall",
+  "size_mm": [168, 240],
+  "wall": "#d3cec6",
+  "plates": {
+    "panel": {"place": [0, 0, 0], "keyholes": [[-40, 60], [40, 60]]}
+  },
+  "parts": [
+    {"name": "b0", "plate": "panel", "color": "#4A2233", "finish": "matte", "filament": "PLA Matte Plum / Dark Purple", "ams": 1},
+    {"name": "b1", "plate": "panel", "color": "#7A2E2E", "finish": "matte", "filament": "PLA Matte Wine / Dark Red", "ams": 2},
+    {"name": "b2", "plate": "panel", "color": "#A8432F", "finish": "matte", "filament": "PLA Matte Brick Red", "ams": 3},
+    {"name": "b3", "plate": "panel", "color": "#D2704A", "finish": "matte", "filament": "PLA Matte Terracotta", "ams": 4}
+  ],
+  "print": {
+    "orientation": "face up, as exported",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "10% gyroid",
+    "supports": "none",
+    "colour_changes": "colour by height: 3 changes in total (z = 9.6, 12.0, 14.4 mm)"
+  }
+}

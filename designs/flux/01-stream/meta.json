@@ -1,0 +1,25 @@
+{
+  "id": "01",
+  "name": "STREAM",
+  "frame": "The panel as a riverbed seen from above",
+  "read": "flowing lines, like wind or water",
+  "generator": "tools/flux/gen_stream.py",
+  "size_mm": [240, 240],
+  "wall": "#b9bdbb",
+  "plates": {
+    "panel": {"place": [0, 0, 0], "keyholes": [[-70, 60], [70, 60]]}
+  },
+  "parts": [
+    {"name": "base",   "plate": "panel", "color": "#EDE7DA", "finish": "matte", "filament": "PLA Matte Ivory White", "ams": 1},
+    {"name": "accent", "plate": "panel", "color": "#B4563B", "finish": "matte", "filament": "PLA Matte Terracotta", "ams": 2}
+  ],
+  "print": {
+    "orientation": "face up (as exported); load the 3MF, keep both parts as one object",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "colour_changes": "1 per layer over the 11 ridge layers only (accent ridges)"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "04",
+  "name": "SUNRISE",
+  "frame": "The panel as a time-lapse",
+  "read": "the sun rising in three pictures",
+  "size_mm": [
+    644,
+    200
+  ],
+  "wall": "#c9c3b8",
+  "plates": {
+    "p1": {
+      "place": [
+        -222,
+        0,
+        0
+      ],
+      "keyholes": [
+        [
+          -55,
+          35
+        ],
+        [
+          55,
+          35
+        ]
+      ]
+    },
+    "p2": {
+      "place": [
+        0,
+        0,
+        0
+      ],
+      "keyholes": [
+        [
+          -55,
+          35
+        ],
+        [
+          55,
+          35
+        ]
+      ]
+    },
+    "p3": {
+      "place": [
+        222,
+        0,
+        0
+      ],
+      "keyholes": [
+        [
+          -55,
+          35
+        ],
+        [
+          55,
+          35
+        ]
+      ]
+    }
+  },
+  "parts": [
+    {
+      "name": "p1_base",
+      "plate": "p1",
+      "color": "#EDE3CF",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory / Cream",
+      "ams": 1
+    },
+    {
+      "name": "p1_l1",
+      "plate": "p1",
+      "color": "#6F8B6A",
+      "finish": "matte",
+      "filament": "PLA Matte Sage / Grass Green",
+      "ams": 2
+    },
+    {
+      "name": "p1_l2",
+      "plate": "p1",
+      "color": "#B4492B",
+      "finish": "matte",
+      "filament": "PLA Matte Terracotta",
+      "ams": 3
+    },
+    {
+      "name": "p1_l3",
+      "plate": "p1",
+      "color": "#D9931E",
+      "finish": "matte",
+      "filament": "PLA Matte Mustard / Lemon Yellow",
+      "ams": 4
+    },
+    {
+      "name": "p2_base",
+      "plate": "p2",
+      "color": "#EDE3CF",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory / Cream",
+      "ams": 1
+    },
+    {
+      "name": "p2_l1",
+      "plate": "p2",
+      "color": "#6F8B6A",
+      "finish": "matte",
+      "filament": "PLA Matte Sage / Grass Green",
+      "ams": 2
+    },
+    {
+      "name": "p2_l2",
+      "plate": "p2",
+      "color": "#B4492B",
+      "finish": "matte",
+      "filament": "PLA Matte Terracotta",
+      "ams": 3
+    },
+    {
+      "name": "p2_l3",
+      "plate": "p2",
+      "color": "#D9931E",
+      "finish": "matte",
+      "filament": "PLA Matte Mustard / Lemon Yellow",
+      "ams": 4
+    },
+    {
+      "name": "p3_base",
+      "plate": "p3",
+      "color": "#EDE3CF",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory / Cream",
+      "ams": 1
+    },
+    {
+      "name": "p3_l1",
+      "plate": "p3",
+      "color": "#6F8B6A",
+      "finish": "matte",
+      "filament": "PLA Matte Sage / Grass Green",
+      "ams": 2
+    },
+    {
+      "name": "p3_l2",
+      "plate": "p3",
+      "color": "#B4492B",
+      "finish": "matte",
+      "filament": "PLA Matte Terracotta",
+      "ams": 3
+    },
+    {
+      "name": "p3_l3",
+      "plate": "p3",
+      "color": "#D9931E",
+      "finish": "matte",
+      "filament": "PLA Matte Mustard / Lemon Yellow",
+      "ams": 4
+    }
+  ],
+  "print": {
+    "orientation": "face up, one panel per plate (same 4 AMS slots for all three)",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "colour_changes": "colour by height: 3 changes per panel",
+    "hanging": "six screws on one level line, 110 mm apart per panel; panels 22 mm apart (centres 222 mm)"
+  }
+}

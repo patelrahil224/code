@@ -1,0 +1,24 @@
+{
+  "id": "05",
+  "name": "HALFTONE",
+  "frame": "The panel as a printed image seen through a magnifier",
+  "read": "a sunset made of dots",
+  "size_mm": [160, 240],
+  "wall": "#cfcbc3",
+  "plates": {
+    "panel": {"place": [0, 0, 0], "keyholes": [[0, 70]]}
+  },
+  "parts": [
+    {"name": "ground", "plate": "panel", "color": "#1F2A44", "finish": "matte", "filament": "PLA Matte Dark Blue", "ams": 1},
+    {"name": "dots",   "plate": "panel", "color": "#F08A24", "finish": "matte", "filament": "PLA Matte Mandarin Orange", "ams": 2}
+  ],
+  "print": {
+    "orientation": "face up, as exported",
+    "layer_height": 0.2,
+    "walls": 2,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid (dots: 100%, they are solid at 2 walls)",
+    "supports": "none",
+    "colour_changes": "one change: the ground is navy up to 8 mm, every layer above is orange (no purge per layer)"
+  }
+}

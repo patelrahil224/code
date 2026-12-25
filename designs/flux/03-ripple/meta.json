@@ -1,0 +1,27 @@
+{
+  "id": "03",
+  "name": "RIPPLE",
+  "frame": "The panel as two stones dropped into a still pond",
+  "read": "ripples in water",
+  "generator": "tools/flux/gen_ripple.py",
+  "size_mm": [246, 196],
+  "wall": "#c4c2bd",
+  "plates": {
+    "panel": {"place": [0, 0, 0], "keyholes": [[-60, 30], [60, 30]]}
+  },
+  "parts": [
+    {"name": "base", "plate": "panel", "color": "#23405E", "finish": "matte", "filament": "PLA Matte Dark Blue", "ams": 1},
+    {"name": "t1",   "plate": "panel", "color": "#4C7A9E", "finish": "matte", "filament": "PLA Matte Marine / Steel Blue", "ams": 2},
+    {"name": "t2",   "plate": "panel", "color": "#9DBFD6", "finish": "matte", "filament": "PLA Matte Sky / Ice Blue", "ams": 3},
+    {"name": "t3",   "plate": "panel", "color": "#E9F1F5", "finish": "matte", "filament": "PLA Matte Ivory / Bone White", "ams": 4}
+  ],
+  "print": {
+    "orientation": "face up, as exported",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "colour_changes": "colour by height: one change at each of the 3 terrace steps (≈ 3 changes in total, no per-layer purge)"
+  }
+}
