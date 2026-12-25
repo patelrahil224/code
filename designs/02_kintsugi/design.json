@@ -1,0 +1,85 @@
+{
+  "id": "02",
+  "name": "KINTSUGI",
+  "frame": "The clock as a repaired heirloom",
+  "methods": [
+    "Kintsugi / wabi-sabi / shibui",
+    "Voronoi fracture (impact-radial seeds)",
+    "TRIZ 1 Segmentation",
+    "TRIZ 40 Composite"
+  ],
+  "size_mm": [
+    240,
+    240
+  ],
+  "face_z": 3,
+  "wall": "#e8e2d6",
+  "parts": [
+    {
+      "name": "shards",
+      "role": "body",
+      "color": "#2E2C2B",
+      "finish": "matte",
+      "filament": "PLA Matte Charcoal (or Marble/Stone PLA)",
+      "ams": 1,
+      "above_hands": false
+    },
+    {
+      "name": "gold",
+      "role": "body",
+      "color": "#B8892A",
+      "finish": "metal",
+      "filament": "PLA Silk Gold",
+      "ams": 2
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 62,
+      "color": "#B8892A",
+      "finish": "metal",
+      "filament": "PLA Silk Gold"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 90,
+      "color": "#B8892A",
+      "finish": "metal",
+      "filament": "PLA Silk Gold"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 92,
+      "color": "#EEE7D8",
+      "finish": "satin",
+      "filament": "PLA Ivory (optional)"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
+  ],
+  "print": {
+    "orientation": "Face up. Load shards + gold as one object with two parts; gold = AMS slot 2. The colour change happens once at z = 2.0 except inside the 12 hour bars.",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "4 / 4 (ironing on top surfaces for a glazed look)",
+    "infill": "15% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100% infill, silk gold; print flat",
+    "time_estimate": "~7 h"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "05",
+  "name": "GROOVE",
+  "frame": "The clock as a record of a sound",
+  "methods": ["Music / vinyl analogy (label = centre, tonearm = minute)", "Variable-area waveform modulation", "Emergent indices: hour transients align into 12 rays", "Pierced-free single-colour relief read by light"],
+  "size_mm": [240, 240],
+  "face_z": 3,
+  "wall": "#2f4a4a",
+  "parts": [
+    {"name": "disc",   "role": "body", "color": "#151515", "finish": "gloss", "filament": "PLA Basic Black (or PETG Black for vinyl gloss)", "ams": 1},
+    {"name": "label",  "role": "body", "color": "#EADFC8", "finish": "matte", "filament": "PLA Matte Ivory/Cream", "ams": 2},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 52, "color": "#EADFC8", "finish": "matte", "filament": "PLA Matte Cream"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 98, "color": "#B87333", "finish": "silk", "filament": "PLA Silk Copper"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 96, "color": "#C0392B", "finish": "satin", "filament": "PLA Red (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up. Disc + label as one object, label = AMS 2 (only the top 0.4 mm changes colour).",
+    "layer_height": "0.2 (0.12 for the top 1.2 mm with variable layer height for crisp lands)",
+    "walls": 2,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~6 h"
+  }
+}

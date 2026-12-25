@@ -1,0 +1,28 @@
+{
+  "id": "07",
+  "name": "ROSE WINDOW",
+  "frame": "The clock as a window",
+  "methods": ["Gothic tracery: equilateral lancets, Y-tracery, trefoils", "Ma — negative space; the wall is the glass", "TRIZ 31 Porous material", "Hours = lights (one lancet per hour)"],
+  "size_mm": [240, 240],
+  "face_z": 3,
+  "wall": "#7a3b2e",
+  "parts": [
+    {"name": "tracery", "role": "body", "color": "#ECE6D8", "finish": "matte", "filament": "PLA Matte Ivory / Bone (or Stone PLA)", "ams": 1},
+    {"name": "hour",    "role": "hand", "kind": "hour",   "length": 58, "color": "#1E1E1E", "finish": "satin", "filament": "PLA Black"},
+    {"name": "minute",  "role": "hand", "kind": "minute", "length": 90, "color": "#1E1E1E", "finish": "satin", "filament": "PLA Black"},
+    {"name": "second",  "role": "hand", "kind": "second", "length": 92, "color": "#8E1B1B", "finish": "satin", "filament": "PLA Burgundy (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up, single colour. Openwork: enable 'Avoid crossing walls' and 'Only one wall on top surfaces' off.",
+    "layer_height": 0.16,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "20% gyroid (thin bars need solid-ish fill)",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~5 h",
+    "tip": "Hang 5–10 mm proud of a coloured wall or put a coloured card behind it: the openings become stained glass."
+  }
+}

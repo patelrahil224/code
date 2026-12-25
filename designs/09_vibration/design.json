@@ -1,0 +1,30 @@
+{
+  "id": "09",
+  "name": "VIBRATION",
+  "frame": "The clock as an optical event",
+  "methods": ["Op / kinetic art (Soto vibration, Riley)", "Moiré: concentric field vs radial grille with parallax gap", "TRIZ 17 Another dimension", "Black/white + one signal red"],
+  "size_mm": [240, 240],
+  "face_z": 9,
+  "wall": "#cfcac0",
+  "parts": [
+    {"name": "plate",  "role": "body", "color": "#141414", "finish": "matte", "filament": "PLA Matte Black", "ams": 1},
+    {"name": "rings",  "role": "body", "color": "#F5F5F2", "finish": "matte", "filament": "PLA Matte White", "ams": 2},
+    {"name": "grille", "role": "body", "color": "#F5F5F2", "finish": "matte", "filament": "PLA Matte White (separate print)", "above_hands": false},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 60,  "color": "#F5F5F2", "finish": "matte", "filament": "PLA Matte White"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 96,  "color": "#F5F5F2", "finish": "matte", "filament": "PLA Matte White"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 100, "color": "#E10600", "finish": "satin", "filament": "PLA Red"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "plate + rings: face up, one object, 2 parts (AMS). grille: separate print, flat (it is a 1.5 mm sheet) — it drops onto the 12 locating pegs; a dot of CA on 4 pegs.",
+    "layer_height": "0.2 plate / 0.12 grille",
+    "walls": 2,
+    "top_bottom": "4 / 4",
+    "infill": "15% gyroid (plate), 100% (grille)",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~6 h + 1.5 h",
+    "assembly": "Stack: movement → plate (hollow platform) → grille hub → washer + nut. Material at the shaft = 1.5 platform roof + 1.5 grille = 3.0 mm."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "06",
+  "name": "COFFER",
+  "frame": "The clock as brutalist architecture",
+  "methods": ["Architecture: coffered slab (Pantheon plan, Kahn/Breuer)", "Structure = index (ribs on the hour angles)", "Monolithic material honesty (Brutalism)", "One signal colour (Braun rule)"],
+  "size_mm": [236, 236],
+  "face_z": 12,
+  "wall": "#d6d2ca",
+  "parts": [
+    {"name": "slab",   "role": "body", "color": "#A7A39C", "finish": "matte", "filament": "PLA Marble / Matte Ash Grey (concrete look)", "ams": 1},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 64,  "color": "#2A2A2A", "finish": "matte", "filament": "PLA Matte Charcoal"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 100, "color": "#E8590C", "finish": "matte", "filament": "PLA Matte Mandarin Orange"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 104, "color": "#2A2A2A", "finish": "matte", "filament": "PLA Charcoal (optional)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up. Single colour; Marble PLA gives a cast-concrete look.",
+    "layer_height": 0.24,
+    "walls": 3,
+    "top_bottom": "5 / 4",
+    "infill": "10% gyroid (the slab is 12 mm thick: keep infill low)",
+    "supports": "none (all coffer steps are vertical walls)",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~11 h",
+    "weight_g": "≈ 230"
+  }
+}

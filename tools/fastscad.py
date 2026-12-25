@@ -78,7 +78,7 @@ class Parser:
         if k == "num":
             return float(v)
         if k == "str":
-            return bytes(v[1:-1], "utf-8").decode("unicode_escape")
+            return re.sub(r"\\(.)", r"\1", v[1:-1])
         if v in ("true", "false"):
             return v == "true"
         if v == "undef":

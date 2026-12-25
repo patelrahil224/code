@@ -44,7 +44,7 @@ sweep movement (Amazon "12888" class or Bambu Lab Clock Kit 011).
 - [x] T2 Plan + design briefs (`docs/PLAN.md`, `docs/DESIGN_BRIEFS.md`)
 - [x] T3 Core library `lib/clock.scad` + calibration print
 - [x] T4 Build pipeline (`tools/build.py`, `tools/render_blender.py`)
-- [ ] T5 Designs 01–05
+- [x] T5 Designs 01–05
 - [ ] T6 Designs 06–10
 - [ ] T7 Designs 11–15
 - [ ] T8 Designs 16–20

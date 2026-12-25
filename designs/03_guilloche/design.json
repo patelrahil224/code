@@ -1,0 +1,28 @@
+{
+  "id": "03",
+  "name": "GUILLOCHÉ",
+  "frame": "The clock as an engine-turned jewel",
+  "methods": ["Rose-engine guilloché (hypotrochoid ribbons)", "Flinqué sun-ray", "Negative-space indices (wall shows through)", "Blued-steel tradition for hands"],
+  "size_mm": [232, 232],
+  "face_z": 3,
+  "wall": "#3b4a5a",
+  "parts": [
+    {"name": "dial",   "role": "body", "color": "#C8CACC", "finish": "silk", "filament": "PLA Silk Silver", "ams": 1},
+    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 60, "color": "#1F3A93", "finish": "silk", "filament": "PLA Silk Blue (blued-steel look)"},
+    {"name": "minute", "role": "hand", "kind": "minute", "length": 86, "color": "#1F3A93", "finish": "silk", "filament": "PLA Silk Blue"},
+    {"name": "second", "role": "hand", "kind": "second", "length": 92, "color": "#1F3A93", "finish": "silk", "filament": "PLA Silk Blue (or kit hand)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Face up, single colour.",
+    "layer_height": "0.12 for the top 1 mm (variable layer height) — 0.2 below. Fine line-work needs the thin layers.",
+    "walls": 2,
+    "top_bottom": "5 / 4",
+    "infill": "15% grid",
+    "supports": "none",
+    "line_width": "0.42 mm outer wall; lines are 0.9 mm = 2 perimeters, no gap fill",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~6 h"
+  }
+}

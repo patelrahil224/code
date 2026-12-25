@@ -1,0 +1,111 @@
+{
+  "id": "08",
+  "name": "NEOPLASTIC",
+  "frame": "The clock as a composition",
+  "methods": [
+    "De Stijl / Neoplasticism (planes, lines, primaries)",
+    "Golden-section placement of the shaft",
+    "TRIZ 4 Asymmetry",
+    "Only 12/3/6/9 marked — one primary each"
+  ],
+  "size_mm": [
+    240,
+    248
+  ],
+  "face_z": 3,
+  "wall": "#dedbd4",
+  "parts": [
+    {
+      "name": "white",
+      "role": "body",
+      "color": "#F4F1EA",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory White",
+      "ams": 1
+    },
+    {
+      "name": "black",
+      "role": "body",
+      "color": "#151515",
+      "finish": "matte",
+      "filament": "PLA Matte Charcoal",
+      "ams": 2
+    },
+    {
+      "name": "red",
+      "role": "body",
+      "color": "#D0312D",
+      "finish": "matte",
+      "filament": "PLA Matte Scarlet Red",
+      "ams": 3,
+      "above_hands": true
+    },
+    {
+      "name": "blue",
+      "role": "body",
+      "color": "#1F4E9C",
+      "finish": "matte",
+      "filament": "PLA Matte Marine Blue",
+      "ams": 4,
+      "above_hands": true
+    },
+    {
+      "name": "yellow",
+      "role": "body",
+      "color": "#F2C12E",
+      "finish": "matte",
+      "filament": "PLA Matte Lemon Yellow",
+      "ams": 5,
+      "above_hands": true
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 56,
+      "color": "#151515",
+      "finish": "matte",
+      "filament": "PLA Matte Charcoal"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 82,
+      "color": "#151515",
+      "finish": "matte",
+      "filament": "PLA Matte Charcoal"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 86,
+      "color": "#D0312D",
+      "finish": "matte",
+      "filament": "PLA Red (optional)"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
+  ],
+  "print": {
+    "orientation": "Face up. Five parts, one object. Needs 5 filaments: AMS + external spool, two AMS units, or print the yellow plane separately and glue it on (it sits on the white plate).",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "15% grid",
+    "supports": "none",
+    "hands": "0.12 mm, 100%",
+    "time_estimate": "~7 h"
+  }
+}
