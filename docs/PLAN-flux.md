@@ -28,7 +28,7 @@ without supports and hang flush on Ø4 screws in printed keyholes.
 - [x] T6 `tools/flux/build.py` + `render_blender.py` (wall, raking light, light-switch scale cue)
 - [x] T7 Design 01 STREAM end-to-end (check fails first → build → check passes → render)
 - [x] T8 Design 02 MOIRÉ
-- [ ] T9 Design 03 RIPPLE
+- [x] T9 Design 03 RIPPLE
 - [ ] T10 Design 04 SUNRISE
 - [ ] T11 Design 05 HALFTONE
 - [ ] T12 Design 06 WEAVE
