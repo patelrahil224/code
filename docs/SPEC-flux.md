@@ -38,9 +38,9 @@
 ```
  back (wall side, z = 0)            section through slot
    ___                                ┌──────────── skin ≥ 1.6 ─────┐
-  / O \  ← entry Ø 9.5                │   head cavity 3.6 high,     │
+  / O \  ← entry Ø 9.5                │   head cavity 4.0 high,     │
   | | |  ← slot 4.8 wide, 8 travel    │   Ø 9.5 wide along slot     │
   |_|_|     (screw seats at top)      └─ lip 2.0 ─┘ slot ─└─ lip ───┘
 ```
-Hang: drive the screw leaving 3.0 mm of head proud of the wall, enter the round hole, slide the panel **down** 8 mm. The screw seats at `y_entry + KH_TRAVEL`.
-Minimum thickness at a keyhole: 2.0 + 3.6 + 1.6 = **7.2 mm**.
+Hang: drive the screw until the underside of its head is 2.4 mm off the wall (a 2.4 mm shim, e.g. the printed gauge), enter the round hole, slide the panel **down** 8 mm. The screw seats at `y_entry + KH_TRAVEL`.
+Minimum thickness at a keyhole: 2.0 + 4.0 + 1.6 = **7.6 mm**.

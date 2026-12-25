@@ -23,7 +23,7 @@ without supports and hang flush on Ø4 screws in printed keyholes.
 - [x] T1 Research (3 threads) → `research_notes/flux/`, `reports/Flux wall art research.md`
 - [x] T2 Spec, briefs (15 → 10), morphological box + `tools/flux/morph_check.py` (exit 0)
 - [x] T3 This plan
-- [ ] T4 `lib/wallart.scad` + `tools/flux/lib.py` + keyhole calibration print `calibration/keyhole_test.scad`
+- [x] T4 `lib/wallart.scad` + `tools/flux/lib.py` + keyhole calibration print `calibration/keyhole_test.scad`
 - [ ] T5 `tools/flux/check.py` + `tests/flux/test_checks.py` (each check fails on its broken sample)
 - [ ] T6 `tools/flux/build.py` + `render_blender.py` (wall, raking light, light-switch scale cue)
 - [ ] T7 Design 01 STREAM end-to-end (check fails first → build → check passes → render)

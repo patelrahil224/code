@@ -26,7 +26,7 @@ Community references (no formal standard):
 - Slot ≥ 4 mm, ≤ hole − 2 mm; pocket ~6 mm deep ([Printables keyhole negative](https://www.printables.com/model/1324283-keyhole-hanger-negative-volume)).
 - Clock collection used 9.5 mm head / 4.8 mm slot / 3.5 mm cavity.
 
-**Chosen (lib/wallart.scad):** entry hole Ø 9.5, slot 4.8 wide × 8 travel, lip 2.0, head cavity 3.6 high and Ø 9.5 wide, skin above ≥ 1.6 → keyhole zone ≥ 7.2 mm thick. Screw: Ø 4 mm pan/round-head wood screw, head ≤ Ø 8.5 × 3.2 mm, left 3 mm proud of the wall/plug.
+**Chosen (lib/wallart.scad):** entry hole Ø 9.5, slot 4.8 wide × 8 travel, lip 2.0, head cavity 4.0 high and Ø 9.5 wide, skin above ≥ 1.6 → keyhole zone ≥ 7.6 mm thick. Screw: Ø 4 mm pan/round-head wood screw, head ≤ Ø 8.5 × 3.2 mm, underside of the head 2.4 mm off the wall.
 
 ## Safety / load
 Decorative, no mains, no heat, no food. Panel mass ≤ 0.6 kg; Ø4 screw into plug or stud. **PLA creeps above ~50 °C** (clock research): no direct sun / above radiators; PETG for those spots. Small parts (moiré posts) are a choking hazard only if detached — glued.
