@@ -15,10 +15,10 @@ Fifteen briefs were drafted (1.5 × N); the ten strongest and most different wer
 
 ## 02 · MOIRÉ
 - **Frame:** the panel as **two radio stations slightly out of tune**.
-- **Analogy:** signal beat frequency. Carrier A → printed radial lines on the ground; carrier B → black ring walls standing 6 mm proud; beat → large moiré fringes; tuning → the viewer's position (parallax shifts the centres).
-- **Rule:** two concentric-ring gratings of 3 mm pitch, centres 8 mm apart and both off-centre: black ring walls 6 mm tall stand over black rings printed flush into a white ground.
-- **Discipline:** Op art, strict black/white. **TRIZ 17 Another dimension:** the second grating stands 6 mm off the ground so the pattern moves as you walk.
-- **Palette:** Matte White ground, Matte Black inlay lines and grille.
+- **Analogy:** signal beat frequency. Carrier A → printed radial lines on the ground; carrier B → ivory ring walls standing 3.5 mm proud; beat → large moiré fringes; tuning → the viewer's position (parallax shifts the centres).
+- **Rule:** two concentric-ring gratings of 3 mm pitch, centres 8 mm apart and both off-centre: ivory ring walls 3.5 mm tall stand over black rings printed flush into the ivory ground.
+- **Discipline:** Op art, strict black/white. **TRIZ 17 Another dimension:** the second grating stands 3.5 mm off the ground so the pattern moves as you walk.
+- **Palette:** Matte Ivory ground and walls, Matte Black flush rings.
 - **One-second read:** "it shimmers and moves when I walk past."
 
 ## 03 · RIPPLE
@@ -32,7 +32,7 @@ Fifteen briefs were drafted (1.5 × N); the ten strongest and most different wer
 ## 04 · SUNRISE
 - **Frame:** the panel as **a time-lapse**.
 - **Analogy:** photography sequence. Frames → three square panels; sun altitude → the arc's centre rising panel by panel; atmosphere → concentric bands.
-- **Rule:** sun disc + bands with golden-ratio radii (26, 42, 68 mm) clipped by a common horizon; the sun's centre climbs −66 → −28 → +8 mm across the three panels. Each band is a terrace 1.8 mm higher toward the sun.
+- **Rule:** sun disc + bands with golden-ratio radii (26, 42, 68 mm) clipped by a common horizon; the sun's centre climbs −66 → −28 → +8 mm across the three panels. Each band is a terrace 3 mm higher toward the sun.
 - **Discipline:** mid-century modern, flat earth colours. **TRIZ 1 Segmentation:** a triptych, read left to right.
 - **Palette:** Cream ground, Terracotta, Mustard, Sage (one AMS load prints all three panels).
 - **One-second read:** "the sun rising in three pictures."
@@ -81,7 +81,7 @@ Fifteen briefs were drafted (1.5 × N); the ten strongest and most different wer
 - **Frame:** the panel as **a parametric façade**.
 - **Analogy:** architecture. Building → panel; louvres → 1.3 mm fins on a 4.6 mm pitch; massing → a smooth height field (two soft dunes); sunlight → raking light.
 - **Rule:** one dune field F bends each fin in plan (x = x₀ − A·∂F/∂x, a lens: lines spread over each dune) and sets its height 2.5 + 13.5·F.
-- **Discipline:** parametricism, white fins on charcoal. **TRIZ 2 Taking out:** only the envelope of the form remains, written twice (plan and height).
+- **Discipline:** parametricism, sand fins on forest green. **TRIZ 2 Taking out:** only the envelope of the form remains, written twice (plan and height).
 - **Palette:** Matte Forest ground, Matte Sand fins (black/white read as a radiator in the blind test).
 - **One-second read:** "a wave hidden in lines."
 

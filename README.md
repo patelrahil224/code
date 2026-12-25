@@ -1,5 +1,9 @@
 # TWENTY — 3D-printable art wall clocks
 
+> **Also in this repository: [FLUX](designs/flux/README.md)**, ten modern geometric & flowing
+> wall-art panels (low relief, multi-colour PLA, keyhole-mounted), built with the same pipeline.
+
+
 Twenty original wall clocks. Every one prints on a Bambu Lab printer
 (256 mm bed, no supports) and runs on the ordinary 56 × 56 mm quartz sweep
 movement from Amazon or the Bambu Lab Clock Kit.

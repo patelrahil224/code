@@ -8,6 +8,11 @@ printed keyhole slots.
 ![Contact sheet](../../gallery/flux/contact_sheet.png)
 
 <!-- GALLERY -->
+| [![STREAM](../../gallery/flux/01-stream.jpg)](01-stream/README.md) | [![MOIRÉ](../../gallery/flux/02-moire.jpg)](02-moire/README.md) | [![RIPPLE](../../gallery/flux/03-ripple.jpg)](03-ripple/README.md) | [![SUNRISE](../../gallery/flux/04-sunrise.jpg)](04-sunrise/README.md) | [![HALFTONE](../../gallery/flux/05-halftone.jpg)](05-halftone/README.md) |
+|---|---|---|---|---|
+| **01 · STREAM**<br><sub>The panel as a riverbed seen from above</sub> | **02 · MOIRÉ**<br><sub>The panel as two radio stations slightly out of tune</sub> | **03 · RIPPLE**<br><sub>The panel as two stones dropped into a still pond</sub> | **04 · SUNRISE**<br><sub>The panel as a time-lapse</sub> | **05 · HALFTONE**<br><sub>The panel as a printed image seen through a magnifier</sub> |
+| [![WEAVE](../../gallery/flux/06-weave.jpg)](06-weave/README.md) | [![STRATA](../../gallery/flux/07-strata.jpg)](07-strata/README.md) | [![PORTAL](../../gallery/flux/08-portal.jpg)](08-portal/README.md) | [![TWOFACE](../../gallery/flux/09-twoface.jpg)](09-twoface/README.md) | [![FIN](../../gallery/flux/10-fin.jpg)](10-fin/README.md) |
+| **06 · WEAVE**<br><sub>The panel as a piece of cloth</sub> | **07 · STRATA**<br><sub>The panel as a cliff with a fault line</sub> | **08 · PORTAL**<br><sub>The panel as a doorway you could walk through</sub> | **09 · TWOFACE**<br><sub>The panel as two pictures at once</sub> | **10 · FIN**<br><sub>The panel as a parametric façade</sub> |
 <!-- /GALLERY -->
 
 ## Method

@@ -52,6 +52,6 @@
     "top_bottom": "5 / 4 (the black rings are the top 0.8 mm of the ground)",
     "infill": "12% gyroid",
     "supports": "none",
-    "colour_changes": "one change per layer over the top 4 ground layers (flush rings); everything above 8 mm is black only"
+    "colour_changes": "one change per layer over the top 4 ground layers only (flush black rings); walls are ivory"
   }
 }

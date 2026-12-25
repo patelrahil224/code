@@ -1,5 +1,5 @@
 // FLUX 02 · MOIRÉ — the panel as two radio stations slightly out of tune.
-// Grating A: concentric black ring walls standing WALL_H tall on the ground.
+// Grating A: concentric ivory ring walls standing WALL_H tall on the ground.
 // Grating B: concentric black rings printed flush into the ground, same pitch,
 // centre offset 8 mm from the walls' centre. Both centres sit off-centre, so the
 // rings run out of the disc (a centred ring set would read as a vent). Seen through the slots, B beats against A into
@@ -14,11 +14,11 @@ INLAY_T = 0.8;             // depth of the flush black rings
 PITCH   = 3.0;             // ring pitch of both gratings
 DUTY    = 0.5;             // black ring width / pitch
 WALL_W  = 1.2;             // ring wall width (>= MIN_WALL)
-WALL_H  = 6;               // ring wall height (the parallax depth)
+WALL_H  = 3.5;             // ring wall height (the parallax depth; taller walls hide the black rings)
 CENTRE  = [-34, 22];       // centre of the wall grating (off-centre: rings run out of the disc)
 OFFSET  = [-26, 22];       // centre of the flush grating (8 mm from CENTRE)
 FIELD_R = [12, 112];       // gratings fill the disc inside this radius (about the panel centre)
-HUB_R   = 10;              // solid black dot at CENTRE
+HUB_R   = 10;              // solid ivory dot at CENTRE
 KEYHOLES= [[-60, 40], [60, 40]];
 $fn = 180;
 
@@ -34,14 +34,14 @@ module walls2d() offset(r = 0.5) offset(delta = -0.5) intersection() {
     union() { rings(CENTRE, WALL_W, HUB_R + 1.5, 200); translate(CENTRE) circle(r = HUB_R); }
 }
 module ground() with_keyholes(KEYHOLES) difference() {
-    cylinder(d = D, h = BASE_T);
+    union() {
+        cylinder(d = D, h = BASE_T);
+        translate([0, 0, BASE_T - 0.01]) linear_extrude(WALL_H + 0.01) walls2d();
+    }
     translate([0, 0, BASE_T - INLAY_T]) linear_extrude(INLAY_T + 0.001) lines2d();
 }
-// one black body: the flush rings in the ground + the ring walls on top
-module black() union() {
-    translate([0, 0, BASE_T - INLAY_T]) linear_extrude(INLAY_T) lines2d();
-    translate([0, 0, BASE_T]) linear_extrude(WALL_H) walls2d();
-}
+// the black grating: rings printed flush into the top of the ground
+module black() translate([0, 0, BASE_T - INLAY_T]) linear_extrude(INLAY_T) lines2d();
 
 if (PART == "ground") ground();
 else if (PART == "black") black();

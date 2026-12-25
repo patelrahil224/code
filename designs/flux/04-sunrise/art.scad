@@ -9,7 +9,7 @@ TILE     = 200;               // panel size (> WIDE_PANEL: two keyholes each)
 GAP      = 22;                // wall gap between panels (assembly only)
 CORNER_R = 3;
 BASE_T   = 8;                 // slab (>= KH_MIN_T)
-STEP     = 1.8;               // terrace height
+STEP     = 3.0;               // terrace height
 MARGIN   = 8;                 // clear border around the picture
 HORIZON  = -60;               // y of the horizon on every panel
 FIELD_TOP= -66;           // land below the horizon (6 mm cream line between)               // top of the sage field below the horizon

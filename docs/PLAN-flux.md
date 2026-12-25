@@ -36,8 +36,8 @@ without supports and hang flush on Ø4 screws in printed keyholes.
 - [x] T14 Design 08 PORTAL
 - [x] T15 Design 09 TWOFACE
 - [x] T16 Design 10 FIN
-- [ ] T17 Visual review loop (contact sheet, score 1–5 × 6 criteria, blind read, fix < 4, ≤ 4 rounds) → `docs/REVIEW-flux.md`
-- [ ] T18 Docs: collection README, per-design READMEs, `docs/PRINTING-flux.md`, `docs/INTERFACE-flux.md`, root README link
+- [x] T17 Visual review loop (contact sheet, score 1–5 × 6 criteria, blind read, fix < 4, ≤ 4 rounds) → `docs/REVIEW-flux.md`
+- [x] T18 Docs: collection README, per-design READMEs, `docs/PRINTING-flux.md`, `docs/INTERFACE-flux.md`, root README link
 - [ ] T19 Clean-checkout full build + check; merge into local `main`; push branch
 
 ## Per-design task template (T7–T16)
