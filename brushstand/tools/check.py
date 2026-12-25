@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Verify every built brushstand variant. Exits 1 on any failure and names
+design/variant, rule, measured value and limit.
+
+Rules (sources in docs/SPEC-brushstand.md):
+  watertight      mesh is closed and has positive volume
+  bed             fits 250 x 250 x 250 mm, lies flat on z = 0
+  pocket          pocket at each brush axis is pw x pd (+-0.3) of the library
+  charger         charger body + MIN_CLR per side does not touch the stand
+  handle          brush handle (seat .. seat+150) does not touch the stand
+  removal         lift by LIFT, then pull forward: the handle path is free
+  wall            no wall thinner than MIN_WALL over 3 layers (see c_wall)
+  overhang        no downward face steeper than 45 deg from vertical, except
+                  first layers and the declared bridges (cord channels)
+  bays            each organizer bay is at least its library size
+  stability       tip angle of stand + accessories >= MIN_TIP in every direction
+
+usage: python3 brushstand/tools/check.py [variant ...]
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import manifold3d as mf
+import numpy as np
+import trimesh
+from scipy.spatial import ConvexHull
+from shapely.geometry import Point, Polygon
+from shapely.ops import unary_union
+
+COLL = Path(__file__).resolve().parent.parent
+BED = 250.0
+MIN_WALL = 1.2        # 3 perimeters at 0.4 mm
+MIN_CLR = 0.5         # charger drop-in clearance per side
+HANDLE_L = 150.0      # handle length above the seat (Oral-B / Sonicare ~140-150)
+MAX_OVERHANG = 45.0   # degrees from vertical
+FIRST_LAYERS = 1.0    # mm: the elephant-foot chamfer lives here
+MIN_TIP = 15.0        # degrees
+PETG = 1.27e-3        # g / mm^3
+FILL = 0.55           # effective solid fraction (walls + 15 % infill)
+LOADS = {"toothpaste": 120.0, "interdental": 25.0, "floss": 40.0}  # grams
+
+
+# ------------------------------------------------------------ helpers
+def to_manifold(m: trimesh.Trimesh) -> mf.Manifold:
+    mesh = mf.Mesh(vert_properties=np.asarray(m.vertices, dtype=np.float32),
+                   tri_verts=np.asarray(m.faces, dtype=np.uint32))
+    return mf.Manifold(mesh)
+
+
+def overlap_volume(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
+    return (to_manifold(a) ^ to_manifold(b)).volume()
+
+
+def superellipse(w, d, n, N=120):
+    t = np.linspace(0, 2 * np.pi, N, endpoint=False)
+    c, s = np.cos(t), np.sin(t)
+    return np.c_[w / 2 * np.sign(c) * np.abs(c) ** (2 / n),
+                 d / 2 * np.sign(s) * np.abs(s) ** (2 / n)]
+
+
+def prism(poly2d, z0, z1) -> trimesh.Trimesh:
+    return trimesh.creation.extrude_polygon(Polygon(poly2d), z1 - z0).apply_translation([0, 0, z0])
+
+
+def slice_polys(m, z):
+    sec = m.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+    if sec is None:
+        return []
+    planar, T = sec.to_2D()
+    # to_2D may move the origin: bring polygons back to world x, y
+    polys = []
+    for p in planar.polygons_full:
+        def back(coords):
+            pts = np.c_[np.asarray(coords), np.zeros(len(coords)), np.ones(len(coords))]
+            return (T @ pts.T).T[:, :2]
+        polys.append(Polygon(back(p.exterior.coords), [back(i.coords) for i in p.interiors]))
+    return polys
+
+
+def hole_at(polys, x, y):
+    for p in polys:
+        for i in p.interiors:
+            h = Polygon(i)
+            if h.contains(Point(x, y)):
+                return h
+    return None
+
+
+# ------------------------------------------------------------ checks
+def c_watertight(m, iface, meta):
+    out = []
+    if not m.is_watertight:
+        out.append("watertight: mesh is not closed")
+    if not m.volume > 0:
+        out.append(f"watertight: volume {m.volume:.1f} mm3 <= 0")
+    return out
+
+
+def c_bed(m, iface, meta):
+    ext = m.bounds[1] - m.bounds[0]
+    out = [f"bed: {ax} extent {e:.1f} mm > {BED:.0f}" for ax, e in zip("xyz", ext) if e > BED]
+    if abs(m.bounds[0][2]) > 0.05:
+        out.append(f"bed: lowest point z = {m.bounds[0][2]:.2f}, must be 0")
+    return out
+
+
+def c_pocket(m, iface, meta):
+    out = []
+    z = iface["plinth_h"] / 2 + 3          # above the cord channel
+    polys = slice_polys(m, z)
+    for x in meta["brush_x"]:
+        h = hole_at(polys, x, 0.0)
+        if h is None:
+            out.append(f"pocket: no pocket found at x = {x:.1f}")
+            continue
+        b = h.bounds
+        w, d = b[2] - b[0], b[3] - b[1]
+        for nm, got, want in (("width", w, iface["pw"]), ("depth", d, iface["pd"])):
+            if abs(got - want) > 0.3:
+                out.append(f"pocket: {nm} at x={x:.1f} is {got:.2f} mm, library {want:.2f} +-0.3")
+    return out
+
+
+def c_charger(m, iface, meta):
+    out = []
+    out_poly = Polygon(superellipse(iface["cw"], iface["cd"], iface["n"])).buffer(MIN_CLR, join_style=2)
+    for x in meta["brush_x"]:
+        body = prism(np.asarray(out_poly.exterior.coords)[:-1] + [x, 0], 0.01, iface["ch"])
+        v = overlap_volume(m, body)
+        if v > 0.5:
+            out.append(f"charger: charger + {MIN_CLR} mm clearance at x={x:.1f} hits the stand ({v:.1f} mm3)")
+    return out
+
+
+def handle(iface, x, dz=0.0, dy=0.0):
+    r = iface["handle_d"] / 2
+    c = trimesh.creation.cylinder(radius=r, height=HANDLE_L, sections=96)
+    return c.apply_translation([x, iface["brush_dy"] + dy, iface["seat"] + dz + HANDLE_L / 2])
+
+
+def c_handle(m, iface, meta):
+    out = []
+    for x in meta["brush_x"]:
+        v = overlap_volume(m, handle(iface, x))
+        if v > 0.5:
+            out.append(f"handle: brush handle at x={x:.1f} hits the stand ({v:.1f} mm3)")
+    return out
+
+
+def c_removal(m, iface, meta):
+    out = []
+    for x in meta["brush_x"]:
+        a = handle(iface, x, dz=iface["lift"])
+        b = handle(iface, x, dz=iface["lift"], dy=-250)
+        path = trimesh.convex.convex_hull(np.vstack([a.vertices, b.vertices]))
+        v = overlap_volume(m, path)
+        if v > 0.5:
+            out.append(f"removal: lift {iface['lift']} mm + pull forward at x={x:.1f} collides ({v:.1f} mm3)")
+    return out
+
+
+def thin_at(m, z, r):
+    polys = slice_polys(m, z)
+    if not polys:
+        return None
+    sh = unary_union(polys)
+    return sh.difference(sh.buffer(-r, join_style=1).buffer(r, join_style=1))
+
+
+def c_wall(m, iface, meta):
+    """A wall is too thin where a horizontal slice is thinner than MIN_WALL
+    and stays thin over three layers (1.2 mm) at the same place. A sloped
+    surface meeting a vertical one gives a crescent that moves with z (an
+    edge, not a wall), so it does not persist and is not reported."""
+    r = MIN_WALL / 2
+    for z in np.arange(FIRST_LAYERS + 0.5, m.bounds[1][2] - 1.7, 1.0):
+        t = [thin_at(m, z + dz, r) for dz in (0.0, 0.6, 1.2)]
+        if any(x is None or x.is_empty for x in t):
+            continue
+        keep = t[0].intersection(t[1].buffer(0.3)).intersection(t[2].buffer(0.3))
+        worst = max([g.area for g in getattr(keep, "geoms", [keep])] + [0])
+        if worst > 1.5:
+            return [f"wall: z={z:.1f}..{z + 1.2:.1f} has a wall thinner than {MIN_WALL} mm (area {worst:.1f} mm2)"]
+    return []
+
+
+def c_overhang(m, iface, meta):
+    lim = -math.sin(math.radians(90 - MAX_OVERHANG)) - 0.01   # normal_z below this = too steep
+    n, c, a = m.face_normals, m.triangles_center, m.area_faces
+    bad = (n[:, 2] < lim) & (c[:, 2] > FIRST_LAYERS)
+    for x0, x1, y0, y1, z1 in meta["bridges"]:
+        inb = (c[:, 0] > x0 - 0.01) & (c[:, 0] < x1 + 0.01) & (c[:, 1] > y0 - 0.01) & \
+              (c[:, 1] < y1 + 0.01) & (c[:, 2] < z1 + 0.01)
+        bad &= ~inb
+    area = a[bad].sum()
+    if area > 2.0:
+        zs = c[bad][:, 2]
+        return [f"overhang: {area:.1f} mm2 steeper than {MAX_OVERHANG} deg, z {zs.min():.1f}..{zs.max():.1f}"]
+    return []
+
+
+def c_bays(m, iface, meta):
+    out = []
+    for name, x, y, w, d, floor, h in meta["bays"]:
+        hole = hole_at(slice_polys(m, floor + 3), x, y)
+        if hole is None:
+            out.append(f"bays: {name} bay not found")
+            continue
+        b = hole.bounds
+        if b[2] - b[0] < w - 0.3 or b[3] - b[1] < d - 0.3:
+            out.append(f"bays: {name} is {b[2]-b[0]:.1f} x {b[3]-b[1]:.1f}, needs {w} x {d}")
+    return out
+
+
+def tip_angle(m, meta):
+    mass = m.volume * PETG * FILL
+    com = m.center_mass * mass
+    total = mass
+    for name, x, y, w, d, floor, h in meta["bays"]:
+        g = LOADS.get(name, 0)
+        com = com + g * np.array([x, y, floor + 40])
+        total += g
+    com = com / total
+    base = m.vertices[m.vertices[:, 2] < 0.01][:, :2]
+    hull = Polygon(base[ConvexHull(base).vertices])
+    p = Point(com[0], com[1])
+    if not hull.contains(p):
+        return -1.0, com, total
+    dist = hull.exterior.distance(p)
+    return math.degrees(math.atan2(dist, com[2])), com, total
+
+
+def c_stability(m, iface, meta):
+    ang, com, g = tip_angle(m, meta)
+    if ang < MIN_TIP:
+        return [f"stability: tip angle {ang:.1f} deg < {MIN_TIP} (CoM {com.round(1).tolist()}, {g:.0f} g)"]
+    return []
+
+
+CHECKS = [c_watertight, c_bed, c_pocket, c_charger, c_handle, c_removal,
+          c_wall, c_overhang, c_bays, c_stability]
+
+
+def check_file(stl: Path):
+    m = trimesh.load(stl, force="mesh")
+    meta = json.loads(stl.with_suffix(".iface.json").read_text())
+    probs = []
+    for c in CHECKS:
+        try:
+            probs += c(m, meta["iface"], meta)
+        except Exception as e:  # noqa: BLE001
+            probs.append(f"{c.__name__[2:]}: check crashed: {e}")
+    ang, _, _ = tip_angle(m, meta)
+    return probs, ang
+
+
+def main():
+    want = set(sys.argv[1:])
+    stls = sorted(COLL.glob("designs/*/stl/*.stl"))
+    if not stls:
+        print("no STLs: run tools/build.py first")
+        sys.exit(1)
+    failed = 0
+    for f in stls:
+        if want and f.stem not in want:
+            continue
+        probs, ang = check_file(f)
+        tag = f"{f.parent.parent.name}/{f.stem}"
+        if probs:
+            failed += 1
+            for p in probs:
+                print(f"FAIL {tag}: {p}")
+        else:
+            print(f"pass {tag:40s} ({len(CHECKS)} checks, tip angle {ang:.0f} deg)")
+    print(f"\n{failed} variant(s) failed" if failed else "\nall variants pass")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

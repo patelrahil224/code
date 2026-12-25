@@ -291,7 +291,11 @@ def ev(node):
             return EMPTY
         if a.get("r") is not None and a.get("r") != 0:
             r = a["r"]
-            return Geo(2, g.obj.offset(r, mf.JoinType.Round, circular_segments=frags(abs(r), a)))
+            n = frags(abs(r), a)
+            try:  # manifold3d < 3.1
+                return Geo(2, g.obj.offset(r, mf.JoinType.Round, circular_segments=n))
+            except TypeError:  # manifold3d >= 3.1 renamed the argument
+                return Geo(2, g.obj.offset(r, mf.JoinType.Round, quality=n))
         d = a.get("delta", 0) or 0
         jt = mf.JoinType.Square if a.get("chamfer") else mf.JoinType.Miter
         return Geo(2, g.obj.offset(d, jt, miter_limit=2.0))

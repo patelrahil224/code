@@ -24,6 +24,10 @@ print-ready STL and multi-part 3MF files.
 | **17 · TYPECROP**<br><sub>The clock as a poster</sub> | **18 · NAUTILUS**<br><sub>The clock as growth by proportion</sub> | **19 · HARMONOGRAPH**<br><sub>The clock as a pendulum's drawing</sub> | **20 · ORIGAMI**<br><sub>The clock as a folded sheet</sub> |
 <!-- /GALLERY -->
 
+## Also in this repository
+
+- **[BRUSHSTAND](brushstand/README.md)**: charging stands for electric toothbrushes (Oral-B 3757 and Philips Sonicare HX6100 chargers), in a MINIMAL and an ORGANIZER design for one or two brushes.
+
 ## How the designs were made
 
 A deep-research pass (3 parallel research threads, see

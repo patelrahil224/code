@@ -1,0 +1,58 @@
+# BRUSHSTAND: charging stands for electric toothbrushes
+
+Two 3D-printable stands that hold the toothbrush's **original charger** and steady the brush. Each comes for **Oral-B / Braun (Type 3757 charger)** and **Philips Sonicare (HX6100 charger)**, for **one or two brushes**: 8 ready-to-print files.
+
+![Contact sheet](../gallery/brushstand-contact-sheet.jpg)
+
+| | **01 · MINIMAL**: the stand as a plinth | **02 · ORGANIZER**: the stand as a small skyline |
+|---|---|---|
+| | ![](renders/minimal-oralb-2-empty.png) | ![](renders/organizer-sonicare-1-empty.png) |
+| Holds | charger(s) + brush(es) | charger(s) + brush(es) + toothpaste, interdental brushes, floss |
+| Files | [designs/01_minimal](designs/01_minimal/README.md) | [designs/02_organizer](designs/02_organizer/README.md) |
+
+## How it works
+
+- **The charger drops into a through-pocket** (0.75 mm play per side) and stands on the counter itself. The stand never carries it, never covers it, and water drains out underneath.
+- **The cable runs out the back** through a 7 × 6 mm channel under the rim.
+- **A sloped, open-front collar** at handle mid-height catches a knocked brush. Lift the brush 15 mm and tilt it out. The collar's 43.6° slope is what lets it print without supports.
+- **PETG, one colour, no supports**, 0.2 mm layers. Every variant fits a 256 mm bed (the largest is 198 × 86 × 108 mm).
+
+## Print this first
+
+**`calibration/fit-test-oralb.stl`** or **`calibration/fit-test-sonicare.stl`**: a 5 mm ring with the exact pocket outline, about 10 minutes. The Oral-B footprint (46.7 × 59.9 mm) comes from a third-party measurement. The Sonicare footprint (Ø 52 mm) is **assumed**: no official figure was found. If the ring doesn't fit, measure your charger and change the one `charger()` line in [`lib/brushstand.scad`](lib/brushstand.scad). All eight stands follow.
+
+## Files
+
+```
+brushstand/
+  lib/brushstand.scad        charger table, pocket, cord channel, spine, collar, bay sizes, rules
+  designs/01_minimal/        stand.scad · meta.json · README · stl/ (STL + 3MF + .iface.json per variant)
+  designs/02_organizer/      same
+  calibration/               fit-test rings for both chargers
+  renders/                   loaded and empty studio renders of every variant
+  tools/build.py             OpenSCAD → Manifold → STL / 3MF, interface report
+  tools/check.py             10 automatic checks (below)
+  tools/test_checks.py       proves every check can fail
+  tools/render.py            Blender renders with generic stand-in props
+  tools/contact_sheet.py, gen_docs.py
+docs/SPEC-brushstand.md, DESIGN_BRIEFS-brushstand.md, PLAN-brushstand.md
+```
+
+## Rebuild and verify
+
+```
+pip install trimesh manifold3d shapely scipy networkx lxml pillow
+sudo apt install openscad blender
+python3 brushstand/tools/build.py         # 8 stands + 2 fit tests
+python3 brushstand/tools/check.py         # must print "all variants pass"
+python3 brushstand/tools/test_checks.py   # must print "all checks proven"
+python3 brushstand/tools/render.py && python3 brushstand/tools/contact_sheet.py
+```
+
+Checks: watertight · fits the bed and lies flat · pocket matches the library · charger + 0.5 mm clearance is free · Ø 31 mm handle is free · lift-and-tilt removal path is free · no wall under 1.2 mm · no overhang over 45° except the cord-channel bridges · bays at least their library size · tip angle ≥ 15° with toothpaste, floss and interdentals loaded.
+
+Not checked by software: the real charger and handle sizes (print the fit test), the cable exit position of your charger, and the first real print.
+
+## Selling
+
+The brand names are only for compatibility ("for Oral-B 3757 chargers"). Use no logos or brand typefaces. The stand doesn't modify the mains-powered charger; keep the plug away from splashes.
