@@ -1,0 +1,21 @@
+{
+ "slug": "shukhov",
+ "title": "SHUKHOV",
+ "frame": "The stand as a structure made only of straight lines",
+ "one_second_read": "a tiny lattice cooling tower carrying a dish",
+ "analogy": "Shukhov's hyperboloid radio towers: tower = stand, antenna dish = head, steel rods = printed straight struts, ring beams = base ring and top ring",
+ "rule": "Hyperboloid of one sheet as a ruled surface: two rings of 16 points, the top ring turned by +-110 deg, every pair joined by a straight strut; the two families cross into a diamond lattice with a waist",
+ "discipline": "Structural expressionism (Shukhov, Candela, Nervi): the structure is the ornament; SCAMPER eliminate (no walls, only lines)",
+ "parts": [
+  {"name": "tower", "colour": {"name": "graphite", "hex": "#3A3D40"}, "material": "PETG", "print_rotate": [0, 0, 0], "infill": 30, "plate": "tower",
+   "note": "Upright as modelled. Struts lean at most 37 deg."},
+  {"name": "head",  "colour": {"name": "warm white", "hex": "#F1EFEA"}, "material": "PETG", "print_rotate": [-70, 0, 0], "infill": 15, "plate": "head"},
+  {"name": "pin",   "colour": {"name": "warm white", "hex": "#F1EFEA"}, "material": "PETG", "print_rotate": [0, 0, 0], "infill": 100, "plate": "head", "qty": 2, "assembly": false}
+ ],
+ "process": {"layer_height": 0.16, "walls": 3, "top_bottom_layers": 5, "supports": "none", "brim": "none", "note": "0.16 mm layers and 'avoid crossing walls' give the cleanest struts; slow outer walls to 60 mm/s"},
+ "bridges": [
+  {"part": "tower", "box": [-4.5, 4.5, 20, 110, 4.0, 6.5], "why": "roof of the cable groove under the plinth, 7 mm span"}
+ ],
+ "camera": {"az": -34, "el": 12},
+ "assembly": "Pin and glue the head to the plate on top of the tower. Lay the cable in the notch, press the puck in, take the cable back through the hole in the plate, down the empty core of the tower, through the hole in the plinth and out of the groove at the back."
+}
