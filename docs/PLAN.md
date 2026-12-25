@@ -52,7 +52,7 @@ sweep movement (Amazon "12888" class or Bambu Lab Clock Kit 011).
 - [x] T10 Docs: README gallery, printing guide, movement/DFM reference
 - [x] T11a Verify: every part watertight, fits bed, sweep clearance, colour bodies disjoint (`tools/build.py --check` passes for all 20)
 - [x] T11b Merge into local `main`
-- [ ] T11c Push branch + `main` to GitHub (blocked: GitHub App lacks access to the repo — retry each resume), then delete the resume loop
+- [x] T11c Push branch + `main` to GitHub, delete the resume loop
 
 ## Verification per design
 - `openscad` exports every part without CGAL errors.
