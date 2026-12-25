@@ -35,4 +35,4 @@
 - [x] X16 Design 19 CELLS (jigsaw tiles)
 - [x] X17 Visual review loop (contact sheet, seam detail renders, blind read, ≤ 4 rounds) → `docs/REVIEW-flux-xl.md`
 - [x] X18 Docs: collection README (XL section), per-design READMEs with tile map + assembly, `docs/ASSEMBLY-flux-xl.md`
-- [ ] X19 Clean-checkout build + check; merge into local `main`; push branch
+- [x] X19 Clean-checkout build + check; merge into local `main`; push branch
