@@ -12,12 +12,12 @@ K      = 9;             // rings
 J      = 24;            // angular divisions (hours + half hours)
 R0     = 14;  R1 = 118;
 FACE_Z = HUB_T;
-LOW    = 2.4;           // valley height
+LOW    = 1.4;           // valley height: folds go DOWN below the datum (free)
 SWEEP  = 90;
 function rr(k) = R0 + (R1 - R0) * k / K;
 // ridge amplitude: <= FACE_Z + 2 - LOW inside the sweep, rising at the rim
-function amp(k) = rr(k) < SWEEP ? 2.55 * (0.45 + 0.55 * k / K) : 2.55 + 7 * (rr(k) - SWEEP) / (R1 - SWEEP);
-function zv(k, j) = j % 2 == 0 ? LOW : LOW + amp(k) * (k % 2 == 1 ? 1 : 0.38);
+function amp(k) = rr(k) < SWEEP ? 3.55 * (0.55 + 0.45 * k / K) : 3.55 + 8 * (rr(k) - SWEEP) / (R1 - SWEEP);
+function zv(k, j) = j % 2 == 0 ? LOW : LOW + amp(k) * (k % 2 == 1 ? 1 : 0.2);
 function V(k, j) = let(a = ca(j * 360 / J)) [rr(k) * cos(a), rr(k) * sin(a), zv(k, j % J)];
 
 // prism under the planar triangle p,q,s down to z = 0 (winding auto-fixed:

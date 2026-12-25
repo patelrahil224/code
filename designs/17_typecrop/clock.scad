@@ -21,7 +21,7 @@ module numeral(s, pos, rot = 0) {
         offset(delta = -0.01) sheet2d();
     }
 }
-module twelve2d() { numeral("12", [0, HALF - 18]); }
+module twelve2d() { numeral("12", [0, HALF - 32]); }
 module others2d() {
     numeral("3", [HALF - 14, 0]);
     numeral("6", [0, -HALF + 20]);
@@ -38,7 +38,12 @@ module cropmarks2d() {
         square([10, 0.8], center = true); square([0.8, 10], center = true);
     }
 }
-module ink2d() { others2d(); minors2d(); difference() { cropmarks2d(); offset(delta = 1) { twelve2d(); others2d(); } } }
+module ink2d() {
+    difference() {
+        union() { others2d(); minors2d(); difference() { cropmarks2d(); offset(delta = 1) { twelve2d(); others2d(); } } }
+        twelve2d();          // red wins where the 12 meets the 3 / 9
+    }
+}
 
 module inlay(shape2d_id) {
     translate([0, 0, PLATE - INLAY]) linear_extrude(INLAY)

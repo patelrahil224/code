@@ -25,7 +25,7 @@ module sea() {
 }
 module coral() {
     difference() {
-        translate([0, 0, PLATE - 0.01]) linear_extrude(RELIEF) for (p = PATTERN) polygon(p[0], p[1]);
+        translate([0, 0, PLATE]) linear_extrude(RELIEF) for (p = PATTERN) polygon(p[0], p[1]);
         movement_cut(FACE_Z, pocket = false);
     }
 }

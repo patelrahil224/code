@@ -53,7 +53,7 @@ module plate() {
         feet_sockets(72, 3, 0);
     }
 }
-module paths() { translate([0, 0, PLATE - 0.01]) linear_extrude(RELIEF) paths2d(); }
+module paths() { translate([0, 0, PLATE]) linear_extrude(RELIEF) paths2d(); }
 
 module hour_hand()   { hand("baton",  "hour",   58, 5.5); }
 module minute_hand() { hand("baton",  "minute", 92, 3.8); }

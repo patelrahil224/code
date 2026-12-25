@@ -57,6 +57,7 @@ module shell() {
     difference() {
         linear_extrude(BASE) shell2d();
         chambers();
+        septa_solid();                 // septa are their own colour body
         movement_cut(FACE_Z, pocket = false);
         feet_sockets_xy();
     }
@@ -65,6 +66,11 @@ module feet_sockets_xy() {
     for (p = [polar(rs(TH_END - 30) - 12, TH_END - 30), polar(rs(TH_END - 150) - 10, TH_END - 150),
               polar(rs(TH_END - 260) - 9, TH_END - 260)])
         translate([p[0], p[1], -0.01]) cylinder(d = FOOT_SOCKET_D, h = 2.4, $fn = 32);
+}
+module septa_solid() {
+    translate([0, 0, BASE - 1.5]) linear_extrude(SEPT_H + 1.5) septa2d();
+    translate([0, 0, BASE - 0.01]) linear_extrude(1.2)
+        difference() { shell2d(); offset(delta = -RIM_W) shell2d(); }
 }
 module septa() {
     difference() {

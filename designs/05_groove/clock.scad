@@ -50,7 +50,7 @@ module disc() {
 }
 module label() {
     difference() {
-        translate([0, 0, PLATE - 0.01]) linear_extrude(LABEL_T + 0.01) circle(r = 40, $fn = 180);
+        translate([0, 0, PLATE]) linear_extrude(LABEL_T) circle(r = 40, $fn = 180);
         // engraved ring and "12" marker into the label face
         translate([0, 0, FACE_Z - 0.25]) linear_extrude(1) {
             ring2d(34, 33.4);

@@ -11,6 +11,17 @@ generators for the mathematical fields, and every design has Blender renders,
 print-ready STL and multi-part 3MF files.
 
 <!-- GALLERY -->
+| [![PHYLLO](gallery/01_phyllo.jpg)](designs/01_phyllo/README.md) | [![KINTSUGI](gallery/02_kintsugi.jpg)](designs/02_kintsugi/README.md) | [![GUILLOCHÉ](gallery/03_guilloche.jpg)](designs/03_guilloche/README.md) | [![TERRAIN](gallery/04_terrain.jpg)](designs/04_terrain/README.md) |
+|---|---|---|---|
+| **01 · PHYLLO**<br><sub>The clock as a seed head</sub> | **02 · KINTSUGI**<br><sub>The clock as a repaired heirloom</sub> | **03 · GUILLOCHÉ**<br><sub>The clock as an engine-turned jewel</sub> | **04 · TERRAIN**<br><sub>The clock as a landscape (an atoll)</sub> |
+| [![GROOVE](gallery/05_groove.jpg)](designs/05_groove/README.md) | [![COFFER](gallery/06_coffer.jpg)](designs/06_coffer/README.md) | [![ROSE WINDOW](gallery/07_rose_window.jpg)](designs/07_rose_window/README.md) | [![NEOPLASTIC](gallery/08_neoplastic.jpg)](designs/08_neoplastic/README.md) |
+| **05 · GROOVE**<br><sub>The clock as a record of a sound</sub> | **06 · COFFER**<br><sub>The clock as brutalist architecture</sub> | **07 · ROSE WINDOW**<br><sub>The clock as a window</sub> | **08 · NEOPLASTIC**<br><sub>The clock as a composition</sub> |
+| [![VIBRATION](gallery/09_vibration.jpg)](designs/09_vibration/README.md) | [![ASTROLABE](gallery/10_astrolabe.jpg)](designs/10_astrolabe/README.md) | [![NIGHTINGALE](gallery/11_nightingale.jpg)](designs/11_nightingale/README.md) | [![ENSŌ](gallery/12_enso.jpg)](designs/12_enso/README.md) |
+| **09 · VIBRATION**<br><sub>The clock as an optical event</sub> | **10 · ASTROLABE**<br><sub>The clock as an instrument</sub> | **11 · NIGHTINGALE**<br><sub>The clock as a dataset</sub> | **12 · ENSŌ**<br><sub>The clock as a single breath</sub> |
+| [![GNOMON](gallery/13_gnomon.jpg)](designs/13_gnomon/README.md) | [![TURING](gallery/14_turing.jpg)](designs/14_turing/README.md) | [![TRUCHET](gallery/15_truchet.jpg)](designs/15_truchet/README.md) | [![DISSONANCE](gallery/16_dissonance.jpg)](designs/16_dissonance/README.md) |
+| **13 · GNOMON**<br><sub>The clock as light and shadow</sub> | **14 · TURING**<br><sub>The clock as a living pattern</sub> | **15 · TRUCHET**<br><sub>The clock as a labyrinth</sub> | **16 · DISSONANCE**<br><sub>The clock as two rhythms</sub> |
+| [![TYPECROP](gallery/17_typecrop.jpg)](designs/17_typecrop/README.md) | [![NAUTILUS](gallery/18_nautilus.jpg)](designs/18_nautilus/README.md) | [![HARMONOGRAPH](gallery/19_harmonograph.jpg)](designs/19_harmonograph/README.md) | [![ORIGAMI](gallery/20_origami.jpg)](designs/20_origami/README.md) |
+| **17 · TYPECROP**<br><sub>The clock as a poster</sub> | **18 · NAUTILUS**<br><sub>The clock as growth by proportion</sub> | **19 · HARMONOGRAPH**<br><sub>The clock as a pendulum's drawing</sub> | **20 · ORIGAMI**<br><sub>The clock as a folded sheet</sub> |
 <!-- /GALLERY -->
 
 ## How the designs were made
@@ -79,11 +90,13 @@ pip install manifold3d trimesh numpy scipy shapely scikit-image networkx lxml pi
 python3 tools/gen_kintsugi.py   # (and the other gen_*.py) only if you change a generator
 python3 tools/build.py          # all 20: STL + checks + 3MF + render
 python3 tools/build.py 07 --no-render
+python3 tools/build.py --check  # verify only
 python3 tools/gen_docs.py && python3 tools/contact_sheet.py gallery/contact_sheet.png
 ```
 
 `build.py` fails loudly if a part is not watertight, exceeds the 256 mm bed,
-or rises more than 2 mm above the face datum inside the hand sweep.
+rises more than 2 mm above the face datum inside the hand sweep, or if two
+colour bodies overlap (which would confuse AMS part assignment).
 
 ## Movement
 

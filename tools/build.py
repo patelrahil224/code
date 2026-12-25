@@ -12,6 +12,7 @@ Usage:
   python3 tools/build.py 01 07           # selected designs (by number prefix)
   python3 tools/build.py --no-render     # skip Blender
   python3 tools/build.py --render-only   # reuse existing STLs
+  python3 tools/build.py --check         # checks only (watertight, bed, sweep, overlaps)
 """
 import argparse
 import json
@@ -81,6 +82,22 @@ def check_design(d: Path, meta: dict) -> list[str]:
                 problems.append(
                     f"{p['name']}: relief {inside[:, 2].max() - face_z:.1f} mm above "
                     f"datum inside hand sweep (r<{sweep_r:.0f})")
+    # colour bodies must be disjoint, or the slicer cannot assign AMS slots
+    bodies = [p["name"] for p in meta["parts"] if p.get("role") == "body"]
+    solids = {}
+    for b in bodies:
+        f = d / "stl" / f"{b}.stl"
+        if f.exists():
+            t = trimesh.load(f, force="mesh")
+            solids[b] = fastscad.mf.Manifold(fastscad.mf.Mesh(
+                vert_properties=np.asarray(t.vertices, dtype=np.float32),
+                tri_verts=np.asarray(t.faces, dtype=np.uint32)))
+    names = list(solids)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            v = (solids[a] ^ solids[b]).volume()
+            if v > 0.5:
+                problems.append(f"{a} and {b} overlap by {v:.1f} mm³")
     return problems
 
 
@@ -134,7 +151,10 @@ def main():
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--render-only", action="store_true")
     ap.add_argument("--samples", type=int, default=96)
+    ap.add_argument("--check", action="store_true", help="only run the design checks")
     a = ap.parse_args()
+    if a.check:
+        a.render_only = a.no_render = True
 
     dirs = sorted(p for p in DESIGNS.iterdir() if (p / "design.json").exists())
     if a.only:

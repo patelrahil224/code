@@ -33,7 +33,7 @@ module plate() {
     }
 }
 module rings() {           // second colour, raised 0.8 on the plate
-    translate([0, 0, PLATE - 0.01]) linear_extrude(0.8) difference() {
+    translate([0, 0, PLATE]) linear_extrude(0.8) difference() {
         union() for (r = [48 : RING_P : 110]) ring2d(r + RING_W/2, r - RING_W/2);
         offset(delta = 0.6) square(PLAT, center = true);
         for (h = [0:11]) rotate(hour_ang(h) + 15) translate([POST_R, 0]) circle(d = 8);

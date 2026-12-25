@@ -24,8 +24,10 @@ module water() {
         union() {
             cylinder(r = R, h = PLATE, $fn = 240);
             // shoreline ripple rings in the lagoon (0.4 mm, under the hands)
-            translate([0, 0, PLATE - 0.01]) linear_extrude(0.4)
+            translate([0, 0, PLATE - 0.01]) linear_extrude(0.41) difference() {
                 for (r = [36 : 5 : 52]) ring2d(r + 0.5, r - 0.5);
+                for (p = LEVELS[0]) polygon(p[0], p[1]);     // islands sit on bare plate
+            }
         }
         movement_cut(FACE_Z, pocket = false);
         feet_sockets(70, 3, 0);

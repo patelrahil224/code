@@ -19,7 +19,7 @@ module gold() {
     difference() {
         union() {
             cylinder(r = R, h = BASE, $fn = 240);
-            cylinder(r = 9.2, h = FACE_Z, $fn = 64);                 // hub boss
+            cylinder(r = 9.0, h = FACE_Z, $fn = 64);                 // hub boss
             // index ring: stepped, outside the sweep
             rotate_extrude($fn = 240) polygon([[RING_IN, 0], [R, 0], [R, 5.2], [R - 2, 6.2], [RING_IN + 2.5, 6.2], [RING_IN, 4.2]]);
             // 12 hour teeth on the ring; 12 and 6 run long into the tiling
@@ -37,7 +37,7 @@ module gold() {
 }
 module tiles(list, t) {
     difference() {
-        translate([0, 0, BASE - 0.01]) linear_extrude(t + 0.01) for (p = list) polygon(p[0], p[1]);
+        translate([0, 0, BASE]) linear_extrude(t) for (p = list) polygon(p[0], p[1]);
         // clear the long index teeth at 12 and 6
         for (h = [0, 6]) rotate(hour_ang(h)) translate([85.4, -2.2, 0]) cube([20, 4.4, 10]);
     }

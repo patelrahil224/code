@@ -76,7 +76,7 @@ for i, p in enumerate(S["parts"]):
     o.data.materials.append(material(f"m{i}", p["color"], p["finish"]))
     if hasattr(o.data, "use_auto_smooth"):
         o.data.use_auto_smooth = True
-        o.data.auto_smooth_angle = math.radians(35)
+        o.data.auto_smooth_angle = math.radians(15)   # keep folds/facets crisp
         for poly in o.data.polygons:
             poly.use_smooth = True
 
