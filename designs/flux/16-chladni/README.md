@@ -10,14 +10,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#151515` | PLA Matte Black | 245 × 235 × 12.0 | 679.7 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#151515` | PLA Matte Black | 245 × 235 × 12.0 | 679.9 |
 | `stl/t00_c1.stl` | t00 | AMS 2 | `#C9A24A` | PLA Silk Gold | 220 × 210 × 0.8 | 2.2 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#151515` | PLA Matte Black | 245 × 235 × 12.0 | 678.7 |
-| `stl/t01_c1.stl` | t01 | AMS 2 | `#C9A24A` | PLA Silk Gold | 245 × 210 × 0.8 | 2.2 |
-| `stl/t02_c0.stl` | t02 | AMS 1 | `#151515` | PLA Matte Black | 235 × 235 × 12.0 | 650.5 |
-| `stl/t02_c1.stl` | t02 | AMS 2 | `#C9A24A` | PLA Silk Gold | 235 × 210 × 0.8 | 2.2 |
-| `stl/t03_c0.stl` | t03 | AMS 1 | `#151515` | PLA Matte Black | 235 × 235 × 12.0 | 651.4 |
-| `stl/t03_c1.stl` | t03 | AMS 2 | `#C9A24A` | PLA Silk Gold | 210 × 210 × 0.8 | 2.2 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#151515` | PLA Matte Black | 245 × 235 × 12.0 | 676.5 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#C9A24A` | PLA Silk Gold | 245 × 210 × 0.8 | 2.8 |
+| `stl/t02_c0.stl` | t02 | AMS 1 | `#151515` | PLA Matte Black | 235 × 235 × 12.0 | 650.4 |
+| `stl/t02_c1.stl` | t02 | AMS 2 | `#C9A24A` | PLA Silk Gold | 235 × 210 × 0.8 | 2.3 |
+| `stl/t03_c0.stl` | t03 | AMS 1 | `#151515` | PLA Matte Black | 235 × 235 × 12.0 | 651.9 |
+| `stl/t03_c1.stl` | t03 | AMS 2 | `#C9A24A` | PLA Silk Gold | 210 × 210 × 0.8 | 2.1 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 44 × 20.0 | 17.9 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 66 × 2.6 | 18.7 |
 

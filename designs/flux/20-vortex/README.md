@@ -10,14 +10,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#141B33` | PLA Matte Midnight Blue | 250 × 213 × 9.0 | 445.3 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#4B3A8C` | PLA Matte Violet | 250 × 144 × 2.4 | 83.6 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#B23A7A` | PLA Matte Magenta | 250 × 99 × 2.4 | 48.3 |
-| `stl/t00_c3.stl` | t00 | AMS 4 | `#F2C14E` | PLA Silk Gold | 213 × 59 × 1.2 | 0.1 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#141B33` | PLA Matte Midnight Blue | 250 × 213 × 9.0 | 445.3 |
-| `stl/t01_c1.stl` | t01 | AMS 2 | `#4B3A8C` | PLA Matte Violet | 196 × 127 × 2.4 | 39.0 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#B23A7A` | PLA Matte Magenta | 159 × 89 × 2.4 | 21.8 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#F2C14E` | PLA Silk Gold | 215 × 169 × 1.2 | 0.2 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#0E1328` | PLA Matte Midnight Blue | 250 × 213 × 9.0 | 445.3 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#3B3170` | PLA Matte Deep Violet | 250 × 144 × 2.4 | 83.6 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#8E3B6A` | PLA Matte Dusty Plum | 250 × 99 × 2.4 | 48.3 |
+| `stl/t00_c3.stl` | t00 | AMS 4 | `#E2BE6A` | PLA Silk Pale Gold | 213 × 59 × 1.2 | 0.1 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#0E1328` | PLA Matte Midnight Blue | 250 × 213 × 9.0 | 445.3 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#3B3170` | PLA Matte Deep Violet | 196 × 127 × 2.4 | 39.0 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#8E3B6A` | PLA Matte Dusty Plum | 159 × 89 × 2.4 | 21.8 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#E2BE6A` | PLA Silk Pale Gold | 215 × 169 × 1.2 | 0.2 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 28 × 20.0 | 9.4 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 52 × 2.6 | 13.3 |
 

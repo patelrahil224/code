@@ -11,13 +11,13 @@
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
 | `stl/t00_c0.stl` | t00 | AMS 1 | `#26282B` | PLA Matte Charcoal | 250 × 210 × 9.0 | 469.9 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#3D6FA6` | PLA Matte Marine Blue | 147 × 115 × 3.0 | 29.9 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 57 × 132 × 3.0 | 15.0 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#3D6FA6` | PLA Matte Marine Blue | 147 × 115 × 3.0 | 30.1 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 57 × 133 × 3.0 | 15.0 |
 | `stl/t01_c0.stl` | t01 | AMS 1 | `#26282B` | PLA Matte Charcoal | 250 × 210 × 9.0 | 469.1 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 94 × 160 × 3.0 | 29.3 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#E8792B` | PLA Matte Mandarin Orange | 154 × 186 × 3.0 | 56.9 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 94 × 161 × 3.0 | 29.4 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#E8792B` | PLA Matte Mandarin Orange | 154 × 187 × 3.0 | 57.1 |
 | `stl/t02_c0.stl` | t02 | AMS 1 | `#26282B` | PLA Matte Charcoal | 250 × 210 × 9.0 | 469.1 |
-| `stl/t02_c2.stl` | t02 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 97 × 152 × 3.0 | 27.0 |
+| `stl/t02_c2.stl` | t02 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 97 × 153 × 3.0 | 27.1 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 12 × 20.0 | 6.0 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 24 × 2.6 | 7.8 |
 

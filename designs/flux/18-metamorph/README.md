@@ -11,13 +11,13 @@
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
 | `stl/t00_c0.stl` | t00 | AMS 1 | `#E9E4D8` | PLA Matte Bone White | 240 × 240 × 9.0 | 515.6 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#1F3355` | PLA Matte Navy | 232 × 232 × 5.6 | 111.6 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#1F3355` | PLA Matte Navy | 232 × 232 × 5.6 | 108.1 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#227C7A` | PLA Matte Teal | 32 × 32 × 5.4 | 3.6 |
 | `stl/t01_c0.stl` | t01 | AMS 1 | `#E9E4D8` | PLA Matte Bone White | 240 × 240 × 9.0 | 514.6 |
-| `stl/t01_c1.stl` | t01 | AMS 2 | `#1F3355` | PLA Matte Navy | 72 × 232 × 6.0 | 45.0 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#227C7A` | PLA Matte Teal | 152 × 232 × 6.4 | 105.3 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#1F3355` | PLA Matte Navy | 152 × 232 × 6.0 | 46.1 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#227C7A` | PLA Matte Teal | 192 × 232 × 6.4 | 104.2 |
 | `stl/t02_c0.stl` | t02 | AMS 1 | `#E9E4D8` | PLA Matte Bone White | 240 × 240 × 9.0 | 514.6 |
-| `stl/t02_c2.stl` | t02 | AMS 3 | `#227C7A` | PLA Matte Teal | 150 × 232 × 7.0 | 111.9 |
-| `stl/t02_c3.stl` | t02 | AMS 4 | `#8CCDB6` | PLA Matte Mint | 68 × 227 × 7.2 | 50.5 |
+| `stl/t02_c2.stl` | t02 | AMS 3 | `#227C7A` | PLA Matte Teal | 230 × 232 × 7.0 | 110.6 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 36 × 20.0 | 12.7 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 52 × 2.6 | 13.3 |
 

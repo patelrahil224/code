@@ -45,6 +45,8 @@ def main():
         dr.text((x + 14, y + s + 6), f"{meta['id']} · {meta['name']}", fill=(25, 25, 25), font=f1)
         sub = (f"seam close-up ({meta['xl']['detail'][2]:g} mm field) — {meta['xl']['tiles']} tiles" if a.detail
                else f"{meta['frame']} — {w:g} × {h:g} mm")
+        while dr.textlength(sub, font=f2) > s - 24 and len(sub) > 10:      # keep the caption inside its cell
+            sub = sub[:-2].rstrip() + "…" if not sub.endswith("…") else sub[:-3].rstrip() + "…"
         dr.text((x + 14, y + s + 34), sub, fill=(90, 90, 90), font=f2)
     sheet.save(a.out, optimize=True)
     print(a.out)

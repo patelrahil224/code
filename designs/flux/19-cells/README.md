@@ -17,7 +17,7 @@
 | `stl/t01_c2.stl` | t01 | AMS 3 | `#9DB08C` | PLA Matte Sage | 223 × 159 × 5.3 | 67.6 |
 | `stl/t01_c3.stl` | t01 | AMS 4 | `#E3CFA6` | PLA Matte Sand | 65 × 66 × 5.2 | 10.5 |
 | `stl/t02_c0.stl` | t02 | AMS 1 | `#2B2A28` | PLA Matte Charcoal | 208 × 164 × 9.0 | 135.0 |
-| `stl/t02_c1.stl` | t02 | AMS 2 | `#2E7D7A` | PLA Matte Teal | 177 × 159 × 4.8 | 25.0 |
+| `stl/t02_c1.stl` | t02 | AMS 2 | `#2E7D7A` | PLA Matte Teal | 177 × 159 × 5.4 | 36.4 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 76 × 20.0 | 29.1 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 192 × 2.6 | 53.1 |
 

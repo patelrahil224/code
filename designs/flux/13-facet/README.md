@@ -10,14 +10,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 15.5 | 562.3 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 15.4 | 610.3 |
-| `stl/t02_c0.stl` | t02 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 15.5 | 598.6 |
-| `stl/t03_c0.stl` | t03 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 9.8 | 556.3 |
-| `stl/t04_c0.stl` | t04 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 15.5 | 611.1 |
-| `stl/t05_c0.stl` | t05 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 14.7 | 614.7 |
-| `stl/t06_c0.stl` | t06 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 15.4 | 640.8 |
-| `stl/t07_c0.stl` | t07 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 15.3 | 573.2 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.1 | 563.9 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.0 | 625.8 |
+| `stl/t02_c0.stl` | t02 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.1 | 610.7 |
+| `stl/t03_c0.stl` | t03 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 9.8 | 556.4 |
+| `stl/t04_c0.stl` | t04 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.1 | 627.5 |
+| `stl/t05_c0.stl` | t05 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.0 | 641.2 |
+| `stl/t06_c0.stl` | t06 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.0 | 668.2 |
+| `stl/t07_c0.stl` | t07 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 16.8 | 578.1 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 44 × 20.0 | 17.9 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 66 × 2.6 | 18.7 |
 
@@ -51,8 +51,8 @@
 5. Hang only after full cure (CA: 1 h; epoxy: 24 h).
 
 ## Hanging
-Estimated weight **2.6 kg** printed (shell + 12% infill model; 11.8 kg if printed solid) on
-4 screws = 0.66 kg per screw.
+Estimated weight **2.7 kg** printed (shell + 12% infill model; 12.0 kg if printed solid) on
+4 screws = 0.67 kg per screw.
 
 Screws measured from the piece's **top-left corner** (x right, y down), all on one level line:
 
