@@ -54,14 +54,14 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Rule:** astronomical day length at 52° N (sunrise–sunset), 1 bar per day on a 2.5 mm pitch; the first day of each month reaches 6 mm beyond the outline (calendar notches). (Round 0: taller month bars cast lines that looked like tile seams, so the marks moved to the edge.)
 - **Discipline:** data visualisation, Swiss restraint. **SCAMPER Adapt:** a scientific chart becomes a wall piece.
 - **Palette:** Charcoal ground, winter Blue, equinox Sand, summer Orange.
-- **Seams:** vertical seams fall exactly in the gaps between bars; the horizontal seam IS the noon line groove: invisible.
+- **Seams:** vertical seams fall exactly in the gaps between bars; the horizontal seam crosses the bars at noon as a hairline (round 2: a noon groove read as a dark split, removed).
 - **Size:** 1000 × 420 mm, 4 × 2 tiles.
 - **One-second read:** "a chart of the seasons / an eye-shaped data piece."
 
 ## 16 · CHLADNI
 - **Frame:** the panel as **sound made visible**.
 - **Analogy:** Chladni's plate. Vibrating plate → black panel; sand gathering at the nodes → gold lines; the note → the mode (n, m).
-- **Rule:** nodal lines cos(nπx)cos(mπy) − cos(mπx)cos(nπy) = 0 for (n, m) = (12, 7) (round 1: (7, 3) was too sparse), engraved 3.2 mm wide, 2.2 mm deep with gold at the bottom.
+- **Rule:** nodal lines for the symmetric form cos(nπx)cos(mπy) + cos(mπx)cos(nπy), (n, m) = (13, 9) (round 1: (7, 3) too sparse; round 2: the difference form's diagonal read as a scratch), engraved 3.2 mm wide, 2.2 mm deep with gold at the bottom.
 - **Discipline:** scientific illustration. **SCAMPER Reverse:** lines engraved into the plate instead of piled on it.
 - **Palette:** Matte Black, Silk Gold.
 - **Seams:** straight, through matte black (hairline).
@@ -71,7 +71,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 ## 17 · FROST
 - **Frame:** the panel as **frost growing up a window**.
 - **Analogy:** crystal growth / plant venation. Seeds at the bottom edge → roots; humidity → attractor points; growth → branches.
-- **Rule:** space-colonisation growth from the two bottom corners (attractors denser near the top; round 1: six roots grew as parallel trees), branch width by the pipe model (width ∝ descendants^0.4); thick limbs stand taller.
+- **Rule:** space-colonisation growth from two asymmetric roots on the bottom edge (round 2: mirrored corner fans looked computer-made) (attractors denser near the top; round 1: six roots grew as parallel trees), branch width by the pipe model (width ∝ descendants^0.4); thick limbs stand taller.
 - **Discipline:** biomorphic, cool and quiet. **TRIZ 15 Dynamics (growth):** the form records its own growth.
 - **Palette:** Deep Ice ground, Ice Blue twigs, White limbs.
 - **Seams:** straight (hairline), branches are opened at seams so no sliver remains.
@@ -83,7 +83,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Analogy:** morphing / interpolation. Species → tile shapes; time → the x axis; mutation → rotation along y.
 - **Rule:** 24 × 18 raised tiles on a 40 mm grid; superellipse exponent 8 (square) → 2 (circle) → 0.7 (four-point star) across x; rotation 0 → 45° up y; height rises along the diagonal.
 - **Discipline:** hard-edge. **SCAMPER Modify:** one shape, changed a little at every step.
-- **Palette:** Bone ground, tiles Navy → Teal → Mint across x (4 colours).
+- **Palette:** Bone ground, tiles Navy → Teal → Mint across x, dithered at each transition (4 colours).
 - **Seams:** every 240 mm = 6 tiles, in the 8 mm gaps between tiles: invisible.
 - **Size:** 960 × 720 mm, 4 × 3 tiles.
 - **One-second read:** "squares turning into circles turning into stars."
@@ -103,7 +103,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Analogy:** astronomy. Spiral arms → a logarithmic spiral wave; inclination → an elliptical outline; star density → terraces.
 - **Rule:** f = cos(2θ − ln(r)/tan 13°)·e^(−r/0.7) + core, on an ellipse 1000 × 640, quantised into 3 terraces + core; 90 gold stars on the dark sky (round 1: 18° read as a logo).
 - **Discipline:** space-age. **TRIZ 4 Asymmetry:** the circular galaxy is squashed into an ellipse (inclination).
-- **Palette:** Night Blue ground, Violet, Magenta, Gold core.
+- **Palette:** Midnight ground, Deep Violet, Dusty Plum, Pale Gold core and stars.
 - **Seams:** straight (hairline).
 - **Size:** 1000 × 640 mm ellipse, 4 × 3 tiles.
 - **One-second read:** "a spiral galaxy."

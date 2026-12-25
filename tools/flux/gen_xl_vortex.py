@@ -24,10 +24,10 @@ SEED = 20
 STEP = 2.4                    # terrace height
 GRID = 0.8                    # sampling (mm)
 BASE_T = 9.0
-COLOURS = [("#141B33", "PLA Matte Midnight Blue", "matte"),
-           ("#4B3A8C", "PLA Matte Violet", "matte"),
-           ("#B23A7A", "PLA Matte Magenta", "matte"),
-           ("#F2C14E", "PLA Silk Gold", "silk")]
+COLOURS = [("#0E1328", "PLA Matte Midnight Blue", "matte"),
+           ("#3B3170", "PLA Matte Deep Violet", "matte"),
+           ("#8E3B6A", "PLA Matte Dusty Plum", "matte"),
+           ("#E2BE6A", "PLA Silk Pale Gold", "silk")]
 
 
 def main():

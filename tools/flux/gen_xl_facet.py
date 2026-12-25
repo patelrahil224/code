@@ -18,11 +18,11 @@ SEED = 5
 S = 960                      # square
 F = 8                        # facet size (120 x 120 facets)
 MOON_C, MOON_R = (-40.0, 40.0), 330.0
-MAX_SLOPE = math.radians(28)  # steepest facet (sphere limb)
+MAX_SLOPE = math.radians(34)  # steepest facet (sphere limb)
 SKY_SLOPE = math.radians(1.2)  # a calm sky: barely any glitter
 Z_TOP = 0.6                  # lowest facet corner above the slab
 BASE_T = 9.0
-N_CRATERS = 6
+N_CRATERS = 5
 COLOURS = [("#EFEBE2", "PLA Matte Ivory White", "matte")]
 
 
@@ -57,7 +57,7 @@ def main():
     craters = []
     for _ in range(N_CRATERS):
         a, r = rng.uniform(0, 2 * math.pi), MOON_R * math.sqrt(rng.uniform(0, 0.8))
-        craters.append((MOON_C[0] + r * math.cos(a), MOON_C[1] + r * math.sin(a), rng.uniform(25, 75)))
+        craters.append((MOON_C[0] + r * math.cos(a), MOON_C[1] + r * math.sin(a), rng.uniform(45, 85)))
     n = S // F
     for i in range(n):
         for j in range(n):
@@ -70,10 +70,10 @@ def main():
                     dx, dy = x0 + F / 2 - kx, y0 + F / 2 - ky
                     dd = math.hypot(dx, dy)
                     if dd < kr:
-                        w = math.sin(math.pi * dd / kr) * 0.35
+                        w = math.sin(math.pi * dd / kr) * 0.6
                         nx -= w * dx / (dd + 1e-9); ny -= w * dy / (dd + 1e-9)
                     elif dd < kr * 1.25:                      # raised rim
-                        w = 0.15 * math.sin(math.pi * (dd - kr) / (0.25 * kr))
+                        w = 0.4 * math.sin(math.pi * (dd - kr) / (0.25 * kr))
                         nx += w * dx / dd; ny += w * dy / dd
                 m = math.hypot(nx, ny)
                 if m > 0.98:

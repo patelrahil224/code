@@ -16,6 +16,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+import shapely
 from shapely.affinity import rotate as srotate, translate as stranslate
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import linemerge, unary_union
@@ -24,6 +25,21 @@ from gen_util import fmt, polys_of, poly_entry
 from lib import C, DESIGNS
 
 KH_PAD_MARGIN = 5.0
+
+
+def thin_area(g, width):
+    """Area of the parts of g narrower than width (morphological opening loss), as the check measures it."""
+    r = width / 2 - 0.01
+    if g.is_empty:
+        return 0.0
+    lost = g.difference(g.buffer(-r, quad_segs=8).buffer(r, quad_segs=8))
+    return sum(p.area for p in polys_of(lost) if p.area > 0.3)
+
+
+def snap(g, grid=0.001):
+    """Snap coordinates to the 0.001 mm grid of OpenSCAD's CSG export (shared edges snap identically),
+    then drop the precision model (shapely keeps it attached and later predicates misbehave)."""
+    return shapely.set_precision(shapely.set_precision(g, grid), 0)
 
 
 def bridge_pinches(g, w=0.2):
@@ -340,13 +356,22 @@ class XL:
                 for piece in polys_of(left):
                     if piece.area < 0.01 or piece.intersects(edge):
                         continue      # seam-edge slivers are dropped: a notch open to the seam, not a slot
-                    host = max(members, key=lambda li: done[li].buffer(0.05).intersection(piece.buffer(0.05)).area)
-                    done[host] = unary_union([done[host], piece])
+                    hosts = sorted(members, key=lambda li: -done[li].buffer(0.05).intersection(piece.buffer(0.05)).area)
+                    for host in hosts:
+                        if done[host].buffer(0.05).intersection(piece.buffer(0.05)).area <= 0:
+                            break
+                        local = unary_union([done[host].intersection(piece.buffer(3)), piece])
+                        before = done[host].intersection(piece.buffer(3))
+                        mf_ = max(self.layers[host]["min_feat"], C["MIN_FEATURE"])
+                        if thin_area(local, mf_) <= thin_area(before, mf_) + 0.05:   # must not create a spur
+                            done[host] = unary_union([done[host], piece])
+                            break
             for li, L in enumerate(self.layers):
                 g = done.get(li)
                 if g is not None and not g.is_empty:
-                    g = g.buffer(0.01, join_style=2).buffer(-0.01, join_style=2)   # near-touches (< 0.02 mm) -> solid necks
+                    g = g.buffer(0.02, join_style=2).buffer(-0.02, join_style=2)   # near-touches (< 0.04 mm) -> solid necks
                     g = bridge_pinches(g)   # pieces touching at one point -> one solid (no non-manifold edge)
+                    g = snap(g)   # snap to the CSG export grid: OpenSCAD sees exactly this
                     g = unary_union([p for p in polys_of(g) if p.area > 1.5])
                 if g is not None and not g.is_empty:
                     per_tile[ti].append((L["c"], L["z0"], L["z1"], g, L["group"] is not None))

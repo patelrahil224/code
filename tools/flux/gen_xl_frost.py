@@ -16,7 +16,7 @@ import xl
 SEED = 17
 W, H, CORNER = 720, 960, 3
 N_ATTR = 4000                 # attractor points
-ROOTS = 2                     # frost creeps in from the two bottom corners
+ROOT_X = [-300.0, 95.0]       # two roots, deliberately asymmetric (mirrored fans read as computer-made)
 D_INFL, D_KILL, STEP = 140.0, 6.0, 4.0
 W_MIN, W_K, W_MAX = 1.3, 0.75, 9.0   # width = W_MIN + W_K * descendants^0.4
 THICK = 2.8                   # limbs at least this wide are the tall white layer
@@ -37,7 +37,7 @@ def grow(rng):
         if rng.uniform() < 0.35 + 0.65 * (p[1] - y0) / (y1 - y0):
             pts.append(p)
     attr = np.array(pts)
-    nodes = [np.array([x, y0]) for x in np.linspace(x0 + 40, x1 - 40, ROOTS) + rng.uniform(-25, 25, ROOTS)]
+    nodes = [np.array([x, y0]) for x in ROOT_X]
     parent = [-1] * len(nodes)
     for _ in range(600):
         if len(attr) == 0:

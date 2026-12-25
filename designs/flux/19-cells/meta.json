@@ -1881,19 +1881,6 @@
    ]
   },
   {
-   "name": "t03_c2",
-   "plate": "t03",
-   "color": "#9DB08C",
-   "finish": "matte",
-   "filament": "PLA Matte Sage",
-   "ams": 3,
-   "defines": [
-    "PART=\"tile\"",
-    "TILE=3",
-    "COL=2"
-   ]
-  },
-  {
    "name": "t03_c3",
    "plate": "t03",
    "color": "#E3CFA6",
@@ -1956,19 +1943,6 @@
     "PART=\"tile\"",
     "TILE=5",
     "COL=1"
-   ]
-  },
-  {
-   "name": "t05_c2",
-   "plate": "t05",
-   "color": "#9DB08C",
-   "finish": "matte",
-   "filament": "PLA Matte Sage",
-   "ams": 3,
-   "defines": [
-    "PART=\"tile\"",
-    "TILE=5",
-    "COL=2"
    ]
   },
   {
@@ -2128,19 +2102,6 @@
    ]
   },
   {
-   "name": "t10_c2",
-   "plate": "t10",
-   "color": "#9DB08C",
-   "finish": "matte",
-   "filament": "PLA Matte Sage",
-   "ams": 3,
-   "defines": [
-    "PART=\"tile\"",
-    "TILE=10",
-    "COL=2"
-   ]
-  },
-  {
    "name": "t11_c0",
    "plate": "t11",
    "color": "#2B2A28",
@@ -2242,19 +2203,6 @@
     "PART=\"tile\"",
     "TILE=14",
     "COL=0"
-   ]
-  },
-  {
-   "name": "t14_c2",
-   "plate": "t14",
-   "color": "#9DB08C",
-   "finish": "matte",
-   "filament": "PLA Matte Sage",
-   "ams": 3,
-   "defines": [
-    "PART=\"tile\"",
-    "TILE=14",
-    "COL=2"
    ]
   },
   {
@@ -2414,19 +2362,6 @@
    ]
   },
   {
-   "name": "t19_c2",
-   "plate": "t19",
-   "color": "#9DB08C",
-   "finish": "matte",
-   "filament": "PLA Matte Sage",
-   "ams": 3,
-   "defines": [
-    "PART=\"tile\"",
-    "TILE=19",
-    "COL=2"
-   ]
-  },
-  {
    "name": "t20_c0",
    "plate": "t20",
    "color": "#2B2A28",
@@ -2570,19 +2505,6 @@
    ]
   },
   {
-   "name": "t24_c1",
-   "plate": "t24",
-   "color": "#2E7D7A",
-   "finish": "matte",
-   "filament": "PLA Matte Teal",
-   "ams": 2,
-   "defines": [
-    "PART=\"tile\"",
-    "TILE=24",
-    "COL=1"
-   ]
-  },
-  {
    "name": "t24_c2",
    "plate": "t24",
    "color": "#9DB08C",
@@ -2645,19 +2567,6 @@
     "PART=\"tile\"",
     "TILE=26",
     "COL=0"
-   ]
-  },
-  {
-   "name": "t26_c2",
-   "plate": "t26",
-   "color": "#9DB08C",
-   "finish": "matte",
-   "filament": "PLA Matte Sage",
-   "ams": 3,
-   "defines": [
-    "PART=\"tile\"",
-    "TILE=26",
-    "COL=2"
    ]
   },
   {

@@ -523,7 +523,7 @@
   {
    "name": "t00_c0",
    "plate": "t00",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -536,9 +536,9 @@
   {
    "name": "t00_c1",
    "plate": "t00",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -549,9 +549,9 @@
   {
    "name": "t00_c2",
    "plate": "t00",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -562,9 +562,9 @@
   {
    "name": "t00_c3",
    "plate": "t00",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -575,7 +575,7 @@
   {
    "name": "t01_c0",
    "plate": "t01",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -588,9 +588,9 @@
   {
    "name": "t01_c1",
    "plate": "t01",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -601,9 +601,9 @@
   {
    "name": "t01_c2",
    "plate": "t01",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -614,9 +614,9 @@
   {
    "name": "t01_c3",
    "plate": "t01",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -627,7 +627,7 @@
   {
    "name": "t02_c0",
    "plate": "t02",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -640,9 +640,9 @@
   {
    "name": "t02_c1",
    "plate": "t02",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -653,9 +653,9 @@
   {
    "name": "t02_c2",
    "plate": "t02",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -666,9 +666,9 @@
   {
    "name": "t02_c3",
    "plate": "t02",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -679,7 +679,7 @@
   {
    "name": "t03_c0",
    "plate": "t03",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -692,9 +692,9 @@
   {
    "name": "t03_c1",
    "plate": "t03",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -705,9 +705,9 @@
   {
    "name": "t03_c3",
    "plate": "t03",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -718,7 +718,7 @@
   {
    "name": "t04_c0",
    "plate": "t04",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -731,9 +731,9 @@
   {
    "name": "t04_c1",
    "plate": "t04",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -744,9 +744,9 @@
   {
    "name": "t04_c2",
    "plate": "t04",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -757,9 +757,9 @@
   {
    "name": "t04_c3",
    "plate": "t04",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -770,7 +770,7 @@
   {
    "name": "t05_c0",
    "plate": "t05",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -783,9 +783,9 @@
   {
    "name": "t05_c1",
    "plate": "t05",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -796,9 +796,9 @@
   {
    "name": "t05_c2",
    "plate": "t05",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -809,9 +809,9 @@
   {
    "name": "t05_c3",
    "plate": "t05",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -822,7 +822,7 @@
   {
    "name": "t06_c0",
    "plate": "t06",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -835,9 +835,9 @@
   {
    "name": "t06_c1",
    "plate": "t06",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -848,9 +848,9 @@
   {
    "name": "t06_c2",
    "plate": "t06",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -861,9 +861,9 @@
   {
    "name": "t06_c3",
    "plate": "t06",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -874,7 +874,7 @@
   {
    "name": "t07_c0",
    "plate": "t07",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -887,9 +887,9 @@
   {
    "name": "t07_c1",
    "plate": "t07",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -900,9 +900,9 @@
   {
    "name": "t07_c2",
    "plate": "t07",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -913,9 +913,9 @@
   {
    "name": "t07_c3",
    "plate": "t07",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -926,7 +926,7 @@
   {
    "name": "t08_c0",
    "plate": "t08",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -939,9 +939,9 @@
   {
    "name": "t08_c1",
    "plate": "t08",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -952,9 +952,9 @@
   {
    "name": "t08_c3",
    "plate": "t08",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -965,7 +965,7 @@
   {
    "name": "t09_c0",
    "plate": "t09",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -978,9 +978,9 @@
   {
    "name": "t09_c1",
    "plate": "t09",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -991,9 +991,9 @@
   {
    "name": "t09_c2",
    "plate": "t09",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1004,9 +1004,9 @@
   {
    "name": "t09_c3",
    "plate": "t09",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -1017,7 +1017,7 @@
   {
    "name": "t10_c0",
    "plate": "t10",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -1030,9 +1030,9 @@
   {
    "name": "t10_c1",
    "plate": "t10",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -1043,9 +1043,9 @@
   {
    "name": "t10_c2",
    "plate": "t10",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1056,9 +1056,9 @@
   {
    "name": "t10_c3",
    "plate": "t10",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -1069,7 +1069,7 @@
   {
    "name": "t11_c0",
    "plate": "t11",
-   "color": "#141B33",
+   "color": "#0E1328",
    "finish": "matte",
    "filament": "PLA Matte Midnight Blue",
    "ams": 1,
@@ -1082,9 +1082,9 @@
   {
    "name": "t11_c1",
    "plate": "t11",
-   "color": "#4B3A8C",
+   "color": "#3B3170",
    "finish": "matte",
-   "filament": "PLA Matte Violet",
+   "filament": "PLA Matte Deep Violet",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -1095,9 +1095,9 @@
   {
    "name": "t11_c2",
    "plate": "t11",
-   "color": "#B23A7A",
+   "color": "#8E3B6A",
    "finish": "matte",
-   "filament": "PLA Matte Magenta",
+   "filament": "PLA Matte Dusty Plum",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1108,9 +1108,9 @@
   {
    "name": "t11_c3",
    "plate": "t11",
-   "color": "#F2C14E",
+   "color": "#E2BE6A",
    "finish": "silk",
-   "filament": "PLA Silk Gold",
+   "filament": "PLA Silk Pale Gold",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",

@@ -121,7 +121,7 @@ def main():
         if inner.is_empty or inner.area < 60:
             continue
         x = c.centroid.x
-        t = (x + R) / (2 * R) + rng.normal(0, 0.07)
+        t = (x + R) / (2 * R) + rng.normal(0, 0.03)
         col = 1 if t < 0.36 else 2 if t < 0.66 else 3
         h = DOME_H[0] + (DOME_H[1] - DOME_H[0]) * (c.area - amin) / (amax - amin + 1e-9)
         g.add_mesh(col, *dome(inner, h), tile=g.tile_of(tuple(c.representative_point().coords[0])))

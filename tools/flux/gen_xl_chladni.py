@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """16 CHLADNI — the panel as sound made visible.
 
-Nodal lines of a square plate, cos(nπx)cos(mπy) − cos(mπx)cos(nπy) = 0, engraved
+Nodal lines of a square plate, cos(nπx)cos(mπy) + cos(mπx)cos(nπy) = 0 (symmetric degenerate pair), engraved
 GROOVE_D deep into a black plate with gold at the bottom (where sand would gather).
 """
 import math
@@ -13,7 +13,7 @@ from skimage import measure
 import xl
 
 S = 960
-MODE = (12, 7)               # (n, m)  (round 1: (7, 3) was too sparse at 1 m)
+MODE = (13, 9)               # (n, m), symmetric (sum) form: round 1 (7, 3) too sparse; round 2 difference form's forced diagonal read as a scratch
 MARGIN = 24                  # plain black border
 GROOVE_W = 3.2
 TOP_T = 3.0                  # black layer above the slab (grooves cut into it)
@@ -40,7 +40,7 @@ def main():
     t = np.arange(-L, L + STEP / 2, STEP)
     X, Y = np.meshgrid(t, t)
     u, v = (X + L) / (2 * L), (Y + L) / (2 * L)
-    f = np.cos(n * np.pi * u) * np.cos(m * np.pi * v) - np.cos(m * np.pi * u) * np.cos(n * np.pi * v)
+    f = np.cos(n * np.pi * u) * np.cos(m * np.pi * v) + np.cos(m * np.pi * u) * np.cos(n * np.pi * v)
     lines = []
     for c in measure.find_contours(f, 0.0):
         if len(c) > 3:

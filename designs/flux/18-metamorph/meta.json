@@ -547,6 +547,19 @@
    ]
   },
   {
+   "name": "t00_c2",
+   "plate": "t00",
+   "color": "#227C7A",
+   "finish": "matte",
+   "filament": "PLA Matte Teal",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=0",
+    "COL=2"
+   ]
+  },
+  {
    "name": "t01_c0",
    "plate": "t01",
    "color": "#E9E4D8",
@@ -638,6 +651,19 @@
    ]
   },
   {
+   "name": "t03_c2",
+   "plate": "t03",
+   "color": "#227C7A",
+   "finish": "matte",
+   "filament": "PLA Matte Teal",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=2"
+   ]
+  },
+  {
    "name": "t03_c3",
    "plate": "t03",
    "color": "#8CCDB6",
@@ -674,6 +700,19 @@
     "PART=\"tile\"",
     "TILE=4",
     "COL=1"
+   ]
+  },
+  {
+   "name": "t04_c2",
+   "plate": "t04",
+   "color": "#227C7A",
+   "finish": "matte",
+   "filament": "PLA Matte Teal",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=4",
+    "COL=2"
    ]
   },
   {
@@ -768,6 +807,19 @@
    ]
   },
   {
+   "name": "t07_c2",
+   "plate": "t07",
+   "color": "#227C7A",
+   "finish": "matte",
+   "filament": "PLA Matte Teal",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=7",
+    "COL=2"
+   ]
+  },
+  {
    "name": "t07_c3",
    "plate": "t07",
    "color": "#8CCDB6",
@@ -804,6 +856,19 @@
     "PART=\"tile\"",
     "TILE=8",
     "COL=1"
+   ]
+  },
+  {
+   "name": "t08_c2",
+   "plate": "t08",
+   "color": "#227C7A",
+   "finish": "matte",
+   "filament": "PLA Matte Teal",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=8",
+    "COL=2"
    ]
   },
   {
