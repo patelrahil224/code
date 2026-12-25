@@ -13,9 +13,9 @@ from skimage import measure
 import xl
 
 S = 960
-MODE = (7, 3)                # (n, m)
+MODE = (12, 7)               # (n, m)  (round 1: (7, 3) was too sparse at 1 m)
 MARGIN = 24                  # plain black border
-GROOVE_W = 2.6
+GROOVE_W = 3.2
 TOP_T = 3.0                  # black layer above the slab (grooves cut into it)
 GOLD_T = 0.8                 # gold at the groove bottom
 BASE_T = 9.0

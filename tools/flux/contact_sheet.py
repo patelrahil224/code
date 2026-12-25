@@ -21,8 +21,10 @@ def main():
     ap.add_argument("only", nargs="*")
     ap.add_argument("--cols", type=int, default=5)
     ap.add_argument("--size", type=int, default=560)
+    ap.add_argument("--detail", action="store_true", help="use the seam close-ups (detail.png) of XL designs")
     a = ap.parse_args()
-    dirs = sorted(d for d in DESIGNS.iterdir() if (d / "render.png").exists())
+    img = "detail.png" if a.detail else "render.png"
+    dirs = sorted(d for d in DESIGNS.iterdir() if (d / img).exists())
     if a.only:
         dirs = [d for d in dirs if any(d.name.startswith(o) for o in a.only)]
     s, lab = a.size, 64
@@ -36,12 +38,14 @@ def main():
     dr = ImageDraw.Draw(sheet)
     for i, d in enumerate(dirs):
         meta = json.loads((d / "meta.json").read_text())
-        im = Image.open(d / "render.png").convert("RGB").resize((s, s), Image.LANCZOS)
+        im = Image.open(d / img).convert("RGB").resize((s, s), Image.LANCZOS)
         x, y = (i % a.cols) * s, (i // a.cols) * (s + lab)
         sheet.paste(im, (x, y))
         w, h = meta["size_mm"]
         dr.text((x + 14, y + s + 6), f"{meta['id']} · {meta['name']}", fill=(25, 25, 25), font=f1)
-        dr.text((x + 14, y + s + 34), f"{meta['frame']} — {w:g} × {h:g} mm", fill=(90, 90, 90), font=f2)
+        sub = (f"seam close-up ({meta['xl']['detail'][2]:g} mm field) — {meta['xl']['tiles']} tiles" if a.detail
+               else f"{meta['frame']} — {w:g} × {h:g} mm")
+        dr.text((x + 14, y + s + 34), sub, fill=(90, 90, 90), font=f2)
     sheet.save(a.out, optimize=True)
     print(a.out)
 

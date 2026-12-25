@@ -45,3 +45,28 @@ The cavity ceiling is a 9.5 mm **bridge** (≤ `BRIDGE_MAX` 10 mm) and the only 
 - Visual quality of thin top layers on sloped faces (TWOFACE, WEAVE): judge on the first print.
 - Stiffness of FIN's 16 mm fins against knocks (the check guarantees 1.25 mm walls, not impact strength).
 - Purge waste and print time (no slicer in the loop).
+
+## FLUX XL joints (designs 11–20)
+| Constant | Value | Meaning |
+|---|---|---|
+| `XL_MAX` | 1000 mm | assembly size per axis |
+| `XL_BASE_T` | 9 mm | tile slab (dowel hole + keyhole fit inside) |
+| `DOWEL_HOLE` / `DOWEL_D` | 4.4 / 4.0 mm | teardrop hole (apex up) / printed pin |
+| `DOWEL_DEPTH`, `DOWEL_LEN`, `DOWEL_Z` | 10.6, 20, 4.2 mm | hole depth per tile, pin length, axis height |
+| `DOWEL_PITCH` | 100 mm | max dowel spacing along a seam |
+| `BOWTIE_L / W / NECK / DEPTH` | 40 / 10 / 6 / 3 mm | key pocket (the 10 mm width is the declared bridge) |
+| `KEY_T`, `KEY_CLEAR` | 2.6, 0.2 mm | key thickness, clearance per side |
+| `XL_MASS_PER_SCREW` / `XL_SOLID_PER_SCREW` | 1.5 / 4 kg | estimated / solid-bound weight per screw |
+
+| XL rule | Check |
+|---|---|
+| Size ≤ 1000 mm | assembly bounding box |
+| Tiles butt, no gap ≤ 1.2 mm | slab footprints at 8.5 mm, closing 0.6 mm adds nothing |
+| Every seam joined | shared length ≥ 26 mm → ≥ 1 dowel; ≥ 48 mm → ≥ 1 key |
+| Dowel hole matches the library, pin fits | pin solid vs tiles = 0 mm³; hole deep enough; material beyond the hole end and above it |
+| Bowtie pocket matches the library, key fits | key solid vs tiles = 0 mm³; pocket open, ends/sides closed, skin above |
+| Rigid hanging | centre of mass between the outer screws and below them (whole glued piece) |
+| Weight | estimated (shell + 12 % infill) ≤ 1.5 kg/screw; solid ≤ 4 kg/screw |
+
+Broken samples for each XL check are in `tests/flux/test_checks.py` (gap, missing dowel hole, missing pocket,
+seam without key, centre of mass above the screws).

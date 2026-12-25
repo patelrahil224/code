@@ -15,9 +15,9 @@ import xl
 
 SEED = 17
 W, H, CORNER = 720, 960, 3
-N_ATTR = 2600                 # attractor points
-ROOTS = 6
-D_INFL, D_KILL, STEP = 70.0, 9.0, 4.0
+N_ATTR = 4000                 # attractor points
+ROOTS = 2                     # frost creeps in from the two bottom corners
+D_INFL, D_KILL, STEP = 140.0, 6.0, 4.0
 W_MIN, W_K, W_MAX = 1.3, 0.75, 9.0   # width = W_MIN + W_K * descendants^0.4
 THICK = 2.8                   # limbs at least this wide are the tall white layer
 THIN_H, THICK_H = 1.8, 4.0
@@ -87,8 +87,8 @@ def main():
                       "colour_changes": "twigs and limbs share 9 layers (≤ 2 changes each), then white only"}}
     g = xl.XL("17-frost", meta, outline, COLOURS,
               grid=([-360, -120, 120, 360], [-480, -240, 0, 240, 480]))
-    g.add_layer(1, BASE_T, BASE_T + THIN_H, thin_g, min_feat=1.0)
-    g.add_layer(2, BASE_T, BASE_T + THICK_H, thick_g, min_feat=1.2)
+    g.add_layer(1, BASE_T, BASE_T + THIN_H, thin_g, min_feat=1.0, group="branches")
+    g.add_layer(2, BASE_T, BASE_T + THICK_H, thick_g, min_feat=1.2, group="branches")
     g.write(detail=[-120, -240, 220])
     print(f"   {len(nodes)} nodes")
 

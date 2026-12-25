@@ -16,7 +16,7 @@ import xl
 W, H, CORNER = 1000, 420, 4
 LAT = 52.0                    # latitude (deg N)
 PITCH, BAR_W = 2.5, 1.75      # bar pitch / width -> gap 0.75 mm
-MM_PER_HOUR = 380 / 24        # bar length scale
+MM_PER_HOUR = 22.0            # bar length scale (16.7 h -> 367 mm)
 NOON_GAP = 1.4                # noon groove (the horizontal seam sits in it)
 BAR_H = 3.0                   # bar height
 MONTH_EXT = 6.0               # first day of each month reaches this much further (calendar notch)

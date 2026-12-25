@@ -26,6 +26,36 @@ from lib import C, DESIGNS
 KH_PAD_MARGIN = 5.0
 
 
+def bridge_pinches(g, w=0.2):
+    """Pieces of one layer that touch at a single point extrude to a non-manifold edge.
+    Join them with a w x w bridge at the contact (w well above the 0.001 mm CSG rounding)."""
+    from shapely.strtree import STRtree
+    from shapely.ops import nearest_points
+    ps = polys_of(g)
+    bridges = []
+    for p in ps:                     # a polygon whose own rings touch (a hole touching its shell)
+        rings = [p.exterior, *p.interiors]
+        for i in range(len(rings)):
+            for j in range(i + 1, len(rings)):
+                if rings[i].distance(rings[j]) < 1e-6:
+                    for pt in getattr(rings[i].intersection(rings[j]), "geoms", [rings[i].intersection(rings[j])]):
+                        if not pt.is_empty:
+                            c = pt.centroid
+                            bridges.append(box(c.x - w / 2, c.y - w / 2, c.x + w / 2, c.y + w / 2))
+    if len(ps) < 2:
+        return unary_union(ps + bridges) if bridges else g
+    tree = STRtree(ps)
+    for i, p in enumerate(ps):
+        for j in tree.query(p.buffer(1e-6)):
+            if j <= i:
+                continue
+            q = ps[j]
+            if p.distance(q) < 1e-6 and p.intersection(q).area < 1e-9:
+                a, _ = nearest_points(p, q)
+                bridges.append(box(a.x - w / 2, a.y - w / 2, a.x + w / 2, a.y + w / 2))
+    return unary_union(ps + bridges) if bridges else g
+
+
 def bowtie_poly(x, y, ang, inset=0.0):
     L, W, N = C["BOWTIE_L"], C["BOWTIE_W"], C["BOWTIE_NECK"]
     p = Polygon([(-L / 2, -W / 2), (0, -N / 2), (L / 2, -W / 2), (L / 2, W / 2), (0, N / 2), (-L / 2, W / 2)])
@@ -315,7 +345,8 @@ class XL:
             for li, L in enumerate(self.layers):
                 g = done.get(li)
                 if g is not None and not g.is_empty:
-                    g = g.buffer(-0.003, join_style=2).buffer(0.003, join_style=2).intersection(g)   # split point contacts (never adds area)
+                    g = g.buffer(0.01, join_style=2).buffer(-0.01, join_style=2)   # near-touches (< 0.02 mm) -> solid necks
+                    g = bridge_pinches(g)   # pieces touching at one point -> one solid (no non-manifold edge)
                     g = unary_union([p for p in polys_of(g) if p.area > 1.5])
                 if g is not None and not g.is_empty:
                     per_tile[ti].append((L["c"], L["z0"], L["z1"], g, L["group"] is not None))

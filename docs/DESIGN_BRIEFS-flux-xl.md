@@ -30,12 +30,12 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 ## 13 · FACET
 - **Frame:** the panel as **a moon whose phase is set by the light in your room**.
 - **Analogy:** bas-relief / normal maps. The moon → a sphere's surface normals; the light of the room → the sun; facets → pixels.
-- **Rule:** 12 mm square facets; each facet's slope copies the (compressed) normal of a cratered sphere; sky facets are flat.
+- **Rule:** 8 mm square facets (round 1: 12 mm read as pixelated); each facet's slope copies the (compressed) normal of a cratered sphere; sky facets are flat.
   Under raking light the sphere reads, and its "phase" moves with the light direction.
 - **Discipline:** white relief (all one white). **TRIZ 2 Taking out:** no colour at all, only light.
 - **Palette:** one colour, Matte Ivory White.
 - **Seams:** on facet boundaries, where every facet already steps: invisible.
-- **Size:** 960 × 960 mm, 4 × 4 tiles.
+- **Size:** 960 × 960 mm, 4 × 4 tiles (30 × 30 facets each).
 - **One-second read:** "a white moon that appears in the light."
 
 ## 14 · RIBBON
@@ -61,7 +61,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 ## 16 · CHLADNI
 - **Frame:** the panel as **sound made visible**.
 - **Analogy:** Chladni's plate. Vibrating plate → black panel; sand gathering at the nodes → gold lines; the note → the mode (n, m).
-- **Rule:** nodal lines cos(nπx)cos(mπy) − cos(mπx)cos(nπy) = 0 for (n, m) = (7, 3), engraved 2.4 mm deep with gold at the bottom.
+- **Rule:** nodal lines cos(nπx)cos(mπy) − cos(mπx)cos(nπy) = 0 for (n, m) = (12, 7) (round 1: (7, 3) was too sparse), engraved 3.2 mm wide, 2.2 mm deep with gold at the bottom.
 - **Discipline:** scientific illustration. **SCAMPER Reverse:** lines engraved into the plate instead of piled on it.
 - **Palette:** Matte Black, Silk Gold.
 - **Seams:** straight, through matte black (hairline).
@@ -71,7 +71,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 ## 17 · FROST
 - **Frame:** the panel as **frost growing up a window**.
 - **Analogy:** crystal growth / plant venation. Seeds at the bottom edge → roots; humidity → attractor points; growth → branches.
-- **Rule:** space-colonisation growth (attractors denser near the top), branch width by the pipe model (width ∝ descendants^0.4); thick limbs stand taller.
+- **Rule:** space-colonisation growth from the two bottom corners (attractors denser near the top; round 1: six roots grew as parallel trees), branch width by the pipe model (width ∝ descendants^0.4); thick limbs stand taller.
 - **Discipline:** biomorphic, cool and quiet. **TRIZ 15 Dynamics (growth):** the form records its own growth.
 - **Palette:** Deep Ice ground, Ice Blue twigs, White limbs.
 - **Seams:** straight (hairline), branches are opened at seams so no sliver remains.
@@ -101,7 +101,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 ## 20 · VORTEX
 - **Frame:** the panel as **a galaxy seen at an angle**.
 - **Analogy:** astronomy. Spiral arms → a logarithmic spiral wave; inclination → an elliptical outline; star density → terraces.
-- **Rule:** f = cos(2θ − ln(r)/tan 18°)·e^(−r/R) + core, on an ellipse 1000 × 640, quantised into 3 terraces + core.
+- **Rule:** f = cos(2θ − ln(r)/tan 13°)·e^(−r/0.7) + core, on an ellipse 1000 × 640, quantised into 3 terraces + core; 90 gold stars on the dark sky (round 1: 18° read as a logo).
 - **Discipline:** space-age. **TRIZ 4 Asymmetry:** the circular galaxy is squashed into an ellipse (inclination).
 - **Palette:** Night Blue ground, Violet, Magenta, Gold core.
 - **Seams:** straight (hairline).

@@ -9,15 +9,18 @@ import math
 import numpy as np
 from shapely.affinity import scale
 from shapely.geometry import Point
+from shapely.ops import unary_union
 
 import xl
 from gen_util import superset_regions
 
 A, B = 500, 320               # ellipse semi-axes (1000 x 640)
-PITCH = math.radians(18)      # spiral pitch angle
-R = 0.55                      # disc scale length (unit = semi-axis)
+PITCH = math.radians(13)      # spiral pitch angle
+R = 0.7                       # disc scale length (unit = semi-axis)
 CORE = 0.11                   # core radius
-LEVELS = [0.20, 0.42, 0.78]   # thresholds of the three terraces
+LEVELS = [0.14, 0.32, 0.62]   # thresholds of the three terraces
+N_STARS = 90                  # gold stars on the dark sky
+SEED = 20
 STEP = 2.4                    # terrace height
 GRID = 0.8                    # sampling (mm)
 BASE_T = 9.0
@@ -47,6 +50,14 @@ def main():
     prev = None
     for k, reg in enumerate(regs):
         prev = g.add_layer(k + 1, BASE_T + k * STEP, BASE_T + (k + 1) * STEP, reg, min_feat=2.0, support=prev)
+    rng = np.random.default_rng(SEED)
+    sky = outline.buffer(-14).difference(regs[0].buffer(6))
+    stars = []
+    while len(stars) < N_STARS:
+        p = Point(rng.uniform(-A, A), rng.uniform(-B, B))
+        if sky.contains(p) and all(p.distance(q) > 18 for q in stars):
+            stars.append(p)
+    g.add_layer(3, BASE_T, BASE_T + 1.2, unary_union([p.buffer(rng.uniform(1.3, 2.6)) for p in stars]), min_feat=2.0)
     g.write(detail=[0, 320 - 640 / 3, 220])
 
 

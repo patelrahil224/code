@@ -560,6 +560,19 @@
    ]
   },
   {
+   "name": "t00_c3",
+   "plate": "t00",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=0",
+    "COL=3"
+   ]
+  },
+  {
    "name": "t01_c0",
    "plate": "t01",
    "color": "#141B33",
@@ -599,6 +612,19 @@
    ]
   },
   {
+   "name": "t01_c3",
+   "plate": "t01",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=1",
+    "COL=3"
+   ]
+  },
+  {
    "name": "t02_c0",
    "plate": "t02",
    "color": "#141B33",
@@ -625,6 +651,32 @@
    ]
   },
   {
+   "name": "t02_c2",
+   "plate": "t02",
+   "color": "#B23A7A",
+   "finish": "matte",
+   "filament": "PLA Matte Magenta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=2",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t02_c3",
+   "plate": "t02",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=2",
+    "COL=3"
+   ]
+  },
+  {
    "name": "t03_c0",
    "plate": "t03",
    "color": "#141B33",
@@ -635,6 +687,32 @@
     "PART=\"tile\"",
     "TILE=3",
     "COL=0"
+   ]
+  },
+  {
+   "name": "t03_c1",
+   "plate": "t03",
+   "color": "#4B3A8C",
+   "finish": "matte",
+   "filament": "PLA Matte Violet",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t03_c3",
+   "plate": "t03",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=3"
    ]
   },
   {
@@ -661,6 +739,32 @@
     "PART=\"tile\"",
     "TILE=4",
     "COL=1"
+   ]
+  },
+  {
+   "name": "t04_c2",
+   "plate": "t04",
+   "color": "#B23A7A",
+   "finish": "matte",
+   "filament": "PLA Matte Magenta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=4",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t04_c3",
+   "plate": "t04",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=4",
+    "COL=3"
    ]
   },
   {
@@ -794,6 +898,32 @@
    ]
   },
   {
+   "name": "t07_c2",
+   "plate": "t07",
+   "color": "#B23A7A",
+   "finish": "matte",
+   "filament": "PLA Matte Magenta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=7",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t07_c3",
+   "plate": "t07",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=7",
+    "COL=3"
+   ]
+  },
+  {
    "name": "t08_c0",
    "plate": "t08",
    "color": "#141B33",
@@ -804,6 +934,32 @@
     "PART=\"tile\"",
     "TILE=8",
     "COL=0"
+   ]
+  },
+  {
+   "name": "t08_c1",
+   "plate": "t08",
+   "color": "#4B3A8C",
+   "finish": "matte",
+   "filament": "PLA Matte Violet",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=8",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t08_c3",
+   "plate": "t08",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=8",
+    "COL=3"
    ]
   },
   {
@@ -830,6 +986,32 @@
     "PART=\"tile\"",
     "TILE=9",
     "COL=1"
+   ]
+  },
+  {
+   "name": "t09_c2",
+   "plate": "t09",
+   "color": "#B23A7A",
+   "finish": "matte",
+   "filament": "PLA Matte Magenta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=9",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t09_c3",
+   "plate": "t09",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=9",
+    "COL=3"
    ]
   },
   {
@@ -872,6 +1054,19 @@
    ]
   },
   {
+   "name": "t10_c3",
+   "plate": "t10",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=10",
+    "COL=3"
+   ]
+  },
+  {
    "name": "t11_c0",
    "plate": "t11",
    "color": "#141B33",
@@ -908,6 +1103,19 @@
     "PART=\"tile\"",
     "TILE=11",
     "COL=2"
+   ]
+  },
+  {
+   "name": "t11_c3",
+   "plate": "t11",
+   "color": "#F2C14E",
+   "finish": "silk",
+   "filament": "PLA Silk Gold",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=11",
+    "COL=3"
    ]
   },
   {

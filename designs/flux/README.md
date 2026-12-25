@@ -1,4 +1,4 @@
-# FLUX — ten modern geometric & flowing wall art panels
+# FLUX — modern geometric & flowing wall art (10 panels + 10 large pieces up to 1 m)
 
 Ten original low-relief wall pieces: geometric, flowing, **not sculpture** (≤ 25 mm deep).
 Every part prints face-up on a Bambu Lab P2S (or any 256 mm printer) with **no supports**,
@@ -7,6 +7,9 @@ printed keyhole slots.
 
 ![Contact sheet](../../gallery/flux/contact_sheet.png)
 
+**Designs 01–10** are single panels (or small sets) up to 250 mm. **Designs 11–20 (FLUX XL)** are large pieces up to
+1 m, assembled from printed tiles that join into one piece — see [below](#flux-xl-large-pieces-up-to-1-m).
+
 <!-- GALLERY -->
 | [![STREAM](../../gallery/flux/01-stream.jpg)](01-stream/README.md) | [![MOIRÉ](../../gallery/flux/02-moire.jpg)](02-moire/README.md) | [![RIPPLE](../../gallery/flux/03-ripple.jpg)](03-ripple/README.md) | [![SUNRISE](../../gallery/flux/04-sunrise.jpg)](04-sunrise/README.md) | [![HALFTONE](../../gallery/flux/05-halftone.jpg)](05-halftone/README.md) |
 |---|---|---|---|---|
@@ -14,6 +17,24 @@ printed keyhole slots.
 | [![WEAVE](../../gallery/flux/06-weave.jpg)](06-weave/README.md) | [![STRATA](../../gallery/flux/07-strata.jpg)](07-strata/README.md) | [![PORTAL](../../gallery/flux/08-portal.jpg)](08-portal/README.md) | [![TWOFACE](../../gallery/flux/09-twoface.jpg)](09-twoface/README.md) | [![FIN](../../gallery/flux/10-fin.jpg)](10-fin/README.md) |
 | **06 · WEAVE**<br><sub>The panel as a piece of cloth</sub> | **07 · STRATA**<br><sub>The panel as a cliff with a fault line</sub> | **08 · PORTAL**<br><sub>The panel as a doorway you could walk through</sub> | **09 · TWOFACE**<br><sub>The panel as two pictures at once</sub> | **10 · FIN**<br><sub>The panel as a parametric façade</sub> |
 <!-- /GALLERY -->
+
+## FLUX XL: large pieces up to 1 m
+![XL contact sheet](../../gallery/flux/contact_sheet_xl.png)
+
+Ten more designs, same method, up to 1000 mm: DIFFUSER (a working acoustic diffuser), GIRIH (Hankin star pattern),
+FACET (a white moon that appears in raking light), RIBBON (a shaped cut-paper brushstroke), DAYLIGHT (a year of daylight
+at 52° N), CHLADNI (sound made visible), FROST (space-colonisation growth), METAMORPH (squares → circles → stars),
+CELLS (Voronoi domes on jigsaw tiles), VORTEX (a spiral galaxy seen at an angle).
+
+**How the tiles become one piece** (full guide: [`docs/ASSEMBLY-flux-xl.md`](../../docs/ASSEMBLY-flux-xl.md)):
+- Tiles ≤ 250 mm butt edge to edge with sharp front edges; printed **teardrop dowel holes** (pins, alignment + flush face)
+  and **bowtie keys** in back pockets (strength), glued.
+- Seams are hidden where the design allows: in the grooves (DIFFUSER, METAMORPH, DAYLIGHT), on facet steps (FACET), or along
+  the grout lines — CELLS cuts its tiles along the cells themselves (jigsaw). Each design has a seam close-up render (`detail.png`).
+- One layout engine ([`tools/flux/xl.py`](../../tools/flux/xl.py)) cuts tiles, finds every seam, places pins, keys and keyholes,
+  and clips each colour per tile without slivers. Eleven extra checks prove the joints fit (and fail on broken samples).
+
+![Seam close-ups](../../gallery/flux/contact_sheet_xl_seams.png)
 
 ## Method
 Each panel was designed in the same five moves (full write-up: [`docs/DESIGN_BRIEFS-flux.md`](../../docs/DESIGN_BRIEFS-flux.md),
@@ -34,12 +55,15 @@ lib/wallart.scad              every shared number (bed, depth cap, minima, keyho
 designs/flux/NN-name/         art.scad · data.scad (generated) · meta.json · README · render.png · stl/ · *.3mf
 tools/flux/build.py           generator → STL per colour (OpenSCAD → CSG → Manifold) → checks → 3MF → render
 tools/flux/check.py           every rule from docs/SPEC-flux.md as an automatic check
-tools/flux/gen_*.py           seeded generators (stream, ripple, weave)
+tools/flux/gen_*.py           seeded generators (stream, ripple, weave, fin) and gen_xl_*.py (designs 11–20)
+tools/flux/xl.py              XL layout engine: tiles, seams, pins, keys, keyholes, per-tile clipping
 tools/flux/render_blender.py  studio render: raking light, true colours, light switch as scale cue
 tools/flux/contact_sheet.py · gen_docs.py · morph_check.py · lib.py · gen_util.py
 tests/flux/test_checks.py     each check is fed a deliberately broken sample and must fail
 calibration/keyhole_test.scad keyhole fit test + screw-depth shim (print this first)
+calibration/joint_test.scad   XL joint test: dowel pin + bowtie key fit
 docs/SPEC-flux.md · DESIGN_BRIEFS-flux.md · PLAN-flux.md · REVIEW-flux.md · PRINTING-flux.md · INTERFACE-flux.md
+docs/SPEC-flux-xl.md · DESIGN_BRIEFS-flux-xl.md · PLAN-flux-xl.md · REVIEW-flux-xl.md · ASSEMBLY-flux-xl.md
 ```
 
 ## Rebuild

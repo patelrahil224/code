@@ -14,15 +14,15 @@ from shapely.geometry import box
 
 import xl
 
-SEED = 13
+SEED = 5
 S = 960                      # square
-F = 12                       # facet size (80 x 80 facets)
+F = 8                        # facet size (120 x 120 facets)
 MOON_C, MOON_R = (-40.0, 40.0), 330.0
 MAX_SLOPE = math.radians(28)  # steepest facet (sphere limb)
-SKY_SLOPE = math.radians(4)   # sky glitter
+SKY_SLOPE = math.radians(1.2)  # a calm sky: barely any glitter
 Z_TOP = 0.6                  # lowest facet corner above the slab
 BASE_T = 9.0
-N_CRATERS = 11
+N_CRATERS = 6
 COLOURS = [("#EFEBE2", "PLA Matte Ivory White", "matte")]
 
 
@@ -70,10 +70,10 @@ def main():
                     dx, dy = x0 + F / 2 - kx, y0 + F / 2 - ky
                     dd = math.hypot(dx, dy)
                     if dd < kr:
-                        w = math.sin(math.pi * dd / kr) * 0.55
+                        w = math.sin(math.pi * dd / kr) * 0.35
                         nx -= w * dx / (dd + 1e-9); ny -= w * dy / (dd + 1e-9)
                     elif dd < kr * 1.25:                      # raised rim
-                        w = 0.25 * math.sin(math.pi * (dd - kr) / (0.25 * kr))
+                        w = 0.15 * math.sin(math.pi * (dd - kr) / (0.25 * kr))
                         nx += w * dx / dd; ny += w * dy / dd
                 m = math.hypot(nx, ny)
                 if m > 0.98:
