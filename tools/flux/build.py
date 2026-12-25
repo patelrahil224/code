@@ -84,15 +84,18 @@ def write_3mf(path: Path, objects: list[tuple[str, trimesh.Trimesh, str]]):
     xml += [f'<component objectid="{i + 2}"/>' for i in range(len(objects))]
     xml.append('</components></object></resources>')
     xml.append(f'<build><item objectid="{gid}" transform="1 0 0 0 1 0 0 0 1 128 128 0"/></build></model>')
+    def put(z, name, data):  # fixed timestamp: rebuilds are byte-identical
+        z.writestr(zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml",
+        put(z, "[Content_Types].xml",
                    '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
                    '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
-        z.writestr("_rels/.rels",
+        put(z, "_rels/.rels",
                    '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
                    '<Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
-        z.writestr("3D/3dmodel.model", "\n".join(xml))
+        put(z, "3D/3dmodel.model", "\n".join(xml))
 
 
 def export_3mf(d: Path, meta: dict):

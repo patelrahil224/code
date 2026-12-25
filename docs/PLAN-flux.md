@@ -38,7 +38,7 @@ without supports and hang flush on Ø4 screws in printed keyholes.
 - [x] T16 Design 10 FIN
 - [x] T17 Visual review loop (contact sheet, score 1–5 × 6 criteria, blind read, fix < 4, ≤ 4 rounds) → `docs/REVIEW-flux.md`
 - [x] T18 Docs: collection README, per-design READMEs, `docs/PRINTING-flux.md`, `docs/INTERFACE-flux.md`, root README link
-- [ ] T19 Clean-checkout full build + check; merge into local `main`; push branch
+- [x] T19 Clean-checkout full build + check (all pass, generated data byte-identical); merge into local `main`; push branch
 
 ## Per-design task template (T7–T16)
 1. Add `meta.json` + brief reference → run `python3 tools/flux/build.py NN --check` → **expect FAIL** (missing STL).
