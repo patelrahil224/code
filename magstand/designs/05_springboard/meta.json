@@ -1,0 +1,19 @@
+{
+ "slug": "springboard",
+ "title": "SPRINGBOARD",
+ "frame": "The stand as one bent line",
+ "one_second_read": "one ribbon bent into a stand, a diving board",
+ "analogy": "A diving board and the principle of the cantilever chair: board = the band, fulcrum = the rear riser and bends, diver at the tip = the phone, the springy give of a cantilever = the slight bounce of the PETG band",
+ "rule": "A chain of straight lines and clothoids (Euler spirals, curvature linear in arc length, as in road transition curves): foot, 100 deg bend, riser, 150 deg bend, arm; the curvature never jumps",
+ "discipline": "Bauhaus economy (one member, one material) with Rams' 'as little design as possible'; TRIZ 15 dynamics (a deliberately flexible member)",
+ "parts": [
+  {"name": "band", "colour": {"name": "deep petrol", "hex": "#1E4D5C"}, "material": "PETG", "print_rotate": [0, 90, 0], "infill": 100, "plate": "band",
+   "note": "Lies on its side: the side profile is on the plate, the 72 mm width is the print height, layer lines run along the band."},
+  {"name": "head", "colour": {"name": "coral", "hex": "#E8765B"}, "material": "PETG", "print_rotate": [-69.62, 0, 0], "infill": 15, "plate": "head"},
+  {"name": "pin",  "colour": {"name": "coral", "hex": "#E8765B"}, "material": "PETG", "print_rotate": [0, 0, 0], "infill": 100, "plate": "head", "qty": 2, "assembly": false}
+ ],
+ "process": {"layer_height": 0.2, "walls": 5, "top_bottom_layers": 5, "supports": "none", "brim": "5 mm (tall, narrow part)", "note": "solid band (5 walls fill the 7 mm thickness); the band is a spring, not a shell"},
+ "bridges": [],
+ "camera": {"az": -48, "el": 12},
+ "assembly": "Pin and glue the head to the outside of the arm. Lay the cable in the notch, press the puck in, let the cable drop in front of the arm tip into the groove across the foot and out at the side."
+}

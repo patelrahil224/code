@@ -28,10 +28,10 @@ Repository: this one, folder `magstand/`. Branch: `claude/ecstatic-ptolemy-srne7
 Each one: write `meta.json`, run `check.py <slug>` and see it fail because the parts are missing, write `stand.scad`, build, check until it passes, render, look at the render, commit.
 
 - [x] **D1 01_eclipse**: ring, hub and spokes (flat print) plus the horizon block with an angled socket.
-- [ ] **D2 02_derrick**: footplate and mast, jib, hook head, counterweight box with lid.
-- [ ] **D3 03_shukhov**: hyperboloid lattice tower with its head.
-- [ ] **D4 04_cairn**: three dome stones and the standing stone, joined with dowels.
-- [ ] **D5 05_springboard**: clothoid band and the dovetail head.
+- [x] **D2 02_derrick**: footplate and mast, jib, hook head, counterweight box with lid.
+- [x] **D3 03_shukhov**: hyperboloid lattice tower with its head.
+- [x] **D4 04_cairn**: three dome stones and the standing stone, joined with dowels.
+- [x] **D5 05_springboard**: clothoid band and the dovetail head.
 
 ## Review and delivery
 
