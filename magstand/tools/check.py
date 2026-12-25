@@ -313,6 +313,24 @@ def c_wall(D):
     return out
 
 
+def rot_matrix(rx, ry, rz):
+    R = trimesh.transformations.rotation_matrix
+    return R(np.radians(rz), [0, 0, 1]) @ R(np.radians(ry), [0, 1, 0]) @ R(np.radians(rx), [1, 0, 0])
+
+
+def bridge_box_in_print(D, part, br):
+    """A declared bridge box is given in the assembled world frame, or in
+    the head frame ("frame": "head"). Return its axis-aligned bounds in the
+    part's print pose."""
+    x0, x1, y0, y1, z0, z1 = br["box"]
+    pts = np.array([[x, y, z, 1] for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float)
+    if br.get("frame") == "head":
+        pts = (head_matrix(D.head) @ pts.T).T
+    rot = rot_matrix(*D.pmeta[part].get("print_rotate", [0, 0, 0]))
+    pts = (rot @ pts.T).T[:, :3] + D.iface["parts"][part]["print_shift"]
+    return pts.min(axis=0), pts.max(axis=0)
+
+
 def c_overhang(D):
     out = []
     lim = -math.sin(math.radians(90 - MAX_OVERHANG)) - 0.01
@@ -322,12 +340,11 @@ def c_overhang(D):
         for br in D.meta.get("bridges", []):
             if br["part"] != n:
                 continue
-            sx, sy, sz = D.iface["parts"][n]["print_shift"]
-            x0, x1, y0, y1, z0, z1 = np.add(br["box"], [sx, sx, sy, sy, sz, sz])
             span = min(br["box"][1] - br["box"][0], br["box"][3] - br["box"][2])
             if span > MAX_BRIDGE:
                 out.append(f"overhang: part {n} declared bridge spans {span:.1f} mm > {MAX_BRIDGE}")
-            inb = (c[:, 0] > x0) & (c[:, 0] < x1) & (c[:, 1] > y0) & (c[:, 1] < y1) & (c[:, 2] > z0) & (c[:, 2] < z1)
+            lo, hi = bridge_box_in_print(D, n, br)
+            inb = np.all((c > lo) & (c < hi), axis=1)
             bad &= ~inb
         area = a[bad].sum()
         if area > 2.0:

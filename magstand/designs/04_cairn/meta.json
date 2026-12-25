@@ -1,0 +1,144 @@
+{
+ "slug": "cairn",
+ "title": "CAIRN",
+ "frame": "The stand as a moment of balance",
+ "one_second_read": "a stack of balanced stones",
+ "analogy": "A cairn of flat sea stones topped by a standing stone: footing = basalt base stone, height = slate and sandstone, menhir = the chalk standing stone with the puck set in its cut face",
+ "rule": "Lame superellipses |x/a|^n + |y/b|^n = 1, n 2.3-2.8, domed with a superellipse profile and cut flat for a landing; each stone turned a little more than the one below and the stack drifting back so the centre of mass stays over the base",
+ "discipline": "Wabi-sabi: irregular, quiet, earthy; SCAMPER rearrange (a stand that looks unstable and is not)",
+ "parts": [
+  {
+   "name": "base_stone",
+   "colour": {
+    "name": "basalt",
+    "hex": "#2E3133"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 35,
+   "plate": "base_stone"
+  },
+  {
+   "name": "middle_stone",
+   "colour": {
+    "name": "slate",
+    "hex": "#6F7A80"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 25,
+   "plate": "stones"
+  },
+  {
+   "name": "top_stone",
+   "colour": {
+    "name": "sandstone",
+    "hex": "#CDB59A"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 25,
+   "plate": "stones"
+  },
+  {
+   "name": "standing_stone",
+   "colour": {
+    "name": "chalk",
+    "hex": "#E8E4DA"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    112,
+    0,
+    0
+   ],
+   "infill": 15,
+   "plate": "standing_stone",
+   "note": "Prints cut face down; the dome is the top."
+  },
+  {
+   "name": "head",
+   "colour": {
+    "name": "chalk",
+    "hex": "#E8E4DA"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    -68,
+    0,
+    0
+   ],
+   "infill": 15,
+   "plate": "standing_stone"
+  },
+  {
+   "name": "pin",
+   "colour": {
+    "name": "chalk",
+    "hex": "#E8E4DA"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 100,
+   "plate": "standing_stone",
+   "qty": 8,
+   "assembly": false
+  }
+ ],
+ "process": {
+  "layer_height": 0.16,
+  "walls": 3,
+  "top_bottom_layers": 6,
+  "supports": "none",
+  "brim": "none",
+  "note": "matte or 'stone' textured PETG suits it; ironing off"
+ },
+ "bridges": [
+  {
+   "part": "base_stone",
+   "box": [
+    -4.5,
+    4.5,
+    -20,
+    70,
+    4.0,
+    6.5
+   ],
+   "why": "roof of the cable groove under the base stone, 7 mm span"
+  },
+  {
+   "part": "standing_stone",
+   "frame": "head",
+   "box": [
+    -4.5,
+    4.5,
+    -120,
+    -30,
+    -17,
+    -9
+   ],
+   "why": "roof of the cable groove in the face, 6.5 mm span (the face prints on the plate)"
+  }
+ ],
+ "camera": {
+  "az": -36,
+  "el": 12
+ },
+ "assembly": "Stack with the pins (two per joint, glue them): base stone, middle stone, top stone, then the standing stone, cut face forward. Pin and glue the head to the standing stone's face. Lay the cable in the notch, press the puck in; the cable drops in front of the standing stone into the hole in the top stone, through all three stones and out of the groove under the base stone."
+}

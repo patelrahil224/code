@@ -1,0 +1,165 @@
+{
+ "lib": {
+  "puck15_d": 55.9,
+  "puck15_t": 5.5,
+  "puck25_d": 55.4,
+  "puck25_t": 4.5,
+  "pocket_d": 56.2,
+  "pocket_depth": 3.5,
+  "rib_id": 55.3,
+  "boss_r": 30,
+  "boss_h": 3.7,
+  "flange_r": 38,
+  "head_t": 9.7,
+  "cable_d": 4,
+  "r_sweep": 98,
+  "phone_t": 11.4,
+  "cam_r": 30.5,
+  "cam_depth": 4.5,
+  "desk_clr": 3,
+  "phone_g": 270,
+  "puck_g": 50,
+  "recline_min": 15,
+  "recline_max": 25,
+  "min_tip": 15,
+  "tap_n": 1,
+  "pin_x": 31,
+  "pin_d": 6
+ },
+ "head": [
+  0,
+  -6,
+  118,
+  22
+ ],
+ "cable": [
+  [
+   0,
+   -16.6894,
+   87.8057
+  ],
+  [
+   0,
+   -19.3153,
+   80.2384
+  ],
+  [
+   0,
+   -13.2407,
+   64.8416
+  ],
+  [
+   0,
+   -20.2391,
+   47.52
+  ],
+  [
+   0,
+   -20.2391,
+   2.6
+  ],
+  [
+   0,
+   80,
+   2.6
+  ]
+ ],
+ "ballast": [],
+ "parts": {
+  "base_stone": {
+   "print_bbox": [
+    125.0,
+    102.5,
+    18.7
+   ],
+   "volume_cm3": 175.89,
+   "mass_g": 108.9,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  },
+  "middle_stone": {
+   "print_bbox": [
+    100.0,
+    76.3,
+    15.8
+   ],
+   "volume_cm3": 84.64,
+   "mass_g": 47.7,
+   "watertight": true,
+   "print_shift": [
+    3.0,
+    6.0,
+    -18.719999313354492
+   ]
+  },
+  "top_stone": {
+   "print_bbox": [
+    84.4,
+    56.9,
+    13.0
+   ],
+   "volume_cm3": 43.89,
+   "mass_g": 27.7,
+   "watertight": true,
+   "print_shift": [
+    -2.0,
+    6.000000953674316,
+    -34.560001373291016
+   ]
+  },
+  "standing_stone": {
+   "print_bbox": [
+    108.0,
+    122.1,
+    25.6
+   ],
+   "volume_cm3": 209.96,
+   "mass_g": 84.5,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    96.10792140411908,
+    40.06670205450717
+   ]
+  },
+  "head": {
+   "print_bbox": [
+    76.0,
+    76.0,
+    9.7
+   ],
+   "volume_cm3": 27.28,
+   "mass_g": 23.2,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -107.16005401464861,
+    -40.06666371385719
+   ]
+  },
+  "pin": {
+   "print_bbox": [
+    6.0,
+    6.0,
+    12.4
+   ],
+   "volume_cm3": 0.35,
+   "mass_g": 0.4,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  }
+ },
+ "plates": [
+  "cairn-base_stone.3mf",
+  "cairn-stones.3mf",
+  "cairn-standing_stone.3mf"
+ ]
+}

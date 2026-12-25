@@ -175,3 +175,27 @@ module iface_echo(c, recline, cable = [], bridges = [], ballast = []) {
 // World point of a head-local point (for cable routes).
 function head_pt(c, recline, p) =
     c + p[0] * [1, 0, 0] + p[1] * head_up(recline) + p[2] * head_normal(recline);
+
+// ------------------------------------------------------------ organic helpers
+// Superellipse |x/a|^n + |y/b|^n = 1 at parameter t, scaled by s.
+function se_pt(a, b, n, s, t) =
+    [a * s * sign(cos(t)) * pow(abs(cos(t)), 2 / n),
+     b * s * sign(sin(t)) * pow(abs(sin(t)), 2 / n)];
+// Profile of a superellipsoid dome: plan scale at height z of a dome H high.
+function dome_s(z, H, p) = pow(max(0, 1 - pow(z / H, p)), 1 / p);
+// A dome over a superellipse plan, cut flat at z_top (a landing), with a
+// 0.6 mm 45-degree chamfer at the foot. Monotonic profile: no overhangs.
+module se_dome(a, b, n, H, p, z_top, K = 28, M = 120) {
+    zs = concat([0, 0.6], [for (k = [1 : K]) 0.6 + (z_top - 0.6) * k / K]);
+    sc = concat([1 - 0.6 / min(a, b), dome_s(0.6, H, p)],
+                [for (k = [1 : K]) dome_s(0.6 + (z_top - 0.6) * k / K, H, p)]);
+    R = len(zs);
+    pts = [for (k = [0 : R - 1]) for (j = [0 : M - 1])
+              let(q = se_pt(a, b, n, sc[k], j * 360 / M)) [q[0], q[1], zs[k]]];
+    faces = concat(
+        [[for (j = [0 : M - 1]) j]],
+        [for (k = [0 : R - 2]) for (j = [0 : M - 1])
+            [k * M + j, (k + 1) * M + j, (k + 1) * M + (j + 1) % M, k * M + (j + 1) % M]],
+        [[for (j = [M - 1 : -1 : 0]) (R - 1) * M + j]]);
+    polyhedron(pts, faces, convexity = 4);
+}
