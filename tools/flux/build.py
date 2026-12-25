@@ -49,7 +49,7 @@ def export(d: Path, meta: dict) -> bool:
 
     def one(p):
         try:
-            fastscad.render(scad, d / "stl" / f"{p['name']}.stl", [f'PART="{p["name"]}"'])
+            fastscad.render(scad, d / "stl" / f"{p['name']}.stl", p.get("defines", [f'PART="{p["name"]}"']))
             return p["name"], "ok"
         except Exception as e:  # noqa: BLE001
             return p["name"], f"FAIL {e}"
@@ -80,10 +80,12 @@ def write_3mf(path: Path, objects: list[tuple[str, trimesh.Trimesh, str]]):
         xml += [f'<triangle v1="{f[0]}" v2="{f[1]}" v3="{f[2]}"/>' for f in m.faces]
         xml.append('</triangles></mesh></object>')
     gid = len(objects) + 2
+    allv = np.vstack([m.vertices for _, m, _ in objects])
+    cx, cy = (allv[:, 0].min() + allv[:, 0].max()) / 2, (allv[:, 1].min() + allv[:, 1].max()) / 2
     xml.append(f'<object id="{gid}" name="{path.stem}" type="model"><components>')
     xml += [f'<component objectid="{i + 2}"/>' for i in range(len(objects))]
     xml.append('</components></object></resources>')
-    xml.append(f'<build><item objectid="{gid}" transform="1 0 0 0 1 0 0 0 1 128 128 0"/></build></model>')
+    xml.append(f'<build><item objectid="{gid}" transform="1 0 0 0 1 0 0 0 1 {128 - cx:.4f} {128 - cy:.4f} 0"/></build></model>')
     def put(z, name, data):  # fixed timestamp: rebuilds are byte-identical
         z.writestr(zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
 
@@ -99,7 +101,10 @@ def write_3mf(path: Path, objects: list[tuple[str, trimesh.Trimesh, str]]):
 
 
 def export_3mf(d: Path, meta: dict):
-    for old in d.glob("*.3mf"):
+    many = len(meta["plates"]) > 3          # XL: one file per tile, in 3mf/
+    out_dir = d / "3mf" if many else d
+    out_dir.mkdir(exist_ok=True)
+    for old in list(d.glob("*.3mf")) + list((d / "3mf").glob("*.3mf")):
         old.unlink()
     for plate in meta["plates"]:
         objs = []
@@ -108,12 +113,14 @@ def export_3mf(d: Path, meta: dict):
                 m = trimesh.load(d / "stl" / f"{p['name']}.stl", force="mesh")
                 objs.append((p["name"], m, p["color"]))
         suffix = "" if len(meta["plates"]) == 1 else f"-{plate}"
-        write_3mf(d / f"{d.name}{suffix}.3mf", objs)
+        write_3mf(out_dir / f"{d.name}{suffix}.3mf", objs)
 
 
 def render(d: Path, meta: dict, samples: int) -> bool:
     parts = []
     for p in meta["parts"]:
+        if meta["plates"][p["plate"]].get("hardware"):
+            continue
         pl = meta["plates"][p["plate"]].get("place", [0, 0, 0])
         parts.append({"file": str(d / "stl" / f"{p['name']}.stl"), "color": p["color"],
                       "finish": p.get("finish", "matte"), "place": pl})
@@ -153,6 +160,17 @@ def render(d: Path, meta: dict, samples: int) -> bool:
         canvas.save(d / "render.png")
         for o in outs:
             o.unlink(missing_ok=True)
+    det = meta.get("xl", {}).get("detail")
+    if det:                            # close-up on a seam crossing: do the tiles read as one?
+        sc = dict(scene, detail=det, out=str(d / "detail.png"))
+        sj = d / "stl" / "_scene.json"
+        sj.write_text(json.dumps(sc))
+        r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(HERE / "render_blender.py"), "--", str(sj)],
+                           capture_output=True, text=True)
+        sj.unlink(missing_ok=True)
+        if r.returncode != 0 or not (d / "detail.png").exists():
+            print(r.stdout[-3000:], r.stderr[-3000:])
+            return False
     return True
 
 

@@ -105,6 +105,8 @@ fx0, fx1 = lo.x, sx + sw / 2
 fy0, fy1 = lo.y, hi.y
 cx, cy = (fx0 + fx1) / 2, (fy0 + fy1) / 2
 span = max(fx1 - fx0, fy1 - fy0) * 1.18
+if S.get("detail"):          # close-up of a seam crossing (same camera family, same light)
+    cx, cy, span = S["detail"][0] * MM, S["detail"][1] * MM, S["detail"][2] * MM
 cam_d = bpy.data.cameras.new("cam")
 cam_d.lens = 70
 cam_d.sensor_width = 36
