@@ -20,7 +20,7 @@
 - [x] X1 Research (joining, anchors, new rules, precedents) → `research_notes/flux/4_xl_large_format.md`
 - [x] X2 Spec, briefs (15 → 10), morphological box for all 20 (exit 0)
 - [x] X3 This plan
-- [ ] X4 lib XL section + joint calibration piece `calibration/joint_test.scad`
+- [x] X4 lib XL section + joint calibration piece `calibration/joint_test.scad`
 - [ ] X5 `tools/flux/xl.py` layout engine + generic `art.scad` template
 - [ ] X6 XL checks + broken-sample tests; build/render support (optional parts, defines, 3MF centring, detail render)
 - [ ] X7 Design 15 DAYLIGHT end-to-end (pilot: simplest, seams in gaps)
