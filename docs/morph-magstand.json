@@ -1,0 +1,21 @@
+{
+ "attributes": {
+  "metaphor":       ["celestial event", "machine at work", "structure of lines", "act of balance", "gesture / stroke", "hull on slipway", "quarried stone", "bone"],
+  "generating_rule":["concentric circles + chord", "triangulated statics", "ruled hyperboloid", "seeded superellipses", "clothoid curve", "lofted sections", "single planar cut", "Voronoi stress field"],
+  "load_path":      ["ring in bending, socketed", "counterweighted lever", "lattice shell in compression", "stacked compression on dowels", "cantilever spring", "parallel ribs", "solid mass", "trabecular lattice"],
+  "footprint":      ["long block", "cross plate", "ring", "oval stone", "runner line", "comb of ribs", "wedge", "blob"],
+  "print_strategy": ["flat 2.5D in the phone plane", "kit of truss members", "upright lattice", "stack of single-colour solids", "side profile on its side", "ribs on edge", "one solid, flat cut down", "upright organic"],
+  "colour_scheme":  ["duo contrast warm/cool", "constructivist tri", "mono", "quad earth tones", "duo complementary", "mono natural", "mono stone", "mono bone"],
+  "surface":        ["smooth flat faces", "triangle windows", "open rods", "soft domes", "continuous band", "slatted", "faceted", "cellular"],
+  "head_integration":["framed in a ring", "hanging from a hook", "crowning a tower", "set in a standing stone", "slid onto a band tip", "between two ribs", "sunk into a cut face", "grown from a node"],
+  "style":          ["Art Deco + ma", "Constructivism", "structural expressionism", "wabi-sabi", "Bauhaus cantilever", "boatbuilding", "Brutalism", "biomorphic"]
+ },
+ "designs": {
+  "01_eclipse":     {"metaphor": "celestial event",   "generating_rule": "concentric circles + chord", "load_path": "ring in bending, socketed",     "footprint": "long block", "print_strategy": "flat 2.5D in the phone plane", "colour_scheme": "duo contrast warm/cool", "surface": "smooth flat faces", "head_integration": "framed in a ring",       "style": "Art Deco + ma"},
+  "02_derrick":     {"metaphor": "machine at work",   "generating_rule": "triangulated statics",       "load_path": "counterweighted lever",         "footprint": "cross plate","print_strategy": "kit of truss members",         "colour_scheme": "constructivist tri",     "surface": "triangle windows",  "head_integration": "hanging from a hook",    "style": "Constructivism"},
+  "03_shukhov":     {"metaphor": "structure of lines", "generating_rule": "ruled hyperboloid",         "load_path": "lattice shell in compression",  "footprint": "ring",       "print_strategy": "upright lattice",              "colour_scheme": "mono",                   "surface": "open rods",         "head_integration": "crowning a tower",       "style": "structural expressionism"},
+  "04_cairn":       {"metaphor": "act of balance",    "generating_rule": "seeded superellipses",       "load_path": "stacked compression on dowels", "footprint": "oval stone", "print_strategy": "stack of single-colour solids", "colour_scheme": "quad earth tones",      "surface": "soft domes",        "head_integration": "set in a standing stone","style": "wabi-sabi"},
+  "05_springboard": {"metaphor": "gesture / stroke",  "generating_rule": "clothoid curve",             "load_path": "cantilever spring",             "footprint": "runner line","print_strategy": "side profile on its side",     "colour_scheme": "duo complementary",      "surface": "continuous band",   "head_integration": "slid onto a band tip",   "style": "Bauhaus cantilever"}
+ },
+ "max_shared": 2
+}
