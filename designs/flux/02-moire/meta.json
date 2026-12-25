@@ -37,7 +37,7 @@
       "ams": 1
     },
     {
-      "name": "lines",
+      "name": "black",
       "plate": "ground",
       "color": "#1E1E1E",
       "finish": "matte",
@@ -52,6 +52,6 @@
     "top_bottom": "5 / 4 (the black rings are the top 0.8 mm of the ground)",
     "infill": "12% gyroid",
     "supports": "none",
-    "colour_changes": "1 per layer over 4 layers only (black rings)"
+    "colour_changes": "one change per layer over the top 4 ground layers (flush rings); everything above 8 mm is black only"
   }
 }

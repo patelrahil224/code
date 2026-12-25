@@ -1,38 +1,22 @@
 // FLUX 10 · FIN — the panel as a parametric façade.
-// Parallel fins on a fixed pitch; each fin's height samples a smooth field
-// (two soft dunes). The form exists only as the envelope of the fins and
-// appears under raking light.
+// One field (two soft dunes) drives every fin twice: it bends the fin in plan
+// (x = x0 − A·∂F/∂x, lines spread over a dune like a lens, so the form reads
+// head-on) and sets its height (raking light reads it at an angle).
+// Geometry data: data.scad, written by tools/flux/gen_fin.py.
 include <../../../lib/wallart.scad>
+include <data.scad>
 
 PART     = "assembly";        // "ground" | "fins" | "assembly"
-W        = 240;  H = 150;     // landscape panel
+W        = 240;  H = 150;     // landscape panel (fin layout: tools/flux/gen_fin.py)
 CORNER_R = 2;
-BASE_T   = 8;                 // slab (>= KH_MIN_T)
-PITCH    = 4.5;               // fin pitch
-FIN_T    = 1.25;              // fin thickness (>= MIN_WALL)
-MARGIN   = 7;                 // fins stop this far from the edge
-H_MIN    = 2.5;  H_MAX = 16;  // fin height range (BASE_T + H_MAX <= MAX_DEPTH)
-DY       = 0.5;               // profile sampling along a fin
-// dunes: [cx, cy, sx, sy, weight]
-DUNES    = [[-48, -12, 62, 40, 1.0], [70, 22, 40, 30, 0.8], [10, 48, 70, 16, 0.35]];
+BASE_T   = 8;                 // slab (>= KH_MIN_T); must match gen_fin.py
 KEYHOLES = [[-70, 25], [70, 25]];
-
-function g(x, y, d) = d[4] * exp(-(pow((x - d[0]) / d[2], 2) + pow((y - d[1]) / d[3], 2)));
-function field(x, y) = min(1, g(x, y, DUNES[0]) + g(x, y, DUNES[1]) + g(x, y, DUNES[2]));
-function fh(x, y) = H_MIN + (H_MAX - H_MIN) * field(x, y);
+COLOURS  = ["#24423A", "#E8DCC4"];   // forest, sand
 
 module outline() offset(r = CORNER_R) offset(delta = -CORNER_R) square([W, H], center = true);
-module fin(x) {
-    y0 = -H / 2 + MARGIN; y1 = H / 2 - MARGIN;
-    translate([x + FIN_T / 2, 0, BASE_T]) rotate([0, -90, 0]) linear_extrude(FIN_T)
-        polygon(concat([[0, y1], [0, y0]], [for (y = [y0 : DY : y1 + 0.001]) [fh(x, y), y]]));
-}
-module fins() {
-    n = floor((W - 2 * MARGIN) / PITCH);
-    for (i = [0 : n]) fin(-n * PITCH / 2 + i * PITCH);
-}
 module ground() with_keyholes(KEYHOLES) linear_extrude(BASE_T) outline();
+module fins() for (f = FINS) polyhedron(f[0], f[1]);
 
 if (PART == "ground") ground();
 else if (PART == "fins") fins();
-else { color("#2C2B2A") ground(); color("#EEE9DF") fins(); }
+else { color(COLOURS[0]) ground(); color(COLOURS[1]) fins(); }

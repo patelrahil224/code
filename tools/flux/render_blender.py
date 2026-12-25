@@ -111,7 +111,7 @@ cam_d.sensor_width = 36
 cam = bpy.data.objects.new("cam", cam_d)
 sc.collection.objects.link(cam)
 dist = (span / 2) / math.tan(math.atan(18 / 70))
-yaw, pitch = math.radians(-9), math.radians(-7)
+yaw, pitch = math.radians(S.get("yaw", -9)), math.radians(-7)
 off = Vector((math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch))) * dist
 target = Vector((cx, cy, 0.005))
 cam.location = target + off

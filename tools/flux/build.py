@@ -116,14 +116,40 @@ def render(d: Path, meta: dict, samples: int) -> bool:
                       "finish": p.get("finish", "matte"), "place": pl})
     scene = {"parts": parts, "wall": meta.get("wall", "#d8d4cc"), "samples": samples, "res": int(os.environ.get("FLUX_RES", 1200)),
              "out": str(d / "render.png"), "light": meta.get("light", {})}
-    sj = d / "stl" / "_scene.json"
-    sj.write_text(json.dumps(scene))
-    r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(HERE / "render_blender.py"), "--", str(sj)],
-                       capture_output=True, text=True)
-    sj.unlink(missing_ok=True)
-    if r.returncode != 0 or not (d / "render.png").exists():
-        print(r.stdout[-3000:], r.stderr[-3000:])
-        return False
+    views = meta.get("views")          # e.g. [-32, 32]: render each yaw, composite side by side
+    outs = []
+    for i, yaw in enumerate(views or [None]):
+        sc = dict(scene)
+        if yaw is not None:
+            sc["yaw"] = yaw
+            sc["out"] = str(d / "stl" / f"_view{i}.png")
+        sj = d / "stl" / "_scene.json"
+        sj.write_text(json.dumps(sc))
+        r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(HERE / "render_blender.py"), "--", str(sj)],
+                           capture_output=True, text=True)
+        sj.unlink(missing_ok=True)
+        if r.returncode != 0 or not Path(sc["out"]).exists():
+            print(r.stdout[-3000:], r.stderr[-3000:])
+            return False
+        outs.append(Path(sc["out"]))
+    if views:
+        from PIL import Image, ImageDraw, ImageFont
+        ims = [Image.open(o).convert("RGB") for o in outs]
+        S = ims[0].width
+        canvas = Image.new("RGB", (S, S), (236, 234, 230))
+        dr = ImageDraw.Draw(canvas)
+        try:
+            font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", S // 36)
+        except OSError:
+            font = ImageFont.load_default()
+        half = S // len(ims)
+        for i, (im, yaw) in enumerate(zip(ims, views)):
+            canvas.paste(im.resize((half, half), Image.LANCZOS), (i * half, (S - half) // 2))
+            dr.text((i * half + 20, (S - half) // 2 - S // 22), "seen from the left" if yaw < 0 else "seen from the right",
+                    fill=(60, 60, 60), font=font)
+        canvas.save(d / "render.png")
+        for o in outs:
+            o.unlink(missing_ok=True)
     return True
 
 

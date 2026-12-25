@@ -6,17 +6,17 @@
 include <../../../lib/wallart.scad>
 
 PART     = "assembly";        // "p1_base" … "p2_l3" | "assembly"
-W        = 200;  H = 140;     // each panel
+W        = 230;  H = 150;     // each panel
 GAP      = 14;                // fault gap on the wall
 CORNER_R = 2;
 BASE_T   = 8;                 // slab (>= KH_MIN_T) = oldest layer
-STEP     = 2.2;               // terrace height per layer
-LAYERS   = [-36, -6, 26];     // mean height of each layer boundary (bottom → top)
+STEP     = 3.0;               // terrace height per layer
+LAYERS   = [-40, -8, 26];     // mean height of each layer boundary (bottom → top)
 AMP      = [1.0, 0.8, 0.62];  // wave amplitude per boundary
-THROW    = 14;                // fault drop of the right panel
+THROW    = 18;                // fault drop of the right panel
 DX       = 0.8;               // sampling along x
-KEYHOLES = [[-55, 25], [55, 25]];
-COLOURS  = ["#5A3B2E", "#9A5B3C", "#D08C5B", "#EBC9A0"];  // oldest → youngest
+KEYHOLES = [[-65, 28], [65, 28]];
+COLOURS  = ["#4A2E24", "#8E4A2F", "#C9824E", "#F0D3A6"];  // oldest → youngest
 $fn = 32;
 
 function wave(X) = 7.5 * sin(X * 1.55 + 40) + 4.2 * sin(X * 3.4 + 110) + 1.6 * sin(X * 8.1 + 15);

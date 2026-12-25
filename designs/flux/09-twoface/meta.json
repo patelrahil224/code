@@ -3,15 +3,58 @@
   "name": "TWOFACE",
   "frame": "The panel as two pictures at once",
   "read": "a circle from the left, a diamond from the right",
-  "size_mm": [216, 216],
+  "size_mm": [
+    216,
+    216
+  ],
   "wall": "#c9c9c6",
   "plates": {
-    "panel": {"place": [0, 0, 0], "keyholes": [[-55, 40], [55, 40]]}
+    "panel": {
+      "place": [
+        0,
+        0,
+        0
+      ],
+      "keyholes": [
+        [
+          -55,
+          40
+        ],
+        [
+          55,
+          40
+        ]
+      ]
+    }
   },
   "parts": [
-    {"name": "field", "plate": "panel", "color": "#F2EEE6", "finish": "matte", "filament": "PLA Matte Ivory White", "ams": 1, "taper_ok": 0.75},
-    {"name": "a",     "plate": "panel", "color": "#E8664A", "finish": "matte", "filament": "PLA Matte Coral / Scarlet", "ams": 2, "taper_ok": 0.5},
-    {"name": "b",     "plate": "panel", "color": "#1F8A8A", "finish": "matte", "filament": "PLA Matte Teal / Turquoise", "ams": 3, "taper_ok": 0.5}
+    {
+      "name": "field",
+      "plate": "panel",
+      "color": "#F2EEE6",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory White",
+      "ams": 1,
+      "taper_ok": 0.75
+    },
+    {
+      "name": "a",
+      "plate": "panel",
+      "color": "#E8664A",
+      "finish": "matte",
+      "filament": "PLA Matte Coral / Scarlet",
+      "ams": 2,
+      "taper_ok": 0.5
+    },
+    {
+      "name": "b",
+      "plate": "panel",
+      "color": "#1F8A8A",
+      "finish": "matte",
+      "filament": "PLA Matte Teal / Turquoise",
+      "ams": 3,
+      "taper_ok": 0.5
+    }
   ],
   "print": {
     "orientation": "face up, prisms run vertically on the wall",
@@ -20,7 +63,11 @@
     "top_bottom": "4 / 4",
     "infill": "12% gyroid",
     "supports": "none",
-    "colour_changes": "per-layer colour mixing over the 5 mm prisms: ≈ 2 changes × 31 layers ≈ 62 changes (≈ 30 g purge at default flushing; flush into infill / lower the multiplier). This is the concept: the colour is on the slopes",
+    "colour_changes": "per-layer colour mixing over the 3.4 mm prisms: ≈ 2 changes × 22 layers ≈ 44 changes (≈ 20 g purge at default flushing; flush into infill / lower the multiplier). This is the concept: the colour is on the slopes",
     "note": "taper_ok: prism halves are triangles, so their top slices are thin by design; min feature is checked on the lower half (prism) / lower 75 % (field)"
-  }
+  },
+  "views": [
+    -34,
+    34
+  ]
 }

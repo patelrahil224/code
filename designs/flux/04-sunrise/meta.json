@@ -4,21 +4,25 @@
   "frame": "The panel as a time-lapse",
   "read": "the sun rising in three pictures",
   "size_mm": [
-    548,
-    168
+    644,
+    200
   ],
   "wall": "#c9c3b8",
   "plates": {
     "p1": {
       "place": [
-        -190,
+        -222,
         0,
         0
       ],
       "keyholes": [
         [
-          0,
-          30
+          -55,
+          35
+        ],
+        [
+          55,
+          35
         ]
       ]
     },
@@ -30,21 +34,29 @@
       ],
       "keyholes": [
         [
-          0,
-          30
+          -55,
+          35
+        ],
+        [
+          55,
+          35
         ]
       ]
     },
     "p3": {
       "place": [
-        190,
+        222,
         0,
         0
       ],
       "keyholes": [
         [
-          0,
-          30
+          -55,
+          35
+        ],
+        [
+          55,
+          35
         ]
       ]
     }
@@ -155,6 +167,6 @@
     "infill": "12% gyroid",
     "supports": "none",
     "colour_changes": "colour by height: 3 changes per panel",
-    "hanging": "three screws 190 mm apart on one level line; panels 22 mm apart"
+    "hanging": "six screws on one level line, 110 mm apart per panel; panels 22 mm apart (centres 222 mm)"
   }
 }

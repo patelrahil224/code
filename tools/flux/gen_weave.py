@@ -126,11 +126,12 @@ def main():
         f = bands[k].difference(bands[over_me])
         keep = [g for g in getattr(f, "geoms", [f]) if g.within(inner.buffer(0.01))]
         feet[k] = keep
-    # drop pieces that touch no other strand (loose islands at the selvedge)
+    # keep only pieces woven into BOTH other families (no loose or half-hanging ends)
     allp = [(k, g) for k in range(3) for g in feet[k]]
     for k in range(3):
         feet[k] = unary_union([g for g in feet[k]
-                               if any(j != k and g.buffer(0.05).intersects(h) for j, h in allp)])
+                               if all(any(j == o and g.buffer(0.05).intersects(h) for j, h in allp)
+                                      for o in range(3) if o != k)])
     for k in range(3):
         prisms[k] = [prism(k, c, reach) for c in strands(k, reach)
                      if band(k, c, reach).intersects(feet[k])]

@@ -4,42 +4,42 @@
   "frame": "The panel as a cliff with a fault line",
   "read": "rock layers broken by a crack",
   "size_mm": [
-    414,
-    140
+    474,
+    150
   ],
   "wall": "#c8c6c0",
   "plates": {
     "p1": {
       "place": [
-        -107,
+        -122,
         0,
         0
       ],
       "keyholes": [
         [
-          -55,
-          25
+          -65,
+          28
         ],
         [
-          55,
-          25
+          65,
+          28
         ]
       ]
     },
     "p2": {
       "place": [
-        107,
+        122,
         0,
         0
       ],
       "keyholes": [
         [
-          -55,
-          25
+          -65,
+          28
         ],
         [
-          55,
-          25
+          65,
+          28
         ]
       ]
     }
@@ -48,7 +48,7 @@
     {
       "name": "p1_base",
       "plate": "p1",
-      "color": "#5A3B2E",
+      "color": "#4A2E24",
       "finish": "matte",
       "filament": "PLA Matte Dark Brown / Chocolate",
       "ams": 1
@@ -56,7 +56,7 @@
     {
       "name": "p1_l1",
       "plate": "p1",
-      "color": "#9A5B3C",
+      "color": "#8E4A2F",
       "finish": "matte",
       "filament": "PLA Matte Terracotta / Clay",
       "ams": 2
@@ -64,7 +64,7 @@
     {
       "name": "p1_l2",
       "plate": "p1",
-      "color": "#D08C5B",
+      "color": "#C9824E",
       "finish": "matte",
       "filament": "PLA Matte Caramel / Desert Tan",
       "ams": 3
@@ -72,7 +72,7 @@
     {
       "name": "p1_l3",
       "plate": "p1",
-      "color": "#EBC9A0",
+      "color": "#F0D3A6",
       "finish": "matte",
       "filament": "PLA Matte Latte / Sand",
       "ams": 4
@@ -80,7 +80,7 @@
     {
       "name": "p2_base",
       "plate": "p2",
-      "color": "#5A3B2E",
+      "color": "#4A2E24",
       "finish": "matte",
       "filament": "PLA Matte Dark Brown / Chocolate",
       "ams": 1
@@ -88,7 +88,7 @@
     {
       "name": "p2_l1",
       "plate": "p2",
-      "color": "#9A5B3C",
+      "color": "#8E4A2F",
       "finish": "matte",
       "filament": "PLA Matte Terracotta / Clay",
       "ams": 2
@@ -96,7 +96,7 @@
     {
       "name": "p2_l2",
       "plate": "p2",
-      "color": "#D08C5B",
+      "color": "#C9824E",
       "finish": "matte",
       "filament": "PLA Matte Caramel / Desert Tan",
       "ams": 3
@@ -104,7 +104,7 @@
     {
       "name": "p2_l3",
       "plate": "p2",
-      "color": "#EBC9A0",
+      "color": "#F0D3A6",
       "finish": "matte",
       "filament": "PLA Matte Latte / Sand",
       "ams": 4
@@ -118,6 +118,6 @@
     "infill": "12% gyroid",
     "supports": "none",
     "colour_changes": "colour by height: 3 changes per panel",
-    "hanging": "four screws on one level line: x = −162, −52, +52, +162 mm (panels 14 mm apart)"
+    "hanging": "four screws on one level line: x = −187, −57, +57, +187 mm (panels 14 mm apart)"
   }
 }

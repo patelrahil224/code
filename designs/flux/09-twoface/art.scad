@@ -8,11 +8,11 @@ PART     = "assembly";        // "field" | "a" | "b" | "assembly"
 S        = 216;               // square panel
 CORNER_R = 2;
 BASE_T   = 8;                 // slab (>= KH_MIN_T)
-PITCH    = 6;                 // prism pitch (36 prisms)
-PRISM_H  = 5;                 // prism height (faces 59° from horizontal)
+PITCH    = 4;                 // prism pitch (54 prisms)
+PRISM_H  = 3.4;               // prism height (faces 59.5° from horizontal)
 CIRCLE_R = 68;                // picture A
 DIAMOND  = 84;                // picture B: half-diagonal
-MIN_PIECE= 3;                 // shortest picture piece along a prism (mm)
+MIN_PIECE= 2.5;                 // shortest picture piece along a prism (mm)
 KEYHOLES = [[-55, 40], [55, 40]];
 COLOURS  = ["#F2EEE6", "#E8664A", "#1F8A8A"];  // field, coral, teal
 $fn = 200;

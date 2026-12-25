@@ -15,9 +15,9 @@ Fifteen briefs were drafted (1.5 × N); the ten strongest and most different wer
 
 ## 02 · MOIRÉ
 - **Frame:** the panel as **two radio stations slightly out of tune**.
-- **Analogy:** signal beat frequency. Carrier A → printed radial lines on the ground; carrier B → black spoke grille 9 mm in front; beat → large moiré fringes; tuning → the viewer's position (parallax shifts the centres).
-- **Rule:** two 72-spoke radial gratings, centres offset 7 mm; spokes are true wedges (constant duty cycle 50 %).
-- **Discipline:** Op art, strict black/white. **TRIZ 17 Another dimension:** the second grating is lifted off the ground so the pattern moves as you walk.
+- **Analogy:** signal beat frequency. Carrier A → printed radial lines on the ground; carrier B → black ring walls standing 6 mm proud; beat → large moiré fringes; tuning → the viewer's position (parallax shifts the centres).
+- **Rule:** two concentric-ring gratings of 3 mm pitch, centres 8 mm apart and both off-centre: black ring walls 6 mm tall stand over black rings printed flush into a white ground.
+- **Discipline:** Op art, strict black/white. **TRIZ 17 Another dimension:** the second grating stands 6 mm off the ground so the pattern moves as you walk.
 - **Palette:** Matte White ground, Matte Black inlay lines and grille.
 - **One-second read:** "it shimmers and moves when I walk past."
 
@@ -72,17 +72,17 @@ Fifteen briefs were drafted (1.5 × N); the ten strongest and most different wer
 ## 09 · TWOFACE
 - **Frame:** the panel as **two pictures at once**.
 - **Analogy:** a stage flat with two painted sides. Left-facing faces → picture A (a circle); right-facing faces → picture B (a diamond); the viewer's walk → the scene change.
-- **Rule:** 36 vertical prisms (pitch 6 mm, height 5 mm); each face takes the colour of its own picture at that point.
+- **Rule:** 54 vertical prisms (pitch 4 mm, height 3.4 mm); each picture is quantised per prism half so no sliver is printed; each face takes the colour of its own picture at that point.
 - **Discipline:** Op art. **TRIZ 32 Colour change:** the colour depends on where you stand.
-- **Palette:** Off-white field, Coral circle, Teal diamond (3 colours; ≈ 2 changes per layer over 25 layers — declared).
+- **Palette:** Off-white field, Coral circle, Teal diamond (3 colours; ≈ 2 changes per layer over 22 layers — declared).
 - **One-second read:** "a circle from the left, a diamond from the right."
 
 ## 10 · FIN
 - **Frame:** the panel as **a parametric façade**.
-- **Analogy:** architecture. Building → panel; louvres → 1.2 mm fins on a 4.5 mm pitch; massing → a smooth height field (two soft dunes); sunlight → raking light.
-- **Rule:** fin height = 3 + 15·(dune field), sampled every 0.5 mm along each fin.
-- **Discipline:** parametricism, white fins on charcoal. **TRIZ 2 Taking out:** only the envelope of the form remains.
-- **Palette:** Matte Charcoal ground, Matte Ivory White fins.
+- **Analogy:** architecture. Building → panel; louvres → 1.3 mm fins on a 4.6 mm pitch; massing → a smooth height field (two soft dunes); sunlight → raking light.
+- **Rule:** one dune field F bends each fin in plan (x = x₀ − A·∂F/∂x, a lens: lines spread over each dune) and sets its height 2.5 + 13.5·F.
+- **Discipline:** parametricism, white fins on charcoal. **TRIZ 2 Taking out:** only the envelope of the form remains, written twice (plan and height).
+- **Palette:** Matte Forest ground, Matte Sand fins (black/white read as a radiator in the blind test).
 - **One-second read:** "a wave hidden in lines."
 
 ---
