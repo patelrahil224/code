@@ -26,6 +26,7 @@ print-ready STL and multi-part 3MF files.
 
 ## Also in this repository
 
+- **[MAGSTAND](magstand/README.md)**: five MagSafe phone stands (ECLIPSE, DERRICK, SHUKHOV, CAIRN, SPRINGBOARD) on one shared puck head. The phone turns 360° on every one.
 - **[BRUSHSTAND](brushstand/README.md)**: charging stands for electric toothbrushes (Oral-B 3757 and Philips Sonicare HX6100 chargers), in a MINIMAL and an ORGANIZER design for one or two brushes.
 
 ## How the designs were made

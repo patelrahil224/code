@@ -89,24 +89,41 @@ def mass_g(m: trimesh.Trimesh, infill: float) -> float:
     return PETG * (shell + infill * (v - shell))
 
 
+PLATE = 236.0   # usable plate, mm (256 bed minus margins)
+GAP = 8.0
+
+
 def export_plates(d: Path, meta: dict, prints: dict):
-    plates = {}
+    """One 3MF per colour group. Parts are shelf-packed onto 236 x 236 mm
+    plates; when a group does not fit one plate it gets -2, -3 ... files."""
+    groups = {}
     for p in meta["parts"]:
-        plates.setdefault(p.get("plate", p["name"]), []).append(p)
+        groups.setdefault(p.get("plate", p["name"]), []).extend([p] * p.get("qty", 1))
     out = []
-    for plate, parts in plates.items():
-        sc = trimesh.Scene()
-        x = 0.0
-        for p in parts:
-            for k in range(p.get("qty", 1)):
+    for group, parts in groups.items():
+        items = sorted(parts, key=lambda p: -(prints[p["name"]].extents[1]))
+        plates, cur, x, y, row_h = [], [], 0.0, 0.0, 0.0
+        for p in items:
+            w, h = prints[p["name"]].extents[:2]
+            if x + w > PLATE:
+                x, y, row_h = 0.0, y + row_h + GAP, 0.0
+            if y + h > PLATE and cur:
+                plates.append(cur)
+                cur, x, y, row_h = [], 0.0, 0.0, 0.0
+            cur.append((p, x, y))
+            x += w + GAP
+            row_h = max(row_h, h)
+        plates.append(cur)
+        for k, pl in enumerate(plates):
+            sc = trimesh.Scene()
+            for i, (p, x, y) in enumerate(pl):
                 m = prints[p["name"]].copy()
-                lo, hi = m.bounds
-                m.apply_translation([x - lo[0], -(lo[1] + hi[1]) / 2, 0])
-                x += (hi[0] - lo[0]) + 8
-                sc.add_geometry(m, node_name=f"{p['name']}{'' if k == 0 else k + 1}")
-        f = d / f"{meta['slug']}-{plate}.3mf"
-        sc.export(f)
-        out.append(f.name)
+                lo = m.bounds[0]
+                m.apply_translation([x - lo[0], y - lo[1], 0])
+                sc.add_geometry(m, node_name=f"{p['name']}_{i + 1}")
+            f = d / f"{meta['slug']}-{group}{'' if k == 0 else f'-{k + 1}'}.3mf"
+            sc.export(f)
+            out.append(f.name)
     return out
 
 

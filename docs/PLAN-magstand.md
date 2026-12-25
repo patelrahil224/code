@@ -35,7 +35,7 @@ Each one: write `meta.json`, run `check.py <slug>` and see it fail because the p
 
 ## Review and delivery
 
-- [ ] **R1 Visual review.** `magstand/tools/contact_sheet.py` builds `gallery/magstand-contact-sheet.jpg`. Score each design 1–5 on concept, silhouette, drama, colour, framing and difference, and show a blind subagent the renders. Fix every score under 4, for at most 4 rounds. Record the scores in `docs/REVIEW-magstand.md`.
-- [ ] **R2 Docs.** `magstand/tools/gen_docs.py` writes the per-design READMEs. Also write `magstand/README.md`, `magstand/PRINTING.md` and `magstand/INTERFACE.md`, and add a link from the root README.
+- [x] **R1 Visual review.** `magstand/tools/contact_sheet.py` builds `gallery/magstand-contact-sheet.jpg`. Score each design 1–5 on concept, silhouette, drama, colour, framing and difference, and show a blind subagent the renders. Fix every score under 4, for at most 4 rounds. Record the scores in `docs/REVIEW-magstand.md`.
+- [x] **R2 Docs.** `magstand/tools/gen_docs.py` writes the per-design READMEs. Also write `magstand/README.md`, `magstand/PRINTING.md` and `magstand/INTERFACE.md`, and add a link from the root README.
 - [ ] **R3 Clean rebuild.** Run build, check, test_checks and morph_check in a fresh clone of the branch. All must pass.
 - [ ] **R4 Deliver.** Push the branch, show the contact sheet, write the final report. Merging into `main` needs the user's go-ahead.
