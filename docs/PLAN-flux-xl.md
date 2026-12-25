@@ -23,16 +23,16 @@
 - [x] X4 lib XL section + joint calibration piece `calibration/joint_test.scad`
 - [x] X5 `tools/flux/xl.py` layout engine + generic `art.scad` template
 - [x] X6 XL checks + broken-sample tests; build/render support (optional parts, defines, 3MF centring, detail render)
-- [ ] X7 Design 15 DAYLIGHT end-to-end (pilot: simplest, seams in gaps)
-- [ ] X8 Design 11 DIFFUSER
-- [ ] X9 Design 18 METAMORPH
-- [ ] X10 Design 13 FACET
-- [ ] X11 Design 16 CHLADNI
-- [ ] X12 Design 12 GIRIH
-- [ ] X13 Design 20 VORTEX
-- [ ] X14 Design 17 FROST
-- [ ] X15 Design 14 RIBBON
-- [ ] X16 Design 19 CELLS (jigsaw tiles)
+- [x] X7 Design 15 DAYLIGHT end-to-end (pilot: simplest, seams in gaps)
+- [x] X8 Design 11 DIFFUSER
+- [x] X9 Design 18 METAMORPH
+- [x] X10 Design 13 FACET
+- [x] X11 Design 16 CHLADNI
+- [x] X12 Design 12 GIRIH
+- [x] X13 Design 20 VORTEX
+- [x] X14 Design 17 FROST
+- [x] X15 Design 14 RIBBON
+- [x] X16 Design 19 CELLS (jigsaw tiles)
 - [ ] X17 Visual review loop (contact sheet, seam detail renders, blind read, ≤ 4 rounds) → `docs/REVIEW-flux-xl.md`
 - [ ] X18 Docs: collection README (XL section), per-design READMEs with tile map + assembly, `docs/ASSEMBLY-flux-xl.md`
 - [ ] X19 Clean-checkout build + check; merge into local `main`; push branch

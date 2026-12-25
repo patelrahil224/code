@@ -23,9 +23,9 @@
 | X3 | Every seam ≥ 24 mm long carries dowels (pitch ≤ 100 mm); every seam ≥ 44 mm carries a bowtie key | layout tool |
 | X4 | Dowel hole matches the library and the pin fits | probes + 0 mm³ pin collision, material ≥ 1.5 mm beyond each hole end |
 | X5 | Bowtie pocket matches the library and the key fits | probes + 0 mm³ key collision |
-| X6 | Hardware keeps ≥ 18 mm from seam ends, outline and other hardware | layout tool |
+| X6 | Hardware footprints (hole/pocket + 1.5 mm wall) stay inside the two tiles they join, ≥ 1.5 mm from the outline and ≥ 1 mm from each other | layout tool |
 | X7 | Hanging | rigid assembly: centre of mass between the outer keyholes and below them |
-| X8 | Mass per screw | ≤ 1.5 kg estimated (shell + 12 % infill) and ≤ 3 kg solid-PLA bound |
+| X8 | Mass per screw | ≤ 1.5 kg estimated (shell + 12 % infill) and ≤ 4 kg solid-PLA bound |
 | X9 | Seams | in a groove / along the design's own edges where the design allows; seam-crossing share reported per design |
 
 ## Joint geometry

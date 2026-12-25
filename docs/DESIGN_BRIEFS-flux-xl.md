@@ -51,7 +51,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 ## 15 · DAYLIGHT
 - **Frame:** the panel as **a year of daylight**.
 - **Analogy:** a sunrise/sunset chart. Days → 365 bars; day length → bar length about a noon line; seasons → colours.
-- **Rule:** astronomical day length at 52° N (sunrise–sunset), 1 bar per day on a 2.5 mm pitch; first day of each month 2 mm taller (tactile calendar).
+- **Rule:** astronomical day length at 52° N (sunrise–sunset), 1 bar per day on a 2.5 mm pitch; the first day of each month reaches 6 mm beyond the outline (calendar notches). (Round 0: taller month bars cast lines that looked like tile seams, so the marks moved to the edge.)
 - **Discipline:** data visualisation, Swiss restraint. **SCAMPER Adapt:** a scientific chart becomes a wall piece.
 - **Palette:** Charcoal ground, winter Blue, equinox Sand, summer Orange.
 - **Seams:** vertical seams fall exactly in the gaps between bars; the horizontal seam IS the noon line groove: invisible.
@@ -95,7 +95,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Discipline:** biomorphic. **TRIZ 1 Segmentation — the seams follow the cells:** tiles are cut along the grout lines (jigsaw), so no cell is ever cut.
 - **Palette:** Charcoal grout, Teal, Sage, Sand cells.
 - **Seams:** along the grout lines: invisible.
-- **Size:** circle Ø 960 mm, ≈ 28 jigsaw tiles.
+- **Size:** circle Ø 960 mm, ≈ 36 jigsaw tiles.
 - **One-second read:** "cells / pebbles / a honeycomb of domes."
 
 ## 20 · VORTEX

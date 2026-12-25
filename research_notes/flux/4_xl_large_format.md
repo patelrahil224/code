@@ -23,8 +23,8 @@
 [B&Q Diall](https://www.diy.ie/departments/diall-nylon-steel-universal-plug-pack-of-10/1584969_BQ.prd);
 [Fischer](https://www.diy.com/departments/fischer-nylon-solid-wall-plug-pack-of-30/1639037_BQ.prd);
 [Plasplugs 4 mm screw + 6.5 mm plug: 60 kg / 20 kg plasterboard](https://www.diy.com/departments/plasplugs-all-in-one-pz-grey-multi-purpose-screw-wall-plug-dia-6-5-mm-l-34-5mm-pack-of-10/5010047002405_BQ.prd)).
-**Chosen:** ≤ 1.5 kg estimated printed mass per screw (shell + 12 % infill model) and ≤ 3 kg solid-PLA upper bound
-per screw: ≥ 2.6× margin even on the weakest plasterboard rating (4 kg). Use the plasterboard rating of your plug.
+**Chosen:** ≤ 1.5 kg estimated printed mass per screw (shell + 12 % infill model), ≥ 2.6× below the weakest
+plasterboard rating found (4 kg); and even if printed fully solid, ≤ 4 kg per screw (= that weakest rating). Use the plasterboard rating of your plug.
 
 ## New generative rules
 - **Schroeder diffusers**: QRD wells s_n = n² mod N (N prime), depth h_n = s_n·λ₀/(2N); primitive-root

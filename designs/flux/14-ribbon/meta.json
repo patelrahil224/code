@@ -1,0 +1,1386 @@
+{
+ "id": "14",
+ "name": "RIBBON",
+ "frame": "The panel as one brushstroke of wind",
+ "read": "flowing ribbons, a brushstroke",
+ "generator": "tools/flux/gen_xl_ribbon.py",
+ "wall": "#d7d5d0",
+ "print": {
+  "orientation": "face up, one tile per plate (same 4 AMS slots)",
+  "layer_height": 0.2,
+  "walls": 3,
+  "top_bottom": "4 / 4",
+  "infill": "10% gyroid",
+  "supports": "none",
+  "colour_changes": "colour by ribbon: ≤ 3 changes per layer while two ribbons overlap a tile"
+ },
+ "size_mm": [
+  997,
+  492
+ ],
+ "rigid": true,
+ "plates": {
+  "t00": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [
+    [
+     352.6113673539777,
+     199.0012690032581
+    ]
+   ],
+   "bridges": [
+    {
+     "c": [
+      250.0,
+      149.7412480763121
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 0.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t01": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [
+    [
+     -291.12667486169914,
+     195.0012690032581
+    ]
+   ],
+   "bridges": [
+    {
+     "c": [
+      -250.0,
+      199.56327702286114
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -380.1773395214009,
+      93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t02": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [
+    [
+     -130.54732745647354,
+     199.0012690032581
+    ]
+   ],
+   "bridges": [
+    {
+     "c": [
+      -250.0,
+      199.56327702286114
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      0.0,
+      130.04144672329932
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -108.16019214821995,
+      93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t03": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [
+    [
+     174.03201994875207,
+     131.0012690032581
+    ]
+   ],
+   "bridges": [
+    {
+     "c": [
+      250.0,
+      149.7412480763121
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 0.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      0.0,
+      130.04144672329932
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      115.52634482550629,
+      93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 60.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t04": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      -380.1773395214009,
+      93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -250.0,
+      49.43514350512894
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t05": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      -108.16019214821995,
+      93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -250.0,
+      49.43514350512894
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      0.0,
+      69.70366476690508
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -195.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t06": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      115.52634482550629,
+      93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 60.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      0.0,
+      69.70366476690508
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -195.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      250.0,
+      -6.455898159931692
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      0.0,
+      -44.87594970236997
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 0.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      125.0,
+      -93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t07": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      250.0,
+      -6.455898159931692
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t08": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      -250.0,
+      -56.5742526925132
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -360.3104343356261,
+      -93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t09": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      0.0,
+      -44.87594970236997
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 0.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -250.0,
+      -56.5742526925132
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -125.0,
+      -93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t10": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      -360.3104343356261,
+      -93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -250.0,
+      -222.2702106869061
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t11": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      -125.0,
+      -93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      -250.0,
+      -222.2702106869061
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      0.0,
+      -149.31611606457562
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t12": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      125.0,
+      -93.33333333333334
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": 90.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      0.0,
+      -149.31611606457562
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    },
+    {
+     "c": [
+      250.0,
+      -132.55624092592666
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "t13": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "keyholes": [],
+   "bridges": [
+    {
+     "c": [
+      250.0,
+      -132.55624092592666
+     ],
+     "l": 40.0,
+     "w": 10.0,
+     "ang": -180.0,
+     "z": 3.05
+    }
+   ]
+  },
+  "pins": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "on_wall": false,
+   "hardware": true
+  },
+  "keys": {
+   "place": [
+    0,
+    0,
+    0
+   ],
+   "on_wall": false,
+   "hardware": true
+  }
+ },
+ "parts": [
+  {
+   "name": "t00_c0",
+   "plate": "t00",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=0",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t00_c1",
+   "plate": "t00",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=0",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t01_c0",
+   "plate": "t01",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=1",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t01_c2",
+   "plate": "t01",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=1",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t01_c3",
+   "plate": "t01",
+   "color": "#7C2E22",
+   "finish": "matte",
+   "filament": "PLA Matte Rust / Burgundy",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=1",
+    "COL=3"
+   ]
+  },
+  {
+   "name": "t02_c0",
+   "plate": "t02",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=2",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t02_c2",
+   "plate": "t02",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=2",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t02_c3",
+   "plate": "t02",
+   "color": "#7C2E22",
+   "finish": "matte",
+   "filament": "PLA Matte Rust / Burgundy",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=2",
+    "COL=3"
+   ]
+  },
+  {
+   "name": "t03_c0",
+   "plate": "t03",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t03_c1",
+   "plate": "t03",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t03_c2",
+   "plate": "t03",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t03_c3",
+   "plate": "t03",
+   "color": "#7C2E22",
+   "finish": "matte",
+   "filament": "PLA Matte Rust / Burgundy",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=3"
+   ]
+  },
+  {
+   "name": "t04_c0",
+   "plate": "t04",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=4",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t04_c2",
+   "plate": "t04",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=4",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t04_c3",
+   "plate": "t04",
+   "color": "#7C2E22",
+   "finish": "matte",
+   "filament": "PLA Matte Rust / Burgundy",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=4",
+    "COL=3"
+   ]
+  },
+  {
+   "name": "t05_c0",
+   "plate": "t05",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=5",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t05_c2",
+   "plate": "t05",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=5",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t05_c3",
+   "plate": "t05",
+   "color": "#7C2E22",
+   "finish": "matte",
+   "filament": "PLA Matte Rust / Burgundy",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=5",
+    "COL=3"
+   ]
+  },
+  {
+   "name": "t06_c0",
+   "plate": "t06",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=6",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t06_c1",
+   "plate": "t06",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=6",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t06_c2",
+   "plate": "t06",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=6",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t06_c3",
+   "plate": "t06",
+   "color": "#7C2E22",
+   "finish": "matte",
+   "filament": "PLA Matte Rust / Burgundy",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=6",
+    "COL=3"
+   ]
+  },
+  {
+   "name": "t07_c0",
+   "plate": "t07",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=7",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t07_c2",
+   "plate": "t07",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=7",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t07_c3",
+   "plate": "t07",
+   "color": "#7C2E22",
+   "finish": "matte",
+   "filament": "PLA Matte Rust / Burgundy",
+   "ams": 4,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=7",
+    "COL=3"
+   ]
+  },
+  {
+   "name": "t08_c0",
+   "plate": "t08",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=8",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t08_c1",
+   "plate": "t08",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=8",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t09_c0",
+   "plate": "t09",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=9",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t09_c1",
+   "plate": "t09",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=9",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t10_c0",
+   "plate": "t10",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=10",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t10_c1",
+   "plate": "t10",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=10",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t11_c0",
+   "plate": "t11",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=11",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t11_c1",
+   "plate": "t11",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=11",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t12_c0",
+   "plate": "t12",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=12",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t12_c1",
+   "plate": "t12",
+   "color": "#C98B5E",
+   "finish": "matte",
+   "filament": "PLA Matte Clay / Caramel",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=12",
+    "COL=1"
+   ]
+  },
+  {
+   "name": "t12_c2",
+   "plate": "t12",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=12",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "t13_c0",
+   "plate": "t13",
+   "color": "#E4D2B0",
+   "finish": "matte",
+   "filament": "PLA Matte Sand / Latte",
+   "ams": 1,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=13",
+    "COL=0"
+   ]
+  },
+  {
+   "name": "t13_c2",
+   "plate": "t13",
+   "color": "#B4512E",
+   "finish": "matte",
+   "filament": "PLA Matte Terracotta",
+   "ams": 3,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=13",
+    "COL=2"
+   ]
+  },
+  {
+   "name": "pins",
+   "plate": "pins",
+   "color": "#B8B4AC",
+   "finish": "matte",
+   "filament": "any PLA (pins)",
+   "ams": 1,
+   "count": 27,
+   "hardware": true,
+   "defines": [
+    "PART=\"pins\""
+   ]
+  },
+  {
+   "name": "keys",
+   "plate": "keys",
+   "color": "#B8B4AC",
+   "finish": "matte",
+   "filament": "any PLA (keys)",
+   "ams": 1,
+   "count": 17,
+   "hardware": true,
+   "defines": [
+    "PART=\"keys\""
+   ]
+  }
+ ],
+ "xl": {
+  "tiles": 14,
+  "dowels": [
+   [
+    250.0,
+    160.2412480763121,
+    0.0,
+    0,
+    3
+   ],
+   [
+    -250.0,
+    189.06327702286114,
+    -180.0,
+    1,
+    2
+   ],
+   [
+    -341.1487829457692,
+    93.33333333333334,
+    90.0,
+    1,
+    4
+   ],
+   [
+    -419.20589609703256,
+    93.33333333333334,
+    90.0,
+    1,
+    4
+   ],
+   [
+    0.0,
+    119.54144672329933,
+    -180.0,
+    2,
+    3
+   ],
+   [
+    -54.080096074109974,
+    93.33333333333334,
+    90.0,
+    2,
+    5
+   ],
+   [
+    -162.24028822232992,
+    93.33333333333334,
+    90.0,
+    2,
+    5
+   ],
+   [
+    192.54390804251048,
+    93.33333333333334,
+    90.0,
+    3,
+    6
+   ],
+   [
+    102.0263448255063,
+    93.33333333333334,
+    60.0,
+    3,
+    6
+   ],
+   [
+    38.50878160850209,
+    93.33333333333334,
+    90.0,
+    3,
+    6
+   ],
+   [
+    -250.0,
+    38.93514350512894,
+    -180.0,
+    4,
+    5
+   ],
+   [
+    0.0,
+    81.70366476690508,
+    -195.0,
+    5,
+    6
+   ],
+   [
+    250.0,
+    36.98281942676914,
+    -180.0,
+    6,
+    7
+   ],
+   [
+    250.0,
+    -49.89461574663254,
+    -180.0,
+    6,
+    7
+   ],
+   [
+    0.0,
+    -34.37594970236997,
+    0.0,
+    6,
+    9
+   ],
+   [
+    208.33333333333334,
+    -93.33333333333334,
+    90.0,
+    6,
+    12
+   ],
+   [
+    114.5,
+    -93.33333333333334,
+    90.0,
+    6,
+    12
+   ],
+   [
+    41.66666666666666,
+    -93.33333333333334,
+    90.0,
+    6,
+    12
+   ],
+   [
+    -250.0,
+    -67.0742526925132,
+    -180.0,
+    8,
+    9
+   ],
+   [
+    -305.155217167813,
+    -93.33333333333334,
+    90.0,
+    8,
+    10
+   ],
+   [
+    -415.4656515034392,
+    -93.33333333333334,
+    90.0,
+    8,
+    10
+   ],
+   [
+    -41.666666666666664,
+    -93.33333333333334,
+    90.0,
+    9,
+    11
+   ],
+   [
+    -135.5,
+    -93.33333333333334,
+    90.0,
+    9,
+    11
+   ],
+   [
+    -208.33333333333334,
+    -93.33333333333334,
+    90.0,
+    9,
+    11
+   ],
+   [
+    -250.0,
+    -232.7702106869061,
+    -180.0,
+    10,
+    11
+   ],
+   [
+    0.0,
+    -159.81611606457562,
+    -180.0,
+    11,
+    12
+   ],
+   [
+    250.0,
+    -143.05624092592666,
+    -180.0,
+    12,
+    13
+   ]
+  ],
+  "bowties": [
+   [
+    250.0,
+    149.7412480763121,
+    0.0,
+    0,
+    3
+   ],
+   [
+    -250.0,
+    199.56327702286114,
+    -180.0,
+    1,
+    2
+   ],
+   [
+    -380.1773395214009,
+    93.33333333333334,
+    90.0,
+    1,
+    4
+   ],
+   [
+    0.0,
+    130.04144672329932,
+    -180.0,
+    2,
+    3
+   ],
+   [
+    -108.16019214821995,
+    93.33333333333334,
+    90.0,
+    2,
+    5
+   ],
+   [
+    115.52634482550629,
+    93.33333333333334,
+    60.0,
+    3,
+    6
+   ],
+   [
+    -250.0,
+    49.43514350512894,
+    -180.0,
+    4,
+    5
+   ],
+   [
+    0.0,
+    69.70366476690508,
+    -195.0,
+    5,
+    6
+   ],
+   [
+    250.0,
+    -6.455898159931692,
+    -180.0,
+    6,
+    7
+   ],
+   [
+    0.0,
+    -44.87594970236997,
+    0.0,
+    6,
+    9
+   ],
+   [
+    125.0,
+    -93.33333333333334,
+    90.0,
+    6,
+    12
+   ],
+   [
+    -250.0,
+    -56.5742526925132,
+    -180.0,
+    8,
+    9
+   ],
+   [
+    -360.3104343356261,
+    -93.33333333333334,
+    90.0,
+    8,
+    10
+   ],
+   [
+    -125.0,
+    -93.33333333333334,
+    90.0,
+    9,
+    11
+   ],
+   [
+    -250.0,
+    -222.2702106869061,
+    -180.0,
+    10,
+    11
+   ],
+   [
+    0.0,
+    -149.31611606457562,
+    -180.0,
+    11,
+    12
+   ],
+   [
+    250.0,
+    -132.55624092592666,
+    -180.0,
+    12,
+    13
+   ]
+  ],
+  "seam_length_mm": 2339,
+  "keyholes_level": false,
+  "detail": [
+   0,
+   -93.33333333333334,
+   220
+  ]
+ }
+}

@@ -22,7 +22,7 @@ module tile_part(t, c) difference() {
     xl_cuts(TILE_DOWELS[t], TILE_BOWTIES[t], TILE_KEYHOLES[t]);
 }
 module pins() for (i = [0 : max(0, N_PINS - 1)]) translate([(i % 12) * 8, floor(i / 12) * 8, 0]) pin();
-module keys() for (i = [0 : max(0, N_KEYS - 1)]) translate([(i % 5) * 46, -14 - floor(i / 5) * 14, 0]) bowtie_key();
+module keys() for (i = [0 : max(0, N_KEYS - 1)]) translate([(i % 5) * 46, floor(i / 5) * 14, 0]) bowtie_key();
 
 if (PART == "tile") tile_part(TILE, COL);
 else if (PART == "pins") pins();

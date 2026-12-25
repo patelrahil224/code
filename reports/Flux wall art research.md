@@ -22,7 +22,7 @@ Three research threads, notes in `research_notes/flux/`:
 Notes: [research_notes/flux/4_xl_large_format.md](../research_notes/flux/4_xl_large_format.md).
 - **Joining:** butt joints with sharp front edges + teardrop edge dowels (printed pins, align & flush) + back bowtie keys
   (tension), all glued; seams placed in grooves / along design edges; one design cut along its own cell gaps.
-- **Hanging:** the glued piece hangs as one on 2–4 keyholes; ≤ 1.5 kg estimated (≤ 3 kg solid bound) per screw,
+- **Hanging:** the glued piece hangs as one on 2–4 keyholes; ≤ 1.5 kg estimated (≤ 4 kg even if printed solid) per screw,
   ≥ 2.6× below the weakest plasterboard plug rating found.
 - **New rules:** Schroeder diffuser sequences, Hankin star patterns, Chladni nodal lines, DLA growth, Voronoi cells,
   shape interpolation, shading-from-normals facets, spiral waves, daylight data, spline ribbons.

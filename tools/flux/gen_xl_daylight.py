@@ -18,7 +18,8 @@ LAT = 52.0                    # latitude (deg N)
 PITCH, BAR_W = 2.5, 1.75      # bar pitch / width -> gap 0.75 mm
 MM_PER_HOUR = 380 / 24        # bar length scale
 NOON_GAP = 1.4                # noon groove (the horizontal seam sits in it)
-BAR_H, MONTH_H = 3.0, 5.0     # bar height; first day of each month stands taller
+BAR_H = 3.0                   # bar height
+MONTH_EXT = 6.0               # first day of each month reaches this much further (calendar notch)
 BASE_T = 9.0
 MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
 SEASON = [1, 1, 2, 2, 3, 3, 3, 3, 2, 2, 1, 1]          # colour per month: winter, equinox, summer
@@ -45,18 +46,15 @@ def main():
     g = xl.XL("15-daylight", meta, outline, COLOURS, grid=([-500, -250, 0, 250, 500], [-210, 0, 210]))
     month = np.searchsorted(MONTH_START, np.arange(365), side="right") - 1
     bars = {1: [], 2: [], 3: []}
-    ticks = {1: [], 2: [], 3: []}
     for d in range(365):
         x = (d - 182) * PITCH + PITCH / 2
-        half = day_length(d) * MM_PER_HOUR / 2
+        half = day_length(d) * MM_PER_HOUR / 2 + (MONTH_EXT if d in MONTH_START else 0)
         c = SEASON[month[d]]
         for y0, y1 in ((-half, -NOON_GAP / 2), (NOON_GAP / 2, half)):
             r = box(x - BAR_W / 2, y0, x + BAR_W / 2, y1)
-            (ticks if d in MONTH_START else bars)[c].append(r)
+            bars[c].append(r)
     for c in (1, 2, 3):
-        li = g.add_layer(c, BASE_T, BASE_T + BAR_H, unary_union(bars[c] + ticks[c]), min_feat=0.8)
-        if ticks[c]:
-            g.add_layer(c, BASE_T + BAR_H, BASE_T + MONTH_H, unary_union(ticks[c]), min_feat=0.8, support=li)
+        g.add_layer(c, BASE_T, BASE_T + BAR_H, unary_union(bars[c]), min_feat=0.8)
     g.open_min = 0.8
     g.write(detail=[0, 0, 200])
 
