@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Build pipeline for the clock collection.
+
+For every design folder (designs/NN_slug) this:
+  1. exports each part in design.json to stl/<part>.stl via OpenSCAD,
+  2. checks the meshes (watertight, fits the bed, hand length, sweep clearance),
+  3. writes a multi-object <slug>.3mf for Bambu Studio / OrcaSlicer,
+  4. renders a studio image with Blender (render.png).
+
+Usage:
+  python3 tools/build.py                 # everything
+  python3 tools/build.py 01 07           # selected designs (by number prefix)
+  python3 tools/build.py --no-render     # skip Blender
+  python3 tools/build.py --render-only   # reuse existing STLs
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import trimesh
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fastscad  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DESIGNS = ROOT / "designs"
+BED = 256.0
+TIME = (10, 9, 30)  # classic product-shot time
+
+
+def openscad_part(scad: Path, part: str, out: Path) -> tuple[str, str]:
+    """OpenSCAD flattens the design to CSG; Manifold evaluates it (fastscad)."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fastscad.render(scad, out, [f'PART="{part}"'])
+    except Exception as e:  # noqa: BLE001
+        return part, f"FAIL {e}"
+    return part, "ok"
+
+
+def hand_angles():
+    h, m, s = TIME
+    return {
+        "hour": (h % 12 + m / 60 + s / 3600) * 30.0,
+        "minute": (m + s / 60) * 6.0,
+        "second": s * 6.0,
+    }
+
+
+def check_design(d: Path, meta: dict) -> list[str]:
+    problems = []
+    face_z = meta["face_z"]
+    sweep_r = 0.0
+    for p in meta["parts"]:
+        if p.get("role") == "hand" and p["kind"] == "minute":
+            sweep_r = p.get("length", 0) + 4
+    for p in meta["parts"]:
+        f = d / "stl" / f"{p['name']}.stl"
+        if not f.exists():
+            problems.append(f"{p['name']}: missing STL")
+            continue
+        m = trimesh.load(f, force="mesh")
+        ext = m.bounds[1] - m.bounds[0]
+        if not m.is_watertight:
+            problems.append(f"{p['name']}: not watertight")
+        if ext[0] > BED or ext[1] > BED:
+            problems.append(f"{p['name']}: {ext[0]:.0f}x{ext[1]:.0f} exceeds bed")
+        if p.get("role") == "hand" and p["kind"] == "minute" and ext[1] > 140:
+            problems.append(f"minute hand {ext[1]:.0f} mm long (limit ~120 + tail)")
+        if p.get("role") == "body" and sweep_r > 0 and not p.get("above_hands"):
+            v = m.vertices
+            r = np.hypot(v[:, 0], v[:, 1])
+            inside = v[(r < sweep_r) & (r > 6)]
+            if len(inside) and inside[:, 2].max() > face_z + 2.05:
+                problems.append(
+                    f"{p['name']}: relief {inside[:, 2].max() - face_z:.1f} mm above "
+                    f"datum inside hand sweep (r<{sweep_r:.0f})")
+    return problems
+
+
+def export_3mf(d: Path, meta: dict):
+    scene = trimesh.Scene()
+    x = 0.0
+    for p in meta["parts"]:
+        f = d / "stl" / f"{p['name']}.stl"
+        m = trimesh.load(f, force="mesh")
+        if p.get("role") in ("hand", "foot"):
+            # lay out loose parts beside the dial
+            m.apply_translation([-m.bounds[0][0] + x + 140, -m.bounds[0][1] - 120, 0])
+            x += (m.bounds[1][0] - m.bounds[0][0]) + 6
+        scene.add_geometry(m, node_name=p["name"], geom_name=p["name"])
+    out = d / f"{d.name}.3mf"
+    scene.export(out)
+
+
+def render(d: Path, meta: dict, samples: int):
+    ang = hand_angles()
+    face_z = meta["face_z"]
+    stack = meta.get("hand_z", {"hour": 3.5, "minute": 6.0, "second": 8.5})
+    parts = []
+    for p in meta["parts"]:
+        if p.get("role") == "foot":
+            continue
+        e = {"file": str(d / "stl" / f"{p['name']}.stl"), "color": p["color"],
+             "finish": p.get("finish", "matte"), "rot": 0.0, "z": 0.0}
+        if p.get("role") == "hand":
+            e["rot"] = ang[p["kind"]]
+            e["z"] = face_z + stack[p["kind"]]
+        parts.append(e)
+    scene = {"parts": parts, "wall": meta.get("wall", "#d9d6cf"),
+             "standoff": meta.get("standoff", 18), "size": max(meta["size_mm"]),
+             "samples": samples, "out": str(d / "render.png")}
+    sj = d / "stl" / "_scene.json"
+    sj.write_text(json.dumps(scene))
+    r = subprocess.run(["blender", "-b", "--factory-startup", "-P",
+                        str(ROOT / "tools" / "render_blender.py"), "--", str(sj)],
+                       capture_output=True, text=True)
+    sj.unlink(missing_ok=True)
+    if r.returncode != 0 or not (d / "render.png").exists():
+        print(r.stdout[-3000:], r.stderr[-3000:])
+        return False
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("only", nargs="*")
+    ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--render-only", action="store_true")
+    ap.add_argument("--samples", type=int, default=96)
+    a = ap.parse_args()
+
+    dirs = sorted(p for p in DESIGNS.iterdir() if (p / "design.json").exists())
+    if a.only:
+        dirs = [p for p in dirs if any(p.name.startswith(o) for o in a.only)]
+    failed = False
+    for d in dirs:
+        meta = json.loads((d / "design.json").read_text())
+        scad = d / "clock.scad"
+        if not a.render_only:
+            with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
+                res = list(ex.map(lambda p: openscad_part(scad, p["name"], d / "stl" / f"{p['name']}.stl"),
+                                  meta["parts"]))
+            for part, status in res:
+                if status != "ok":
+                    print(f"[{d.name}] {part}: {status}")
+                    failed = True
+        probs = check_design(d, meta)
+        for pr in probs:
+            print(f"[{d.name}] CHECK: {pr}")
+        failed |= bool(probs)
+        if not a.render_only:
+            export_3mf(d, meta)
+        if not a.no_render:
+            ok = render(d, meta, a.samples)
+            failed |= not ok
+        print(f"[{d.name}] done{' with problems' if probs else ''}")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

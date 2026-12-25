@@ -1,0 +1,28 @@
+{
+  "id": "01",
+  "name": "PHYLLO",
+  "frame": "The clock as a seed head",
+  "methods": ["Biomimicry (sunflower capitulum)", "Vogel phyllotaxis 137.508°", "TRIZ 2 Taking out (no rim)", "Nelson/Harper: hours as objects, not numerals"],
+  "size_mm": [236, 236],
+  "face_z": 3,
+  "wall": "#cfd4cc",
+  "parts": [
+    {"name": "dial",     "role": "body", "color": "#EDE6D6", "finish": "matte", "filament": "PLA Matte Ivory White", "ams": 1},
+    {"name": "hours",    "role": "body", "color": "#E8A317", "finish": "matte", "filament": "PLA Matte Mandarin/Saffron", "ams": 2, "above_hands": true},
+    {"name": "hour",     "role": "hand", "kind": "hour",   "length": 66, "color": "#2B2B2B", "finish": "satin", "filament": "PLA Basic Black"},
+    {"name": "minute",   "role": "hand", "kind": "minute", "length": 92, "color": "#2B2B2B", "finish": "satin", "filament": "PLA Basic Black"},
+    {"name": "second",   "role": "hand", "kind": "second", "length": 96, "color": "#C0392B", "finish": "satin", "filament": "PLA Basic Red (or use the kit's metal second hand)"},
+    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
+    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+  ],
+  "print": {
+    "orientation": "Dial face up, florets up. dial + hours loaded as ONE object with two parts (AMS colour 1/2).",
+    "layer_height": 0.2,
+    "walls": 3,
+    "top_bottom": "4 / 4",
+    "infill": "12% gyroid",
+    "supports": "none",
+    "hands": "0.12 mm layers, 100% infill, 4 walls, brim off; print flat",
+    "time_estimate": "~9 h (X1C/P1S, 0.4 nozzle)"
+  }
+}
