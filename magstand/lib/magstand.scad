@@ -110,9 +110,13 @@ module head(flange_r = FLANGE_R) {
             translate([0, 0, -HEAD_T]) cylinder(r = flange_r, h = FLANGE_T);
         }
         head_cuts();
-        // pin holes into the head back
-        for (sx = [-1, 1]) translate([sx * PIN_X, 0, -HEAD_T - 1])
+        // pin holes into the head back, with a 45-degree drill point so the
+        // blind end prints without a flat ceiling
+        for (sx = [-1, 1]) translate([sx * PIN_X, 0, -HEAD_T - 1]) {
             cylinder(d = PIN_D + 2 * PIN_CLR, h = PIN_IN_HEAD + 1);
+            translate([0, 0, PIN_IN_HEAD + 1 - 0.01])
+                cylinder(d1 = PIN_D + 2 * PIN_CLR, d2 = 0.2, h = (PIN_D + 2 * PIN_CLR) / 2);
+        }
         // 0.5 mm chamfer on the flange's bottom edge (elephant foot)
         translate([0, 0, -HEAD_T - 0.01]) difference() {
             cylinder(r = flange_r + 1, h = 0.5);

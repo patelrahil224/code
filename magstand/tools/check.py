@@ -43,7 +43,8 @@ sys.path.insert(0, str(HERE))
 import morph_check  # noqa: E402
 
 BED = 240.0
-MIN_CONTACT = 300.0     # mm2 first-layer contact
+MIN_CONTACT = 300.0     # mm2 first-layer contact, or for small parts
+MIN_CONTACT_SHARE = 0.6 # this share of the part's own plan footprint
 MIN_WALL = 1.2          # mm, persisting over 3 layers
 MAX_OVERHANG = 45.0     # deg from vertical
 MAX_BRIDGE = 10.0       # mm
@@ -169,8 +170,10 @@ def c_bed(D):
             out.append(f"bed: part {n} lowest point z = {m.bounds[0][2]:.2f}, must be 0")
         flat = (m.triangles_center[:, 2] < 0.02) & (m.face_normals[:, 2] < -0.999)
         area = m.area_faces[flat].sum()
-        if area < MIN_CONTACT:
-            out.append(f"bed: part {n} rests on {area:.0f} mm2 < {MIN_CONTACT:.0f} mm2")
+        foot = Polygon(m.vertices[ConvexHull(m.vertices[:, :2]).vertices][:, :2]).area
+        need = min(MIN_CONTACT, MIN_CONTACT_SHARE * foot)
+        if area < need:
+            out.append(f"bed: part {n} rests on {area:.0f} mm2 < {need:.0f} mm2")
     return out
 
 

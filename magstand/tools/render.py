@@ -68,8 +68,9 @@ def render(d: Path, view: str, samples: int, out: Path, res=1200):
         f = TMP / f"{meta['slug']}-{view}-prop{i}.stl"
         m.export(f)
         parts.append({"file": str(f), "color": col, "finish": fin})
+    cam = meta.get("camera", {})
     scene = {"parts": parts, "samples": samples, "out": str(out), "view": view, "res": res,
-             "frame": [lo.tolist(), hi.tolist()]}
+             "az": cam.get("az", -30), "el": cam.get("el", 14)}
     sf = TMP / f"{meta['slug']}-{view}.json"
     sf.write_text(json.dumps(scene))
     r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(HERE / "render_blender.py"), "--", str(sf)],

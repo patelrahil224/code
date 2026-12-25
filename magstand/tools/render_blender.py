@@ -66,7 +66,7 @@ for i, p in enumerate(S["parts"]):
         hi = Vector(map(max, hi, w))
 
 centre = (lo + hi) / 2
-size = max(hi.x - lo.x, hi.z - lo.z, 0.2)
+size = max(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z, 0.2)
 
 # seamless floor + backdrop: plane bent upward behind the object
 bpy.ops.mesh.primitive_plane_add(size=1)
@@ -77,21 +77,22 @@ bpy.ops.mesh.subdivide(number_cuts=40)
 bpy.ops.object.mode_set(mode="OBJECT")
 for v in bd.data.vertices:
     y = v.co.y * 4
-    if y > 0.25:
-        d = y - 0.25
+    if y > 0.35:
+        d = y - 0.35
         v.co.z = (d * d) * 1.6 if d < 0.4 else 0.256 + (d - 0.4) * 1.28
 for poly in bd.data.polygons:
     poly.use_smooth = True
 bd.data.materials.append(material("backdrop", "#E9E6E1", "matte"))
+bd.location = (centre.x, centre.y, 0)
+bd.rotation_euler = (0, 0, math.radians(S.get("az", -30)))
 
 cam_d = bpy.data.cameras.new("cam")
 cam_d.lens = 70
 cam = bpy.data.objects.new("cam", cam_d)
 sc.collection.objects.link(cam)
-dist = size * 2.55
-az, el = math.radians(-30), math.radians(14)
-target = Vector((centre.x, centre.y, centre.z * 0.92))
-cam.location = target + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))) * dist
+az, el = math.radians(S.get("az", -30)), math.radians(S.get("el", 14))
+target = Vector((centre.x, centre.y, centre.z * 0.95))
+fwd = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
 
 
 def look_at(obj, tgt):
@@ -101,6 +102,19 @@ def look_at(obj, tgt):
     obj.rotation_euler = Matrix((r, u, -f)).transposed().to_euler()
 
 
+# fit: distance so every bbox corner sits inside 82 % of the frame
+half = math.atan(18 / 70)            # 36 mm sensor, square frame
+corners = [Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+f = -fwd
+r = f.cross(Vector((0, 0, 1))).normalized()
+u = r.cross(f)
+need = 0.0
+for c in corners:
+    d = c - target
+    lat = max(abs(d.dot(r)), abs(d.dot(u)))
+    need = max(need, lat / (math.tan(half) * 0.82) - d.dot(f))
+dist = max(need, size * 1.2)
+cam.location = target + fwd * dist
 look_at(cam, target)
 sc.camera = cam
 

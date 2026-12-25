@@ -1,0 +1,144 @@
+{
+ "slug": "derrick",
+ "title": "DERRICK",
+ "frame": "The stand as a crane lifting the phone",
+ "one_second_read": "a little crane holding up the phone",
+ "analogy": "Tower crane: load = the phone, hook block = the head, jib = the red truss, counter-jib weight = the graphite box, mast = the lattice tower, outriggers = the cream X base",
+ "rule": "Statics as form-giver: Warren truss jib, diamond-lattice mast (every window apex-up, sides 30 deg from vertical), outriggers spread past the centre of mass",
+ "discipline": "Russian Constructivism, honest members, red/black/cream; TRIZ 8 anti-weight (counterweight)",
+ "parts": [
+  {
+   "name": "base",
+   "colour": {
+    "name": "cream",
+    "hex": "#EDE6D6"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 25,
+   "plate": "base"
+  },
+  {
+   "name": "mast",
+   "colour": {
+    "name": "signal red",
+    "hex": "#C8372D"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 15,
+   "plate": "red"
+  },
+  {
+   "name": "jib",
+   "colour": {
+    "name": "signal red",
+    "hex": "#C8372D"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    90,
+    0
+   ],
+   "infill": 15,
+   "plate": "red"
+  },
+  {
+   "name": "counterweight",
+   "colour": {
+    "name": "graphite",
+    "hex": "#2B2B2B"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 40,
+   "plate": "graphite"
+  },
+  {
+   "name": "hook",
+   "colour": {
+    "name": "graphite",
+    "hex": "#2B2B2B"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    -75,
+    0,
+    0
+   ],
+   "infill": 15,
+   "plate": "graphite"
+  },
+  {
+   "name": "head",
+   "colour": {
+    "name": "graphite",
+    "hex": "#2B2B2B"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    -75,
+    0,
+    0
+   ],
+   "infill": 15,
+   "plate": "graphite"
+  },
+  {
+   "name": "pin",
+   "colour": {
+    "name": "graphite",
+    "hex": "#2B2B2B"
+   },
+   "material": "PETG",
+   "print_rotate": [
+    0,
+    0,
+    0
+   ],
+   "infill": 100,
+   "plate": "graphite",
+   "qty": 2,
+   "assembly": false
+  }
+ ],
+ "process": {
+  "layer_height": 0.2,
+  "walls": 4,
+  "top_bottom_layers": 5,
+  "supports": "none",
+  "brim": "none (mast: 5 mm brim if the plate is not freshly cleaned)"
+ },
+ "bridges": [
+  {
+   "part": "base",
+   "box": [
+    -4.5,
+    4.5,
+    40,
+    130,
+    5.0,
+    7.0
+   ],
+   "why": "roof of the cable tunnel under the hub, 7 mm span"
+  }
+ ],
+ "assembly": "Glue the mast into the hub of the base, drop the jib into the slot on the mast cap, slide the counterweight over the rear of the jib. Pin and glue the head to the hook (the pins show behind the hook like rivets) and push the hanger up through the slot at the jib tip. Lay the cable in the notch, press the puck in, let the cable hang straight down and run it back through the tunnel under the hub.",
+ "camera": {
+  "az": -62,
+  "el": 12
+ }
+}

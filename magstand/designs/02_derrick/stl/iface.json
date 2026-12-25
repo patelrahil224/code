@@ -1,0 +1,170 @@
+{
+ "lib": {
+  "puck15_d": 55.9,
+  "puck15_t": 5.5,
+  "puck25_d": 55.4,
+  "puck25_t": 4.5,
+  "pocket_d": 56.2,
+  "pocket_depth": 3.5,
+  "rib_id": 55.3,
+  "boss_r": 30,
+  "boss_h": 3.7,
+  "flange_r": 38,
+  "head_t": 9.7,
+  "cable_d": 4,
+  "r_sweep": 98,
+  "phone_t": 11.4,
+  "cam_r": 30.5,
+  "cam_depth": 4.5,
+  "desk_clr": 3,
+  "phone_g": 270,
+  "puck_g": 50,
+  "recline_min": 15,
+  "recline_max": 25,
+  "min_tip": 15,
+  "tap_n": 1,
+  "pin_x": 31,
+  "pin_d": 6
+ },
+ "head": [
+  0,
+  0,
+  112,
+  15
+ ],
+ "cable": [
+  [
+   0,
+   -6.92991,
+   80.728
+  ],
+  [
+   0,
+   -9.32492,
+   71.017
+  ],
+  [
+   0,
+   -9.32492,
+   2.6
+  ],
+  [
+   0,
+   215,
+   2.6
+  ]
+ ],
+ "ballast": [],
+ "parts": {
+  "base": {
+   "print_bbox": [
+    176.0,
+    233.0,
+    14.0
+   ],
+   "volume_cm3": 90.1,
+   "mass_g": 68.7,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -68.5,
+    -0.0
+   ]
+  },
+  "mast": {
+   "print_bbox": [
+    30.0,
+    30.0,
+    204.0
+   ],
+   "volume_cm3": 54.11,
+   "mass_g": 58.5,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -85.0,
+    -8.0
+   ]
+  },
+  "jib": {
+   "print_bbox": [
+    30.0,
+    161.2,
+    12.0
+   ],
+   "volume_cm3": 44.14,
+   "mass_g": 33.2,
+   "watertight": true,
+   "print_shift": [
+    -215.0,
+    -109.37795066833496,
+    5.999999999999988
+   ]
+  },
+  "counterweight": {
+   "print_bbox": [
+    44.0,
+    36.0,
+    52.0
+   ],
+   "volume_cm3": 68.08,
+   "mass_g": 48.5,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -168.0,
+    -180.0
+   ]
+  },
+  "hook": {
+   "print_bbox": [
+    72.0,
+    157.4,
+    6.0
+   ],
+   "volume_cm3": 31.73,
+   "mass_g": 26.6,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -150.89590064246843,
+    -13.287726621777383
+   ]
+  },
+  "head": {
+   "print_bbox": [
+    76.0,
+    76.0,
+    9.7
+   ],
+   "volume_cm3": 27.28,
+   "mass_g": 23.2,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -108.18369579390772,
+    -19.28772741970934
+   ]
+  },
+  "pin": {
+   "print_bbox": [
+    6.0,
+    6.0,
+    12.4
+   ],
+   "volume_cm3": 0.35,
+   "mass_g": 0.4,
+   "watertight": true,
+   "print_shift": [
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  }
+ },
+ "plates": [
+  "derrick-base.3mf",
+  "derrick-red.3mf",
+  "derrick-graphite.3mf"
+ ]
+}
