@@ -25,8 +25,8 @@
   {
    "name": "middle_stone",
    "colour": {
-    "name": "slate",
-    "hex": "#6F7A80"
+    "name": "rust",
+    "hex": "#A95C3B"
    },
    "material": "PETG",
    "print_rotate": [
@@ -40,8 +40,8 @@
   {
    "name": "top_stone",
    "colour": {
-    "name": "sandstone",
-    "hex": "#CDB59A"
+    "name": "bone",
+    "hex": "#E9E2D0"
    },
    "material": "PETG",
    "print_rotate": [
@@ -55,8 +55,8 @@
   {
    "name": "standing_stone",
    "colour": {
-    "name": "chalk",
-    "hex": "#E8E4DA"
+    "name": "slate",
+    "hex": "#56697A"
    },
    "material": "PETG",
    "print_rotate": [
@@ -71,8 +71,8 @@
   {
    "name": "head",
    "colour": {
-    "name": "chalk",
-    "hex": "#E8E4DA"
+    "name": "bone",
+    "hex": "#E9E2D0"
    },
    "material": "PETG",
    "print_rotate": [
@@ -86,8 +86,8 @@
   {
    "name": "pin",
    "colour": {
-    "name": "chalk",
-    "hex": "#E8E4DA"
+    "name": "bone",
+    "hex": "#E9E2D0"
    },
    "material": "PETG",
    "print_rotate": [
@@ -116,7 +116,7 @@
     -4.5,
     4.5,
     -20,
-    70,
+    90,
     4.0,
     6.5
    ],
@@ -128,7 +128,7 @@
    "box": [
     -4.5,
     4.5,
-    -120,
+    -60,
     -30,
     -17,
     -9
@@ -140,5 +140,5 @@
   "az": -36,
   "el": 12
  },
- "assembly": "Stack with the pins (two per joint, glue them): base stone, middle stone, top stone, then the standing stone, cut face forward. Pin and glue the head to the standing stone's face. Lay the cable in the notch, press the puck in; the cable drops in front of the standing stone into the hole in the top stone, through all three stones and out of the groove under the base stone."
+ "assembly": "Stack with the pins (two per joint, glue them): base stone, middle stone, top stone, then the standing stone, cut face forward. Pin and glue the head to the standing stone's face. Lay the cable in the notch, press the puck in, feed the cable through the hole under the head to the back of the standing stone, then down through the three stones and out of the groove under the base stone."
 }

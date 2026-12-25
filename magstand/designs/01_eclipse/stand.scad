@@ -7,10 +7,10 @@ include <../../lib/magstand.scad>
 PART = "ring";            // ring | horizon | none
 
 // ---- parameters
-C        = [0, 0, 102];   // head face centre (world)
+C        = [0, 0, 108];   // head face centre (world)
 RECLINE  = 18;            // degrees back from vertical
-R_OUT    = 92;            // sun: outer radius
-R_IN     = 80;            //      inner radius
+R_OUT    = 104;            // sun: outer radius
+R_IN     = 93;            //      inner radius
 HUB_R    = 38;
 RAYS     = 24;            // long rays (hub -> ring); 6 o'clock left free for the cable
 RAY_W    = [2.2, 5.0];    // width at the hub, at the ring
@@ -18,8 +18,8 @@ SHORT_R0 = 58;            // short rays start here, between the long ones
 RAY_Z1   = -9;            // rays sit 3 mm behind the ring and hub faces
 PLATE_Z0 = -15;           // ring plate, head frame z (back)
 PLATE_Z1 = -6;            //                         (front)
-Z_HORIZON = 40;           // world height of the horizon (top of the block)
-BLOCK_W  = 204;
+Z_HORIZON = 42;           // world height of the horizon (top of the block)
+BLOCK_W  = 228;
 BLOCK_D  = 78;            // from the front foot line backward
 BLOCK_R  = 8;             // plan corner radius
 LIP      = -4;            // block front face, head frame z (2 mm proud of the ring)

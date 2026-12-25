@@ -10,8 +10,8 @@
   {
    "name": "base",
    "colour": {
-    "name": "cream",
-    "hex": "#EDE6D6"
+    "name": "graphite",
+    "hex": "#2B2B2B"
    },
    "material": "PETG",
    "print_rotate": [
@@ -20,7 +20,7 @@
     0
    ],
    "infill": 25,
-   "plate": "base"
+   "plate": "graphite"
   },
   {
    "name": "mast",
@@ -85,8 +85,8 @@
   {
    "name": "head",
    "colour": {
-    "name": "graphite",
-    "hex": "#2B2B2B"
+    "name": "cream",
+    "hex": "#EDE6D6"
    },
    "material": "PETG",
    "print_rotate": [
@@ -95,13 +95,13 @@
     0
    ],
    "infill": 15,
-   "plate": "graphite"
+   "plate": "cream"
   },
   {
    "name": "pin",
    "colour": {
-    "name": "graphite",
-    "hex": "#2B2B2B"
+    "name": "cream",
+    "hex": "#EDE6D6"
    },
    "material": "PETG",
    "print_rotate": [
@@ -110,7 +110,7 @@
     0
    ],
    "infill": 100,
-   "plate": "graphite",
+   "plate": "cream",
    "qty": 2,
    "assembly": false
   }

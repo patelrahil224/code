@@ -6,18 +6,19 @@ include <../../lib/magstand.scad>
 PART = "base_stone";  // base_stone | middle_stone | top_stone | standing_stone | head | pin | none
 
 // ---- parameters
-C       = [0, -6, 118];
+C       = [0, -6, 140];
 RECLINE = 22;
 LAND    = 0.72;       // landing cut at this share of each dome's height
 // stones: [a, b, n, H, profile p, centre x, centre y, turn]
-S1 = [62, 50, 2.6, 26, 2.6,  0,  0,  -8];
-S2 = [50, 36, 2.4, 22, 2.6, -3, -6,  14];
-S3 = [42, 26, 2.8, 18, 2.8,  2, -6, -12];
+S1 = [70, 56, 2.6, 32, 2.6,  0,  2,  -8];
+S2 = [56, 44, 2.4, 28, 2.6, -9, -3,  24];
+S3 = [46, 34, 2.8, 24, 2.8,  8, -1, -19];
 // standing stone, head frame: [a, b, n, depth T, p, centre y]
-SS = [54, 72, 2.5, 26, 2.2, -22];
+SS = [49, 76, 2.3, 38, 1.9, -30];
+SS_TURN = 9;          // standing stone outline turned in its own plane
 DOWEL = 6.5;          // pin depth each side
 DOWEL_X = 12;
-J = [-3, -6, -12];    // joint y: 1-2, 2-3, 3-standing
+J = [0, -4, -16];     // joint y: 1-2, 2-3, 3-standing
 CABLE_HOLE = 7.5;
 GROOVE = [6.5, 6];    // cable groove in the standing stone's face: width, depth
 
@@ -25,13 +26,14 @@ GROOVE = [6.5, 6];    // cable groove in the standing stone's face: width, depth
 n  = head_normal(RECLINE);
 up = head_up(RECLINE);
 Z1 = LAND * S1[3];  Z2 = Z1 + LAND * S2[3];  Z3 = Z2 + LAND * S3[3];   // landings
-GZ = -HEAD_T - GROOVE[1] / 2 - 0.5;                       // cable centre in the groove
-YB = (Z3 - C[2] - GZ * n[2]) / up[2];                       // head-frame y where the groove meets Z3
-P_EXIT = head_pt(C, RECLINE, [0, YB, GZ]);
-CABLE_Y = P_EXIT[1];
+// cable: notch -> short groove under the head -> straight through the
+// standing stone to its back -> down behind it through the three stones
+HOLE_Y = -47;
+P_BACK = head_pt(C, RECLINE, [0, HOLE_Y, -HEAD_T - SS[3] - 4]);
+CABLE_Y = P_BACK[1];
 CABLE = [head_pt(C, RECLINE, [0, -32, -1.4]), head_pt(C, RECLINE, [0, -40, -1.8]),
-         head_pt(C, RECLINE, [0, -52, GZ]), P_EXIT,
-         [0, CABLE_Y, 2.6], [0, 80, 2.6]];
+         head_pt(C, RECLINE, [0, HOLE_Y, -HEAD_T - 3]), P_BACK,
+         [0, CABLE_Y, 2.6], [0, CABLE_Y + 70, 2.6]];
 iface_echo(C, RECLINE, CABLE);
 
 module stone(S, z0) {
@@ -64,7 +66,7 @@ module top_stone() {
 module standing_stone() {
     difference() {
         intersection() {
-            place_head(C, RECLINE) translate([0, SS[5], -HEAD_T]) mirror([0, 0, 1])
+            place_head(C, RECLINE) rotate([0, 0, SS_TURN]) translate([0, SS[5], -HEAD_T]) mirror([0, 0, 1])
                 se_dome(SS[0], SS[1], SS[2], SS[3], SS[4], SS[3] - 0.4);
             translate([-500, -500, Z3]) cube(1000);
         }
@@ -73,9 +75,12 @@ module standing_stone() {
             translate([0, 0, -PIN_IN_BODY]) cylinder(d = PIN_D + 2 * PIN_CLR, h = PIN_IN_BODY + 0.01);
             translate([0, 0, -PIN_IN_BODY]) mirror([0, 0, 1]) cylinder(d1 = PIN_D + 2 * PIN_CLR, d2 = 0.2, h = 3.2);
         }
-        // cable groove down the face, from under the head flange to the cut
-        place_head(C, RECLINE) translate([-GROOVE[0] / 2, YB - 20, -HEAD_T - GROOVE[1]])
-            cube([GROOVE[0], -YB + 20 - 34, GROOVE[1] + 1]);
+        // cable: short groove under the head flange, then straight through
+        place_head(C, RECLINE) {
+            translate([-GROOVE[0] / 2, HOLE_Y - GROOVE[0] / 2, -HEAD_T - GROOVE[1]])
+                cube([GROOVE[0], -HOLE_Y + GROOVE[0] / 2 - 34, GROOVE[1] + 1]);
+            translate([0, HOLE_Y, -HEAD_T - 60]) cylinder(d = CABLE_HOLE, h = 61);
+        }
         // push-out hole straight through
         place_head(C, RECLINE) translate([0, 0, -HEAD_T - 60]) cylinder(d = PUSH_D, h = 61);
         // dowels to the top stone: vertical in the world, horizontal in the

@@ -7,17 +7,17 @@ include <../../lib/magstand.scad>
 PART = "tower";   // tower | head | pin | none
 
 // ---- parameters
-C       = [0, 0, 140];   // head face centre: the tall one (video-call height)
+C       = [0, 0, 170];   // head face centre: the tall one (video-call height)
 RECLINE = 20;
-AXIS    = [0, 24];       // tower axis (behind the phone plane)
+AXIS    = [0, 26];       // tower axis (behind the phone plane)
 N       = 16;            // struts per family
-TWIST   = 110;           // degrees
+TWIST   = 120;           // degrees
 RB      = 46;            // base ring radius
-RT      = 30;            // top ring radius
-ZB      = 8;             // struts start (top of plinth)
-ZT      = 95;            // top of the top ring
+RT      = 32;            // top ring radius
+ZB      = 10;             // struts start (top of plinth)
+ZT      = 118;            // top of the top ring
 STRUT   = 4.4;
-PLINTH_R = 70;  PLINTH_T = 8;
+PLINTH_R = 80;  PLINTH_T = 10;
 PLATE_T = 5;  TAB_W = 20;
 CABLE_HOLE = 6.5;
 
@@ -54,7 +54,7 @@ module rings() {
         // base ring on the plinth
         translate([0, 0, PLINTH_T - 0.01]) difference() { cylinder(r = RB + 3, h = 4, $fn = 128); translate([0, 0, -1]) cylinder(r = RB - 3, h = 6, $fn = 128); }
         // top ring: V-bottomed (45 deg) so it prints on the strut tips
-        rotate_extrude($fn = 128) polygon([[RT - 5, ZT - 4], [RT - 1, ZT - 8], [RT + 3, ZT - 4], [RT + 3, ZT], [RT - 5, ZT]]);
+        rotate_extrude($fn = 128) polygon([[RT - 5, ZT - 4], [RT - 1, ZT - 8], [RT + 4.5, ZT - 2.5], [RT + 4.5, ZT], [RT - 5, ZT]]);
     }
 }
 module plinth() {
@@ -65,7 +65,7 @@ module plinth() {
 }
 // a diamond: its lower edges slope 51 deg so the tilted plate prints unsupported
 module plate_2d() {
-    polygon([[0, TAB_Y0], [40, 0], [0, 42], [-40, 0]]);
+    polygon([[0, TAB_Y0], [37.5, 0], [0, 37], [-37.5, 0]]);
     translate([-TAB_W / 2, TAB_Y0]) square([TAB_W, -TAB_Y0 - 14]);
 }
 module plate() {
