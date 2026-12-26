@@ -1,0 +1,11 @@
+{
+ "slug": "minimal",
+ "title": "MINIMAL",
+ "frame": "The stand as a plinth",
+ "one_second_read": "a soft pebble the charger sinks into, with a hand that steadies the brush",
+ "material": "PETG",
+ "colour": {"name": "warm sand", "hex": "#D8CAB2"},
+ "process": {"layer_height": 0.2, "walls": 4, "top_bottom_layers": 5, "infill": "15 % gyroid",
+             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
+ "supported_overhangs": []
+}

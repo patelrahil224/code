@@ -1,0 +1,32 @@
+# Plan: brushstand (8 charging stands for electric toothbrushes)
+
+> The checkboxes are the resume point: a new session continues from the first unchecked task.
+> Resume by saying "continue the brushstand collection".
+
+## Goal
+Two designs (MINIMAL, ORGANIZER) × two chargers (Oral-B 3757, Sonicare HX6100) × one or two brushes, all printable without supports on a 256 mm bed, verified by automatic checks.
+
+## Architecture
+- `brushstand/lib/brushstand.scad`: the only source of interface numbers (charger table, pocket, cord channel, spine, sloped collar, bay sizes, process rules) and the `report()` echo that the tools read.
+- `brushstand/designs/NN_name/stand.scad`: layout only. `BRAND`, `BRUSHES` and `PART` are set from the command line.
+- `brushstand/tools/build.py` → STL + 3MF + `.iface.json` per variant; fit-test rings.
+- `brushstand/tools/check.py`: 10 checks; `tools/test_checks.py` proves that each one can fail.
+- `brushstand/tools/render.py` + `render_blender.py`: loaded and empty studio renders; `contact_sheet.py`.
+
+## Tasks
+- [x] 1. Research: charger footprints, existing holders, FDM rules → `docs/SPEC-brushstand.md` (sources at the end)
+  - verify: spec lists every interface number with its status (measured / assumed)
+- [x] 2. Spec, briefs (4 drafted, 2 kept) → `docs/SPEC-brushstand.md`, `docs/DESIGN_BRIEFS-brushstand.md`
+- [x] 3. Shared library `brushstand/lib/brushstand.scad`
+- [x] 4. Build tool: `python3 brushstand/tools/build.py` → 8 STLs + 2 fit tests, exit 0
+- [x] 5. Check tool: `python3 brushstand/tools/check.py` fails with no STLs (seen), then passes
+- [x] 6. Check self-test: `python3 brushstand/tools/test_checks.py` → "all checks proven"
+- [x] 7. Design 01 MINIMAL: build → check → render
+- [x] 8. Design 02 ORGANIZER: build → check → render
+- [x] 9. Visual review (3 rounds):
+  - Round 1: wedge brackets read as boxy chimneys (MINIMAL 2.5, ORGANIZER 3). Replaced them with a sloped collar band.
+  - Round 2: collar reads as a cupped hand. MINIMAL plinth read as a coaster, so the rim went from 8 to 11 mm with a 6 mm round-over.
+  - Round 3: MINIMAL 4, ORGANIZER 4. Empty-stand views added so the form is visible without brushes.
+- [x] 10. Final renders, contact sheet `gallery/brushstand-contact-sheet.jpg`
+- [x] 11. READMEs (collection, per design), link from the main README
+- [x] 12. Clean rebuild + check + self-test, commit, push the development branch

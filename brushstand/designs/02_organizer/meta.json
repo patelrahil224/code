@@ -1,0 +1,11 @@
+{
+ "slug": "organizer",
+ "title": "ORGANIZER",
+ "frame": "The stand as a small skyline",
+ "one_second_read": "a tidy block of steps: floss, interdentals, toothpaste, with the brushes beside it",
+ "material": "PETG",
+ "colour": {"name": "sage", "hex": "#9DB09A"},
+ "process": {"layer_height": 0.2, "walls": 4, "top_bottom_layers": 5, "infill": "15 % gyroid",
+             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
+ "supported_overhangs": []
+}
