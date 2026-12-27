@@ -359,6 +359,10 @@ for i, p in enumerate(S["parts"]):
     o.scale = (MM, MM, MM)
     if p.get("role") == "stand":
         mat = petg_material(p["color"])
+        if p.get("finish") == "metal":   # silk-gold filament change
+            b_ = mat.node_tree.nodes["Principled BSDF"]
+            b_.inputs["Metallic"].default_value = 1.0
+            b_.inputs["Roughness"].default_value = 0.28
         if p.get("texture") == "stone":
             add_stone(mat)
         smooth(o, 28)

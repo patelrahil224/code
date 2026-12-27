@@ -1,0 +1,13 @@
+{
+ "slug": "torsion",
+ "title": "TORSION",
+ "frame": "The stand as a double-twist column",
+ "one_second_read": "a twisting stone column with a gold crown, and the brush rising out of it",
+ "material": "matte PETG or matte PLA",
+ "colour": {"name": "porcelain bone", "hex": "#E6DCCB"},
+ "accents": [{"part": "crown", "colour": {"name": "silk gold", "hex": "#C9A45C"}, "material": "silk PLA",
+              "finish": "metal", "note": "separate print, sits flush in the top (0.15 mm play)"}],
+ "process": {"layer_height": 0.16, "walls": 4, "top_bottom_layers": 6, "infill": "15 % gyroid",
+             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
+ "supported_overhangs": []
+}

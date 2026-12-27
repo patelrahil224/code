@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 COLL = HERE.parent
 TMP = COLL.parent / "build_tmp" / "brushstand"
 sys.path.insert(0, str(HERE))
-from check import superellipse  # noqa: E402
+from check import stations, superellipse  # noqa: E402
 
 WHITE = "#EEEDEA"
 ACCENTS = ["#2F6CA8", "#C4577A"]
@@ -46,16 +46,18 @@ def props(meta, brand):
     """Return list of (mesh, colour, finish)."""
     f = meta["iface"]
     out = []
-    for i, x in enumerate(meta["brush_x"]):
+    for i, (x, y0, ang) in enumerate(stations(meta, f)):
         acc = ACCENTS[i % 2]
         # charger: superellipse body, softened top
         p = Polygon(superellipse(f["cw"], f["cd"], f["n"]))
         body = trimesh.creation.extrude_polygon(p.buffer(-2), f["ch"] - 3)
         top = trimesh.creation.extrude_polygon(p.buffer(-5), 3).apply_translation([0, 0, f["ch"] - 3])
         base = trimesh.creation.extrude_polygon(p, f["ch"] - 5)
-        ch = trimesh.util.concatenate([body, top, base]).apply_translation([x, 0, 0])
+        ch = trimesh.util.concatenate([body, top, base])
+        ch.apply_transform(trimesh.transformations.rotation_matrix(np.radians(ang), [0, 0, 1]))
+        ch.apply_translation([x, y0, 0])
         out.append((ch, "#F4F4F2", "satin"))
-        y = f["brush_dy"]
+        y = y0
         s = f["seat"]
         r = f["handle_d"] / 2
         if brand == "oralb":
@@ -76,24 +78,55 @@ def props(meta, brand):
                       ring_pts(x, y - r + 0.4, s + 103, 4.5, 0.6), ring_pts(x, y - r + 1.2, s + 103, 4.5, 0.6))
         out += [(handle, WHITE, "gloss"), (neck, WHITE, "gloss"), (head, WHITE, "gloss"),
                 (bristle, acc, "matte"), (button, acc, "satin")]
-    for name, bx, by, w, d, floor, h in meta["bays"]:
+    for name, bx, by, w, d, floor, h, *a in meta["bays"]:
+        items = []
         if name == "toothpaste":
-            cap = cyl(13, 13, 14, floor, bx - 8, by)
-            tube = hull(ring_pts(bx - 8, by, floor + 14, 15, 12), ring_pts(bx - 8, by, floor + 60, 19, 14),
-                        ring_pts(bx - 8, by, floor + 165, 25, 1.2))
-            out += [(cap, "#2D5E8C", "satin"), (tube, "#F2EFE8", "satin")]
+            off = -8 if w >= 50 else 0
+            cap = cyl(13, 13, 14, floor, bx + off, by)
+            tube = hull(ring_pts(bx + off, by, floor + 14, 15, 12), ring_pts(bx + off, by, floor + 60, 17, 13),
+                        ring_pts(bx + off, by, floor + 150, 22, 1.2))
+            items = [(cap, "#2D5E8C", "satin"), (tube, "#F2EFE8", "satin")]
         elif name == "floss":
-            fb = trimesh.creation.box([44, 15, 48]).apply_translation([bx - 4, by, floor + 24])
-            fl = trimesh.creation.box([44.4, 15.4, 10]).apply_translation([bx - 4, by, floor + 45])
-            out += [(fb, "#EDEFF0", "satin"), (fl, "#4FA3A5", "satin")]
+            fb = trimesh.creation.box([44, 15, 48]).apply_translation([bx - (4 if w >= 50 else 0), by, floor + 24])
+            fl = trimesh.creation.box([44.4, 15.4, 10]).apply_translation([bx - (4 if w >= 50 else 0), by, floor + 45])
+            items = [(fb, "#EDEFF0", "satin"), (fl, "#4FA3A5", "satin")]
         elif name == "interdental":
             rng = np.random.default_rng(7)
+            step = min(9.0, (w - 8) / 4)
             for k, col in enumerate(["#E3B23C", "#4F9D69", "#C4577A", "#2F6CA8"]):
-                px, py = bx - 18 + k * 9, by + rng.uniform(-4, 4)
-                tilt = trimesh.transformations.rotation_matrix(rng.uniform(-0.12, 0.12), [1, 0.3, 0])
+                px, py = bx - 1.5 * step + k * step, by + rng.uniform(-2, 2)
+                tilt = trimesh.transformations.rotation_matrix(rng.uniform(-0.08, 0.08), [1, 0.3, 0])
                 stick = cyl(1.8, 1.4, 62, 0).apply_transform(tilt).apply_translation([px, py, floor])
                 capm = cyl(2.6, 2.6, 14, 0).apply_transform(tilt).apply_translation([px, py, floor + 50])
-                out += [(stick, "#F2F2F2", "satin"), (capm, col, "gloss")]
+                items += [(stick, "#F2F2F2", "satin"), (capm, col, "gloss")]
+        if a:
+            rz = trimesh.transformations.rotation_matrix(np.radians(a[0]), [0, 0, 1], [bx, by, 0])
+            for it in items:
+                it[0].apply_transform(rz)
+        out += items
+    return out
+
+
+def body_parts(stl: Path, meta, dmeta, finish):
+    """The printed body as render parts; split by height when the design
+    changes filament there (meta split_z)."""
+    base = {"file": str(stl), "color": dmeta["colour"]["hex"], "finish": finish,
+            "texture": dmeta.get("texture"), "role": "stand"}
+    z = meta.get("split_z")
+    if not z:
+        return [base]
+    import manifold3d as mf
+    m = trimesh.load(stl, force="mesh")
+    man = mf.Manifold(mf.Mesh(vert_properties=np.asarray(m.vertices, np.float32),
+                              tri_verts=np.asarray(m.faces, np.uint32)))
+    up, low = man.split_by_plane((0, 0, 1), z)
+    out = []
+    for tag, part, spec in (("low", low, dmeta["colour"]), ("up", up, dmeta["split_colour"])):
+        g = part.to_mesh()
+        f = TMP / f"{stl.stem}-{tag}.stl"
+        trimesh.Trimesh(np.array(g.vert_properties)[:, :3], np.array(g.tri_verts), process=False).export(f)
+        out.append(dict(base, file=str(f), color=spec["hex"],
+                        finish=spec.get("finish", finish)))
     return out
 
 
@@ -102,8 +135,7 @@ def render(stl: Path, samples: int, out: Path, view="front"):
     dmeta = json.loads((stl.parent.parent / "meta.json").read_text())
     brand = meta["iface"]["brand"]
     TMP.mkdir(parents=True, exist_ok=True)
-    parts = [{"file": str(stl), "color": dmeta["colour"]["hex"], "finish": "matte",
-              "texture": dmeta.get("texture")}]
+    parts = body_parts(stl, meta, dmeta, "matte")
     for acc in dmeta.get("accents", []):
         parts.append({"file": str(stl.parent / "accent" / f"{stl.stem}-{acc['part']}.stl"),
                       "color": acc["colour"]["hex"], "finish": acc.get("finish", "gloss")})

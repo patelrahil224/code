@@ -1,0 +1,46 @@
+{
+ "iface": {
+  "brand": "sonicare",
+  "cw": 52,
+  "cd": 52,
+  "n": 2,
+  "ch": 46,
+  "seat": 40,
+  "handle_d": 31,
+  "pw": 53.5,
+  "pd": 53.5,
+  "plinth_h": 14,
+  "collar_zc": 95,
+  "collar_ri": 20,
+  "collar_wrap": 0.35,
+  "lift": 15,
+  "brush_dy": 0,
+  "fit_clr": 0.75,
+  "wall": 2.4,
+  "floor": 2,
+  "cord_w": 7,
+  "cord_h": 6,
+  "flush_drop": 2,
+  "flush": 44
+ },
+ "brushes": [
+  [
+   0.0,
+   0,
+   0
+  ]
+ ],
+ "brush_x": [
+  0.0
+ ],
+ "removal": "up",
+ "split_z": 60.312666287137645,
+ "bridges": [],
+ "bays": [],
+ "bbox": [
+  86.0,
+  85.86,
+  128.27
+ ],
+ "volume_cm3": 175.2
+}

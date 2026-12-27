@@ -1,0 +1,81 @@
+{
+ "iface": {
+  "brand": "sonicare",
+  "cw": 52,
+  "cd": 52,
+  "n": 2,
+  "ch": 46,
+  "seat": 40,
+  "handle_d": 31,
+  "pw": 53.5,
+  "pd": 53.5,
+  "plinth_h": 14,
+  "collar_zc": 95,
+  "collar_ri": 20,
+  "collar_wrap": 0.35,
+  "lift": 15,
+  "brush_dy": 0,
+  "fit_clr": 0.75,
+  "wall": 2.4,
+  "floor": 2,
+  "cord_w": 7,
+  "cord_h": 6,
+  "flush_drop": 2,
+  "flush": 44
+ },
+ "brushes": [
+  [
+   -89.4,
+   0,
+   0
+  ],
+  [
+   89.4,
+   0,
+   0
+  ]
+ ],
+ "brush_x": [
+  -89.4,
+  89.4
+ ],
+ "removal": "front",
+ "split_z": null,
+ "bridges": [],
+ "bays": [
+  [
+   "interdental",
+   -39.60000000000001,
+   0,
+   22,
+   22,
+   36.0,
+   81.0
+  ],
+  [
+   "toothpaste",
+   5.4999999999999964,
+   0,
+   34,
+   30,
+   2.0,
+   96.0
+  ],
+  [
+   "floss",
+   45.099999999999994,
+   0,
+   46,
+   17,
+   30.0,
+   68.0,
+   90
+  ]
+ ],
+ "bbox": [
+  248.3,
+  78.0,
+  155.85
+ ],
+ "volume_cm3": 766.5
+}

@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COLL = HERE.parent
 sys.path.insert(0, str(HERE))
-from render import TMP, props  # noqa: E402
+from render import TMP, body_parts, props  # noqa: E402
 
 
 def main():
@@ -36,8 +36,7 @@ def main():
         stl = next(COLL.glob(f"designs/*/stl/{v}.stl"))
         meta = json.loads(stl.with_suffix(".iface.json").read_text())
         dmeta = json.loads((stl.parent.parent / "meta.json").read_text())
-        parts = [{"file": str(stl), "color": dmeta["colour"]["hex"], "finish": "satin", "role": "stand",
-                  "texture": dmeta.get("texture")}]
+        parts = body_parts(stl, meta, dmeta, "satin")
         for acc in dmeta.get("accents", []):
             parts.append({"file": str(stl.parent / "accent" / f"{v}-{acc['part']}.stl"),
                           "color": acc["colour"]["hex"], "finish": acc.get("finish", "gloss"), "role": "accent"})
@@ -46,7 +45,9 @@ def main():
             m.export(f)
             parts.append({"file": str(f), "color": col, "finish": fin, "role": "prop"})
         out = COLL / "renders" / f"bathroom-{v}{a.suffix}.jpg"
-        scene = {"parts": parts, "out": str(out), "samples": a.samples, "res": a.res, "style": a.style}
+        width = max(meta["bbox"][0], meta["bbox"][2] * 1.1) / 1000
+        scene = {"parts": parts, "out": str(out), "samples": a.samples, "res": a.res, "style": a.style,
+                 "dist": max(0.66, width * 3.1)}
         sf = TMP / f"{v}-bath.json"
         sf.write_text(json.dumps(scene))
         script = str(HERE / "render_bathroom_scene.py")
