@@ -23,7 +23,9 @@ def font(sz):
 
 
 def main():
-    rows = [(d, b) for d in ("minimal", "organizer") for b in ("oralb", "sonicare")]
+    import json
+    slugs = [json.loads(m.read_text())["slug"] for m in sorted(COLL.glob("designs/*/meta.json"))]
+    rows = [(d, b) for d in slugs for b in ("oralb", "sonicare")]
     cols = [("1", ""), ("1", "-empty"), ("2", ""), ("2", "-empty")]
     W, H = len(cols) * T, len(rows) * (T + PAD)
     sheet = Image.new("RGB", (W, H), (233, 230, 225))

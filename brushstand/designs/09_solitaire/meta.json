@@ -1,0 +1,12 @@
+{
+ "slug": "solitaire",
+ "title": "SOLITAIRE",
+ "frame": "The stand as a ring setting",
+ "one_second_read": "a faceted navy jewel base with four gold-tipped claws setting the brush",
+ "material": "silk or matte PLA/PETG; gold tips as one AMS colour change",
+ "colour": {"name": "midnight navy", "hex": "#1F2A44"},
+ "split_colour": {"name": "silk gold", "hex": "#C9A45C", "finish": "metal"},
+ "process": {"layer_height": 0.16, "walls": 5, "top_bottom_layers": 6, "infill": "25 % gyroid (heft)",
+             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
+ "supported_overhangs": []
+}

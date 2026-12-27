@@ -1,0 +1,13 @@
+{
+ "slug": "nautilus",
+ "title": "NAUTILUS",
+ "frame": "The stand as a shell",
+ "one_second_read": "a green spiral shell with a gold edge, rising to the middle",
+ "material": "matte PETG or matte PLA",
+ "colour": {"name": "deep forest", "hex": "#2F4A3C"},
+ "accents": [{"part": "edge", "colour": {"name": "silk gold", "hex": "#C9A45C"}, "material": "silk PLA",
+              "finish": "metal", "note": "same print, second AMS colour: load body and edge together as one object"}],
+ "process": {"layer_height": 0.16, "walls": 4, "top_bottom_layers": 6, "infill": "15 % gyroid",
+             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
+ "supported_overhangs": []
+}

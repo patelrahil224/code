@@ -14,6 +14,8 @@ Rules (sources in docs/SPEC-brushstand.md):
                   first layers and the declared bridges (cord channels)
   bays            each organizer bay is at least its library size
   stability       tip angle of stand + accessories >= MIN_TIP in every direction
+  accent          separate accent parts: closed, fit the bed, walls >= MIN_WALL,
+                  do not overlap the body, and sit on it
 
 usage: python3 brushstand/tools/check.py [variant ...]
 """
@@ -26,7 +28,9 @@ import manifold3d as mf
 import numpy as np
 import trimesh
 from scipy.spatial import ConvexHull
+from shapely import affinity
 from shapely.geometry import Point, Polygon
+from shapely.geometry import box as shp_box
 from shapely.ops import unary_union
 
 COLL = Path(__file__).resolve().parent.parent
@@ -106,16 +110,23 @@ def c_bed(m, iface, meta):
     return out
 
 
+def stations(meta, iface):
+    """[(x, y, pocket angle in degrees)] for every brush."""
+    if "brushes" in meta:
+        return [tuple(b) for b in meta["brushes"]]
+    return [(x, iface["brush_dy"], 0.0) for x in meta["brush_x"]]
+
+
 def c_pocket(m, iface, meta):
     out = []
     z = iface["plinth_h"] / 2 + 3          # above the cord channel
     polys = slice_polys(m, z)
-    for x in meta["brush_x"]:
-        h = hole_at(polys, x, 0.0)
+    for x, y, a in stations(meta, iface):
+        h = hole_at(polys, x, y)
         if h is None:
-            out.append(f"pocket: no pocket found at x = {x:.1f}")
+            out.append(f"pocket: no pocket found at ({x:.1f}, {y:.1f})")
             continue
-        b = h.bounds
+        b = affinity.rotate(h, -a, origin=(x, y)).bounds
         w, d = b[2] - b[0], b[3] - b[1]
         for nm, got, want in (("width", w, iface["pw"]), ("depth", d, iface["pd"])):
             if abs(got - want) > 0.3:
@@ -125,39 +136,47 @@ def c_pocket(m, iface, meta):
 
 def c_charger(m, iface, meta):
     out = []
-    out_poly = Polygon(superellipse(iface["cw"], iface["cd"], iface["n"])).buffer(MIN_CLR, join_style=2)
-    for x in meta["brush_x"]:
-        body = prism(np.asarray(out_poly.exterior.coords)[:-1] + [x, 0], 0.01, iface["ch"])
+    base = Polygon(superellipse(iface["cw"], iface["cd"], iface["n"])).buffer(MIN_CLR, join_style=2)
+    for x, y, a in stations(meta, iface):
+        poly = affinity.translate(affinity.rotate(base, a, origin=(0, 0)), x, y)
+        body = prism(np.asarray(poly.exterior.coords)[:-1], 0.01, iface["ch"])
         v = overlap_volume(m, body)
         if v > 0.5:
             out.append(f"charger: charger + {MIN_CLR} mm clearance at x={x:.1f} hits the stand ({v:.1f} mm3)")
     return out
 
 
-def handle(iface, x, dz=0.0, dy=0.0):
+def handle(iface, x, y, dz=0.0, dy=0.0, length=HANDLE_L):
     r = iface["handle_d"] / 2
-    c = trimesh.creation.cylinder(radius=r, height=HANDLE_L, sections=96)
-    return c.apply_translation([x, iface["brush_dy"] + dy, iface["seat"] + dz + HANDLE_L / 2])
+    c = trimesh.creation.cylinder(radius=r, height=length, sections=96)
+    return c.apply_translation([x, y + dy, iface["seat"] + dz + length / 2])
 
 
 def c_handle(m, iface, meta):
     out = []
-    for x in meta["brush_x"]:
-        v = overlap_volume(m, handle(iface, x))
+    for x, y, _ in stations(meta, iface):
+        v = overlap_volume(m, handle(iface, x, y))
         if v > 0.5:
             out.append(f"handle: brush handle at x={x:.1f} hits the stand ({v:.1f} mm3)")
     return out
 
 
 def c_removal(m, iface, meta):
+    """"front": lift LIFT, then pull the brush forward (open-front designs).
+    "up": the brush lifts straight out, so nothing may hang over the bore."""
     out = []
-    for x in meta["brush_x"]:
-        a = handle(iface, x, dz=iface["lift"])
-        b = handle(iface, x, dz=iface["lift"], dy=-250)
-        path = trimesh.convex.convex_hull(np.vstack([a.vertices, b.vertices]))
+    for x, y, _ in stations(meta, iface):
+        if meta.get("removal") == "up":
+            path = handle(iface, x, y, dz=iface["lift"], length=400)
+            how = "lift straight out"
+        else:
+            a = handle(iface, x, y, dz=iface["lift"])
+            b = handle(iface, x, y, dz=iface["lift"], dy=-250)
+            path = trimesh.convex.convex_hull(np.vstack([a.vertices, b.vertices]))
+            how = f"lift {iface['lift']} mm + pull forward"
         v = overlap_volume(m, path)
         if v > 0.5:
-            out.append(f"removal: lift {iface['lift']} mm + pull forward at x={x:.1f} collides ({v:.1f} mm3)")
+            out.append(f"removal: {how} at x={x:.1f} collides ({v:.1f} mm3)")
     return out
 
 
@@ -202,15 +221,18 @@ def c_overhang(m, iface, meta):
 
 
 def c_bays(m, iface, meta):
+    """The bay must contain a w x d rectangle (turned by angle, if given)."""
     out = []
-    for name, x, y, w, d, floor, h in meta["bays"]:
+    for name, x, y, w, d, floor, h, *a in meta["bays"]:
         hole = hole_at(slice_polys(m, floor + 3), x, y)
         if hole is None:
             out.append(f"bays: {name} bay not found")
             continue
-        b = hole.bounds
-        if b[2] - b[0] < w - 0.3 or b[3] - b[1] < d - 0.3:
-            out.append(f"bays: {name} is {b[2]-b[0]:.1f} x {b[3]-b[1]:.1f}, needs {w} x {d}")
+        need = affinity.rotate(shp_box(x - w / 2 + 0.6, y - d / 2 + 0.6, x + w / 2 - 0.6, y + d / 2 - 0.6),
+                               a[0] if a else 0, origin=(x, y))
+        if not hole.contains(need):
+            b = hole.bounds
+            out.append(f"bays: {name} is {b[2]-b[0]:.1f} x {b[3]-b[1]:.1f}, needs {w} x {d} inside it")
     return out
 
 
@@ -218,7 +240,7 @@ def tip_angle(m, meta):
     mass = m.volume * PETG * FILL
     com = m.center_mass * mass
     total = mass
-    for name, x, y, w, d, floor, h in meta["bays"]:
+    for name, x, y, w, d, floor, h, *_ in meta["bays"]:
         g = LOADS.get(name, 0)
         com = com + g * np.array([x, y, floor + 40])
         total += g
@@ -243,6 +265,33 @@ CHECKS = [c_watertight, c_bed, c_pocket, c_charger, c_handle, c_removal,
           c_wall, c_overhang, c_bays, c_stability]
 
 
+def c_accent(body, acc, name, meta=None):
+    """A separate accent part (e.g. an inlay): closed, printable, does not
+    overlap the body (colour bodies stay apart) and sits on it."""
+    out = [p.replace("watertight", f"accent {name}") for p in c_watertight(acc, None, None)]
+    flat = acc.copy().apply_translation([0, 0, -acc.bounds[0][2]])
+    out += [p.replace("bed", f"accent {name} bed") for p in c_bed(flat, None, None)]
+    out += [p.replace("wall", f"accent {name} wall") for p in c_wall(flat, None, None)]
+    v = overlap_volume(body, acc)
+    if v > 0.5:
+        out.append(f"accent: {name} overlaps the body ({v:.1f} mm3)")
+    # printed or fitted together; the 0.01 mm nudge welds faces that only
+    # differ by export rounding (a real gap is still found by "seated" above)
+    both = to_manifold(body) + to_manifold(acc.copy().apply_translation([0, 0, -0.01]))
+    g = both.to_mesh()
+    whole = trimesh.Trimesh(np.array(g.vert_properties)[:, :3], np.array(g.tri_verts), process=False)
+    if meta is not None:
+        out += [p.replace("overhang", f"accent {name} overhang") for p in c_overhang(whole, None, meta)]
+    seat = overlap_volume(body, acc.copy().apply_translation([0, 0, -0.2]))
+    if seat < 1.0:
+        out.append(f"accent: {name} does not sit on the body (moved 0.2 mm down, overlap {seat:.2f} mm3)")
+    return out
+
+
+def accents_of(stl: Path):
+    return sorted((stl.parent / "accent").glob(f"{stl.stem}-*.stl"))
+
+
 def check_file(stl: Path):
     m = trimesh.load(stl, force="mesh")
     meta = json.loads(stl.with_suffix(".iface.json").read_text())
@@ -252,6 +301,11 @@ def check_file(stl: Path):
             probs += c(m, meta["iface"], meta)
         except Exception as e:  # noqa: BLE001
             probs.append(f"{c.__name__[2:]}: check crashed: {e}")
+    for f in accents_of(stl):
+        try:
+            probs += c_accent(m, trimesh.load(f, force="mesh"), f.stem, meta)
+        except Exception as e:  # noqa: BLE001
+            probs.append(f"accent: check crashed: {e}")
     ang, _, _ = tip_angle(m, meta)
     return probs, ang
 
@@ -263,6 +317,14 @@ def main():
         print("no STLs: run tools/build.py first")
         sys.exit(1)
     failed = 0
+    for d in sorted(COLL.glob("designs/*/meta.json")):
+        slug = json.loads(d.read_text())["slug"]
+        for b in ("oralb", "sonicare"):
+            for n in (1, 2):
+                v = f"{slug}-{b}-{n}"
+                if not (d.parent / "stl" / f"{v}.stl").exists() and (not want or v in want):
+                    failed += 1
+                    print(f"FAIL {d.parent.name}/{v}: missing STL (run tools/build.py)")
     for f in stls:
         if want and f.stem not in want:
             continue
@@ -273,7 +335,9 @@ def main():
             for p in probs:
                 print(f"FAIL {tag}: {p}")
         else:
-            print(f"pass {tag:40s} ({len(CHECKS)} checks, tip angle {ang:.0f} deg)")
+            na = len(accents_of(f))
+            extra = f" + {na} accent part" if na else ""
+            print(f"pass {tag:40s} ({len(CHECKS)} checks{extra}, tip angle {ang:.0f} deg)")
     print(f"\n{failed} variant(s) failed" if failed else "\nall variants pass")
     sys.exit(1 if failed else 0)
 

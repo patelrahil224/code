@@ -63,3 +63,26 @@ From web searches on 2026-12-25. These are the search tool's summaries; the page
 - Brush on a 3757 charger is ~220 mm tall: Printables 246717, <https://www.printables.com/model/246717-toothbrush-charging-stand-for-3757-oral-b>
 - HX6100 holders: Thingiverse 6234854 (holder ~54 × 41 × 22 mm), <https://www.thingiverse.com/thing:6234854>; MakerWorld 1923464, <https://makerworld.com/en/models/1923464-philips-sonicare-charging-station-for-hx6100-and-h>; a fit complaint on MakerWorld 193866, <https://makerworld.com/en/models/193866-philips-sonicare-toothbrush-holder-charging-base>. No official HX6100 dimensions were found, which is why the fit-test ring exists.
 - Philips spec sheets (documents.philips.com) list other chargers, not HX6100 dimensions.
+
+## Round 2 additions (03 FLUTE, 04 ARCADE)
+
+| Rule | Value | Why |
+|---|---|---|
+| Flush charger | stand top = charger height − 2 mm (`flush_h`): 32 mm Oral-B, 44 mm Sonicare | Hides the plastic charger body; the brush still seats on the charger. **Depends on the charger height, which is assumed:** measure it |
+| Pocket lead-in | 0.8 mm (was 1.2) | Crisper top edge |
+| Floating foot | 2.4 mm inset, 1.6 mm high, chamfered back out at rise/run 1.2 (39.8° from vertical) | Shadow-gap luxury detail that prints without supports |
+| Engraved V-lines | 3.0 mm wide, 1.1 mm deep: flanks 36.3° from vertical | Reads at arm's length, no overhang |
+| Flutes | pitch 7.5 mm by arc length, radius 2.9 mm, 1.9 mm deep, flat lands ≥ 2 mm | Ionic fluting without knife edges (wall check) |
+| Accent parts | separate prints, 0.15 mm press-fit clearance per side, flush | PETG and silk PLA don't fuse, so the ring is a separate part; checks: closed, no overlap with the body, seated |
+| Heft | 25 % gyroid infill, 0.16 mm layers | Luxury pieces feel heavy and smooth |
+| Materials | matte PETG preferred; matte, silk or stone-effect PLA is acceptable for these finishes. The stand only sees room temperature and the charger's slight warmth, so PLA holds its shape | Luxury finishes are mostly sold as PLA |
+
+## Round 3 additions (05 to 10)
+
+| Rule | Value | Why |
+|---|---|---|
+| CAD | Python (`stand.py`) with manifold3d; charger numbers read from `brushstand.scad` through `lib/probe.scad` | Twists, spirals and rod cages are far easier as meshes; one source of truth stays |
+| Removal | "up": the brush lifts straight out, checked with a 400 mm clear cylinder | Closed collars and cages have no open front |
+| Enclosed charger (05, 07) | 4 mm headroom above the charger, roof closing at under 45 degrees | Tolerates a taller charger than assumed |
+| Second colour | overhang is also checked on body and colour part together | They print or fit as one |
+| Coincident faces | welded with a 0.01 mm nudge in the combined check; meshes simplified at 0.002 mm | Export rounding is not a gap; a real gap still fails the "seated" test |
