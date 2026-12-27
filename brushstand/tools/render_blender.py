@@ -120,8 +120,8 @@ cam_d = bpy.data.cameras.new("cam")
 cam_d.lens = 70
 cam = bpy.data.objects.new("cam", cam_d)
 sc.collection.objects.link(cam)
-dist = size * 2.75
-az, el = math.radians(-32), math.radians(22)
+dist = size * S.get("dist_k", 2.75)
+az, el = math.radians(S.get("az", -32)), math.radians(S.get("el", 22))
 target = Vector((centre.x, centre.y, centre.z * 0.92))
 cam.location = target + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))) * dist
 

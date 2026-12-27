@@ -2,6 +2,8 @@
 
 Ten 3D-printable stands that hold the toothbrush's **original charger**. Each comes for **Oral-B / Braun (Type 3757 charger)** and **Philips Sonicare (HX6100 charger)**, for **one or two brushes**: 40 ready-to-print variants.
 
+**Not sure which charger you have?** Print the [UNIVERSAL ring](universal/README.md): four spring fingers hold any charger from 40 to 64 mm, with no measuring.
+
 ### Sculptural line (round 3)
 
 One generating rule per design, taken from the [design research](../reports/Toothbrush%20stand%20design%20inspiration.md).
