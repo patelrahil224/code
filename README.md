@@ -26,7 +26,7 @@ print-ready STL and multi-part 3MF files.
 
 ## Also in this repository
 
-- **[BRUSHSTAND](brushstand/README.md)**: charging stands for electric toothbrushes (Oral-B 3757 and Philips Sonicare HX6100 chargers), in four designs (MINIMAL, ORGANIZER, and the luxury FLUTE and ARCADE) for one or two brushes.
+- **[BRUSHSTAND](brushstand/README.md)**: charging stands for electric toothbrushes (Oral-B 3757 and Philips Sonicare HX6100 chargers), in ten designs, from calm (MINIMAL) to sculptural (TORSION, NAUTILUS, VEIL, ORGAN, SOLITAIRE, DISSOLVE), for one or two brushes.
 
 ## How the designs were made
 

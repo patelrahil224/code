@@ -488,7 +488,7 @@ sc.cycles.transmission_bounces = 8
 sc.cycles.sample_clamp_indirect = 6
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - Medium High Contrast"
-sc.view_settings.exposure = S.get("exposure", -0.6 if S.get("style") == "luxe" else -0.35)
+sc.view_settings.exposure = S.get("exposure", -0.8 if S.get("style") == "luxe" else -0.35)
 sc.render.resolution_x, sc.render.resolution_y = S.get("res", [1600, 1200])
 sc.render.filepath = S["out"]
 sc.render.image_settings.file_format = "JPEG"

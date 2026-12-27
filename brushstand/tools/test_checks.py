@@ -95,6 +95,25 @@ def main():
     ok &= not probs
     print(f"{'ok  ' if not probs else 'BAD '} good sample flute-oralb-1 bezel passes {probs or ''}")
 
+    # round-3 behaviours: lift straight out, rotated pockets and bays, and
+    # overhang of a second-colour part
+    lid = trimesh.boolean.union([good, box(60, 60, 4, (0, 0, 150))], engine="manifold")
+    up = dict(gmeta, removal="up")
+    rot = dict(gmeta, brushes=[[0.0, 0.0, 90.0]])
+    ledge_acc = box(30, 10, 3, (32, 0, 14))
+    turned = dict(ometa, bays=[b[:7] + [90] for b in ometa["bays"] if b[0] == "floss"])
+    for name, probs in (
+            ("removal up (lid over bore)", C.c_removal(lid, gi, up)),
+            ("pocket (rotated 90 deg)", C.c_pocket(good, gi, rot)),
+            ("bays (rectangle turned 90)", C.c_bays(org, gi, turned)),
+            ("accent overhang (ledge)", [p for p in C.c_accent(good, ledge_acc, "ledge", gmeta)
+                                         if "overhang" in p])):
+        ok &= bool(probs)
+        print(f"{'ok  ' if probs else 'MISS'} {name:30s} -> {probs[0] if probs else 'no failure reported'}")
+    probs = C.c_removal(good, gi, up)
+    ok &= not probs
+    print(f"{'ok  ' if not probs else 'BAD '} good sample lifts straight out {probs or ''}")
+
     for nm, (m, meta) in (("minimal-oralb-1", (good, gmeta)), ("organizer-oralb-1", (org, ometa))):
         probs = [p for c in C.CHECKS for p in c(m, meta["iface"], meta)]
         ok &= not probs

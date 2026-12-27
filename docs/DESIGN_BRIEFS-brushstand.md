@@ -67,3 +67,25 @@ What changed against round 1, everywhere:
 - **Discipline:** contemporary Mediterranean (soft clay colour, few lines). TRIZ *merging*: charger stations, bays and backdrop are one object.
 - **Palette and materials:** terracotta clay (or warm-white stone, or travertine), matte.
 - **One-second read:** "a little clay block with arches behind it, like niches for each brush."
+
+---
+
+# Round 3: sculptural designs (2026-12-27)
+
+The brief: "not so basic, amazing". Research across nine fields:
+[`reports/Toothbrush stand design inspiration.md`](../reports/Toothbrush%20stand%20design%20inspiration.md).
+Rule for this round: **one generating rule per design**, which also does the job. All six shortlisted concepts were built.
+
+| Design | Frame | Borrowed rule | Discipline | One-second read |
+|---|---|---|---|---|
+| 05 TORSION | a double-twist column | Gaudí: intersect two opposite twists of one star | one material, one gold line | "a twisting column with a gold crown" |
+| 06 NAUTILUS | a shell | logarithmic spiral, 3x per turn; heights climb inward | shell growth ribs; one gold edge | "a green spiral shell with a gold edge" |
+| 07 VEIL | a cage of light | hyperboloid of straight lines (Gabo, Shukhov) | only rods, ring, drum | "a gold wire cage on a charcoal drum" |
+| 08 ORGAN | a pipe organ | graded pipe heights by a constant ratio | ivory and brass | "a little organ playing behind the brushes" |
+| 09 SOLITAIRE | a ring setting | tension setting and emerald cut; clous de Paris | facets only | "a jewel base with claws setting the brush" |
+| 10 DISSOLVE | an eroding stone | diamonds growing with height | stone outside, gold inside | "a stone block dissolving into diamonds" |
+
+Changes against the research concepts, and why:
+- **VEIL** uses printed square rods instead of hand-strung thread: nothing to assemble, and it prints without supports.
+- **DISSOLVE** uses a graded diamond lattice instead of a gyroid: every gyroid has flat spots that would need supports.
+- **ORGAN** has raised mouth lips instead of inlays: flush inlays on round pipes left knife edges.

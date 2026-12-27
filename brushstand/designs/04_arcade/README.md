@@ -41,7 +41,7 @@ All variants are one body in one colour: **PETG (matte) or stone-/marble-effect 
 1. Print `brushstand/calibration/fit-test-<brand>.stl` first (about 10 min). The charger should drop in with a little play. If it doesn't, measure your charger and edit `charger()` in `brushstand/lib/brushstand.scad`, then rebuild.
 2. Print the stand.
 3. Lay the cable into the channel under the back, then drop the charger into the pocket. The charger stands on the counter; the stand only surrounds it.
-4. Set the brush on the charger. The stand top sits 2 mm below the charger top. If your charger is taller or shorter than the library value, edit `charger()` and rebuild.
+4. Set the brush on the charger. The stand top sits 2 mm below the charger top: if yours differs, edit `charger()` and rebuild.
 
 ## Rebuild
 

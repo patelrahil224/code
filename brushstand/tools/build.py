@@ -95,7 +95,7 @@ def py_design(path: Path):
 
 def write_stl(man, path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    man = man.simplify(0.02)
+    man = man.simplify(0.002)     # small: shared faces of colour bodies must stay shared
     g = man.to_mesh()
     tm = trimesh.Trimesh(vertices=np.array(g.vert_properties)[:, :3],
                          faces=np.array(g.tri_verts), process=False)

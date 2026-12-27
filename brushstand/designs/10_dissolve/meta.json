@@ -1,0 +1,14 @@
+{
+ "slug": "dissolve",
+ "title": "DISSOLVE",
+ "frame": "The stand as an eroding stone",
+ "one_second_read": "a stone block dissolving into diamonds, with gold glowing inside",
+ "material": "stone-effect PLA or matte PETG; liner in silk gold",
+ "colour": {"name": "travertine", "hex": "#C9B595"},
+ "texture": "stone",
+ "accents": [{"part": "liner", "colour": {"name": "silk gold", "hex": "#C9A45C"}, "material": "silk PLA",
+              "finish": "metal", "note": "separate print, drops into the shell and rests on the ledge"}],
+ "process": {"layer_height": 0.16, "walls": 4, "top_bottom_layers": 6, "infill": "15 % gyroid",
+             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
+ "supported_overhangs": []
+}

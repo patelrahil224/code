@@ -275,7 +275,9 @@ def c_accent(body, acc, name, meta=None):
     v = overlap_volume(body, acc)
     if v > 0.5:
         out.append(f"accent: {name} overlaps the body ({v:.1f} mm3)")
-    both = to_manifold(body) + to_manifold(acc)          # printed or fitted together
+    # printed or fitted together; the 0.01 mm nudge welds faces that only
+    # differ by export rounding (a real gap is still found by "seated" above)
+    both = to_manifold(body) + to_manifold(acc.copy().apply_translation([0, 0, -0.01]))
     g = both.to_mesh()
     whole = trimesh.Trimesh(np.array(g.vert_properties)[:, :3], np.array(g.tri_verts), process=False)
     if meta is not None:

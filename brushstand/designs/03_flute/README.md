@@ -12,7 +12,7 @@ The charger disappears into a fluted drum that rises to 2 mm below the charger's
 
 ## Parts
 
-The body is **PETG (matte) or matte PLA**, rendered in matte charcoal `#2E2D2B`, plus the accent part below.
+The body is **PETG (matte) or matte PLA**, rendered in matte charcoal `#2E2D2B`, plus the second-colour part below.
 
 | File (in `stl/`) | Charger | Brushes | W × D × H mm | Solid volume* |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ The body is **PETG (matte) or matte PLA**, rendered in matte charcoal `#2E2D2B`,
 | `flute-oralb-2.stl` / `.3mf` | Oral-B / Braun 3757 | 2 | 156 × 93 × 32 | 139 cm³ |
 | `flute-sonicare-1.stl` / `.3mf` | Philips Sonicare HX6100 | 1 | 86 × 86 × 44 | 78 cm³ |
 | `flute-sonicare-2.stl` / `.3mf` | Philips Sonicare HX6100 | 2 | 167 × 86 × 44 | 165 cm³ |
-| `accent/<variant>-bezel.stl` | all | – | separate part: silk PLA, silk gold `#C9A45C` | separate print, press-fit flush into the drum top (0.15 mm clearance); a drop of CA glue if loose |
+| `accent/<variant>-bezel.stl` | all | – | second colour: silk PLA, silk gold `#C9A45C` | |
 
 \*Mesh volume, not filament use. Slice the file to get real filament use and print time (no slicer was run here).
 
@@ -41,9 +41,9 @@ The body is **PETG (matte) or matte PLA**, rendered in matte charcoal `#2E2D2B`,
 
 1. Print `brushstand/calibration/fit-test-<brand>.stl` first (about 10 min). The charger should drop in with a little play. If it doesn't, measure your charger and edit `charger()` in `brushstand/lib/brushstand.scad`, then rebuild.
 2. Print the stand.
-3. Press the silk-gold inlay ring into the recess on top of each drum (flush fit, 0.15 mm play). If it is loose, one drop of CA glue.
+3. Second-colour part `stl/accent/<variant>-bezel.stl`: separate print, press-fit flush into the drum top (0.15 mm clearance); a drop of CA glue if loose.
 4. Lay the cable into the channel under the back, then drop the charger into the pocket. The charger stands on the counter; the stand only surrounds it.
-5. Set the brush on the charger. The stand top sits 2 mm below the charger top. If your charger is taller or shorter than the library value, edit `charger()` and rebuild.
+5. Set the brush on the charger. The stand top sits 2 mm below the charger top: if yours differs, edit `charger()` and rebuild.
 
 ## Rebuild
 

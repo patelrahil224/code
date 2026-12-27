@@ -76,3 +76,13 @@ From web searches on 2026-12-25. These are the search tool's summaries; the page
 | Accent parts | separate prints, 0.15 mm press-fit clearance per side, flush | PETG and silk PLA don't fuse, so the ring is a separate part; checks: closed, no overlap with the body, seated |
 | Heft | 25 % gyroid infill, 0.16 mm layers | Luxury pieces feel heavy and smooth |
 | Materials | matte PETG preferred; matte, silk or stone-effect PLA is acceptable for these finishes. The stand only sees room temperature and the charger's slight warmth, so PLA holds its shape | Luxury finishes are mostly sold as PLA |
+
+## Round 3 additions (05 to 10)
+
+| Rule | Value | Why |
+|---|---|---|
+| CAD | Python (`stand.py`) with manifold3d; charger numbers read from `brushstand.scad` through `lib/probe.scad` | Twists, spirals and rod cages are far easier as meshes; one source of truth stays |
+| Removal | "up": the brush lifts straight out, checked with a 400 mm clear cylinder | Closed collars and cages have no open front |
+| Enclosed charger (05, 07) | 4 mm headroom above the charger, roof closing at under 45 degrees | Tolerates a taller charger than assumed |
+| Second colour | overhang is also checked on body and colour part together | They print or fit as one |
+| Coincident faces | welded with a 0.01 mm nudge in the combined check; meshes simplified at 0.002 mm | Export rounding is not a gap; a real gap still fails the "seated" test |

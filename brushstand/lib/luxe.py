@@ -142,7 +142,11 @@ def sweep_wall(inner, outer, z0, z1):
         a, b = 4 * i, 4 * (i + 1)
         for k in range(4):
             j = (k + 1) % 4
-            t += [(a + k, b + k, b + j), (a + k, b + j, a + j)]
+            if k == 2:   # top face: same diagonal as the bottom face, so a
+                # wall stacked on this one shares its (non-planar) surface
+                t += [(a + k, b + k, a + j), (b + k, b + j, a + j)]
+            else:
+                t += [(a + k, b + k, b + j), (a + k, b + j, a + j)]
     t += [(0, 1, 2), (0, 2, 3)]
     e = 4 * (M - 1)
     t += [(e, e + 2, e + 1), (e, e + 3, e + 2)]

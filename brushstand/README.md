@@ -1,6 +1,22 @@
 # BRUSHSTAND: charging stands for electric toothbrushes
 
-Four 3D-printable stands that hold the toothbrush's **original charger**. Each comes for **Oral-B / Braun (Type 3757 charger)** and **Philips Sonicare (HX6100 charger)**, for **one or two brushes**: 16 ready-to-print files.
+Ten 3D-printable stands that hold the toothbrush's **original charger**. Each comes for **Oral-B / Braun (Type 3757 charger)** and **Philips Sonicare (HX6100 charger)**, for **one or two brushes**: 40 ready-to-print variants.
+
+### Sculptural line (round 3)
+
+One generating rule per design, taken from the [design research](../reports/Toothbrush%20stand%20design%20inspiration.md).
+
+| **05 · TORSION** | **06 · NAUTILUS** | **07 · VEIL** |
+|---|---|---|
+| ![](renders/bathroom-torsion-sonicare-2.jpg) | ![](renders/bathroom-nautilus-sonicare-2.jpg) | ![](renders/bathroom-veil-sonicare-2.jpg) |
+| Gaudí's double-twist column: faceted foot melting into a circle, gold crown. Brush only. | A log-spiral shell with growth ribs and a gold spiral edge. With toothpaste, floss, interdentals. | Crossing straight rods form a gold hyperboloid cage on a charcoal drum. Brush only. |
+| [designs/05_torsion](designs/05_torsion/README.md) | [designs/06_nautilus](designs/06_nautilus/README.md) | [designs/07_veil](designs/07_veil/README.md) |
+
+| **08 · ORGAN** | **09 · SOLITAIRE** | **10 · DISSOLVE** |
+|---|---|---|
+| ![](renders/bathroom-organ-sonicare-2.jpg) | ![](renders/bathroom-solitaire-sonicare-2.jpg) | ![](renders/bathroom-dissolve-sonicare-2.jpg) |
+| A pipe-organ façade with brass mouths. With toothpaste, floss, interdentals. | The brush set like a gem: emerald-cut hobnail base, four gold-tipped claws. Brush only. | A stone block eroding into diamonds over a gold liner. With toothpaste. |
+| [designs/08_organ](designs/08_organ/README.md) | [designs/09_solitaire](designs/09_solitaire/README.md) | [designs/10_dissolve](designs/10_dissolve/README.md) |
 
 ### Luxury line (round 2)
 
@@ -22,15 +38,16 @@ How the luxury designs were derived: [visual references](../docs/REFERENCES-brus
 | In a bathroom | ![](renders/bathroom-minimal-sonicare-2.jpg) | ![](renders/bathroom-organizer-sonicare-2.jpg) |
 | Files | [designs/01_minimal](designs/01_minimal/README.md) | [designs/02_organizer](designs/02_organizer/README.md) |
 
-All 16 at a glance: [contact sheet](../gallery/brushstand-contact-sheet.jpg).
+All 40 at a glance: [contact sheet](../gallery/brushstand-contact-sheet.jpg).
 
 ## How it works
 
 - **The charger drops into a through-pocket** (0.75 mm play per side) and stands on the counter itself. The stand never carries it, never covers it, and water drains out underneath.
 - **The cable runs out the back** through a 7 × 6 mm channel under the rim.
 - **01/02: a sloped, open-front collar** at handle mid-height catches a knocked brush. Lift the brush 15 mm and tilt it out. The collar's 43.6° slope is what lets it print without supports.
-- **03/04: the charger disappears.** The stand rises to 2 mm below the charger top, so only the seat shows. These designs have no collar; the brush stands on its charger as intended.
-- **No supports anywhere.** Every variant fits a 256 mm bed (the largest is ARCADE Sonicare ×2 at 204 × 94 × 168 mm). FLUTE's gold ring is a separate small print.
+- **05/07: the charger is fully enclosed.** Set it on the counter and lower the stand over it; the brush lifts straight up.
+- **03/04/06/08/09: flush charger.** The stand rises to 2 mm below the charger top, so only the seat shows. These designs have no collar; the brush stands on its charger as intended.
+- **No supports anywhere.** Every variant fits a 256 mm bed (the widest is ORGAN Sonicare ×2 at 248 mm, which needs the full plate). Gold details are a separate ring or liner (FLUTE, TORSION, DISSOLVE), a second AMS colour in the same print (NAUTILUS, ORGAN) or a filament change by height (VEIL, SOLITAIRE).
 
 ## Print this first
 
@@ -45,6 +62,8 @@ brushstand/
   designs/02_organizer/      same
   designs/03_flute/          same, plus stl/accent/ (silk-gold inlay rings)
   designs/04_arcade/         same
+  designs/05..10/            stand.py (Python mesh design) instead of stand.scad · meta.json · README · stl/
+  lib/luxe.py, probe.scad    geometry kit; reads the charger numbers from brushstand.scad
   calibration/               fit-test rings for both chargers
   renders/                   loaded and empty studio renders of every variant
   tools/build.py             OpenSCAD → Manifold → STL / 3MF, interface report
@@ -61,7 +80,7 @@ docs/SPEC-brushstand.md, DESIGN_BRIEFS-brushstand.md, PLAN-brushstand.md
 ```
 pip install trimesh manifold3d shapely scipy networkx lxml pillow
 sudo apt install openscad blender
-python3 brushstand/tools/build.py         # 16 stands + 4 inlay rings + 2 fit tests
+python3 brushstand/tools/build.py         # 40 stands + their second-colour parts + 2 fit tests
 python3 brushstand/tools/check.py         # must print "all variants pass"
 python3 brushstand/tools/test_checks.py   # must print "all checks proven"
 python3 brushstand/tools/render.py && python3 brushstand/tools/contact_sheet.py
