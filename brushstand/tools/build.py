@@ -91,6 +91,9 @@ def main():
         if a.only and name not in a.only:
             continue
         jobs.append((d / "stand.scad", defines(b, n), d / "stl" / f"{name}.stl", name))
+        for acc in meta.get("accents", []):
+            jobs.append((d / "stand.scad", defines(b, n, acc["part"]),
+                         d / "stl" / "accent" / f"{name}-{acc['part']}.stl", f"{name}-{acc['part']}"))
     if not a.only:
         first = next(designs())[0] / "stand.scad"
         for b in BRANDS:

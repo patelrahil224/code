@@ -14,7 +14,7 @@ from mathutils import Matrix, Vector
 S = json.load(open(sys.argv[sys.argv.index("--") + 1]))
 MM = 0.001
 
-FINISH = {"matte": (0.62, 0.0), "satin": (0.42, 0.1), "gloss": (0.18, 0.4)}
+FINISH = {"matte": (0.62, 0.0), "satin": (0.42, 0.1), "gloss": (0.18, 0.4), "metal": (0.26, 0.0)}
 
 
 def hex_rgba(h):
@@ -31,11 +31,40 @@ def material(name, color, finish):
     rough, coat = FINISH.get(finish, FINISH["matte"])
     b.inputs["Base Color"].default_value = hex_rgba(color)
     b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = 1.0 if finish == "metal" else 0.0
     for key in ("Coat Weight", "Clearcoat"):
         if key in b.inputs:
             b.inputs[key].default_value = coat
             break
     return m
+
+def add_stone(m):
+    """Speckle like stone-fill filament: dark and light flecks, soft clouding.
+    Object coordinates are STL millimetres."""
+    nt, lk = m.node_tree.nodes, m.node_tree.links
+    b = nt["Principled BSDF"]
+    base = tuple(b.inputs["Base Color"].default_value)
+    co = nt.new("ShaderNodeTexCoord").outputs["Object"]
+    vor = nt.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 1.6
+    lk.new(co, vor.inputs["Vector"])
+    flecks = nt.new("ShaderNodeValToRGB")
+    flecks.color_ramp.elements[0].position = 0.0
+    flecks.color_ramp.elements[0].color = (0.32, 0.29, 0.26, 1)
+    flecks.color_ramp.elements[1].position = 0.07
+    flecks.color_ramp.elements[1].color = base
+    lk.new(vor.outputs["Distance"], flecks.inputs["Fac"])
+    cloud = nt.new("ShaderNodeTexNoise")
+    cloud.inputs["Scale"].default_value = 0.035
+    cloud.inputs["Detail"].default_value = 6
+    lk.new(co, cloud.inputs["Vector"])
+    mix = nt.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 0.12
+    lk.new(flecks.outputs["Color"], mix.inputs["A"])
+    lk.new(cloud.outputs["Color"], mix.inputs["B"])
+    lk.new(mix.outputs["Result"], b.inputs["Base Color"])
 
 
 def import_stl(path):
@@ -54,7 +83,10 @@ for i, p in enumerate(S["parts"]):
     o = import_stl(p["file"])
     o.scale = (MM, MM, MM)
     o.data.materials.clear()
-    o.data.materials.append(material(f"m{i}", p["color"], p["finish"]))
+    mat = material(f"m{i}", p["color"], p["finish"])
+    if p.get("texture") == "stone":
+        add_stone(mat)
+    o.data.materials.append(mat)
     if hasattr(o.data, "use_auto_smooth"):
         o.data.use_auto_smooth = True
         o.data.auto_smooth_angle = math.radians(32)

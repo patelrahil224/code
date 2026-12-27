@@ -14,6 +14,8 @@ Rules (sources in docs/SPEC-brushstand.md):
                   first layers and the declared bridges (cord channels)
   bays            each organizer bay is at least its library size
   stability       tip angle of stand + accessories >= MIN_TIP in every direction
+  accent          separate accent parts: closed, fit the bed, walls >= MIN_WALL,
+                  do not overlap the body, and sit on it
 
 usage: python3 brushstand/tools/check.py [variant ...]
 """
@@ -243,6 +245,26 @@ CHECKS = [c_watertight, c_bed, c_pocket, c_charger, c_handle, c_removal,
           c_wall, c_overhang, c_bays, c_stability]
 
 
+def c_accent(body, acc, name):
+    """A separate accent part (e.g. an inlay): closed, printable, does not
+    overlap the body (colour bodies stay apart) and sits on it."""
+    out = [p.replace("watertight", f"accent {name}") for p in c_watertight(acc, None, None)]
+    flat = acc.copy().apply_translation([0, 0, -acc.bounds[0][2]])
+    out += [p.replace("bed", f"accent {name} bed") for p in c_bed(flat, None, None)]
+    out += [p.replace("wall", f"accent {name} wall") for p in c_wall(flat, None, None)]
+    v = overlap_volume(body, acc)
+    if v > 0.5:
+        out.append(f"accent: {name} overlaps the body ({v:.1f} mm3)")
+    seat = overlap_volume(body, acc.copy().apply_translation([0, 0, -0.2]))
+    if seat < 1.0:
+        out.append(f"accent: {name} does not sit on the body (moved 0.2 mm down, overlap {seat:.2f} mm3)")
+    return out
+
+
+def accents_of(stl: Path):
+    return sorted((stl.parent / "accent").glob(f"{stl.stem}-*.stl"))
+
+
 def check_file(stl: Path):
     m = trimesh.load(stl, force="mesh")
     meta = json.loads(stl.with_suffix(".iface.json").read_text())
@@ -252,6 +274,11 @@ def check_file(stl: Path):
             probs += c(m, meta["iface"], meta)
         except Exception as e:  # noqa: BLE001
             probs.append(f"{c.__name__[2:]}: check crashed: {e}")
+    for f in accents_of(stl):
+        try:
+            probs += c_accent(m, trimesh.load(f, force="mesh"), f.stem)
+        except Exception as e:  # noqa: BLE001
+            probs.append(f"accent: check crashed: {e}")
     ang, _, _ = tip_angle(m, meta)
     return probs, ang
 
@@ -263,6 +290,14 @@ def main():
         print("no STLs: run tools/build.py first")
         sys.exit(1)
     failed = 0
+    for d in sorted(COLL.glob("designs/*/meta.json")):
+        slug = json.loads(d.read_text())["slug"]
+        for b in ("oralb", "sonicare"):
+            for n in (1, 2):
+                v = f"{slug}-{b}-{n}"
+                if not (d.parent / "stl" / f"{v}.stl").exists() and (not want or v in want):
+                    failed += 1
+                    print(f"FAIL {d.parent.name}/{v}: missing STL (run tools/build.py)")
     for f in stls:
         if want and f.stem not in want:
             continue
@@ -273,7 +308,9 @@ def main():
             for p in probs:
                 print(f"FAIL {tag}: {p}")
         else:
-            print(f"pass {tag:40s} ({len(CHECKS)} checks, tip angle {ang:.0f} deg)")
+            na = len(accents_of(f))
+            extra = f" + {na} accent part" if na else ""
+            print(f"pass {tag:40s} ({len(CHECKS)} checks{extra}, tip angle {ang:.0f} deg)")
     print(f"\n{failed} variant(s) failed" if failed else "\nall variants pass")
     sys.exit(1 if failed else 0)
 

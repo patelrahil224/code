@@ -102,7 +102,11 @@ def render(stl: Path, samples: int, out: Path, view="front"):
     dmeta = json.loads((stl.parent.parent / "meta.json").read_text())
     brand = meta["iface"]["brand"]
     TMP.mkdir(parents=True, exist_ok=True)
-    parts = [{"file": str(stl), "color": dmeta["colour"]["hex"], "finish": "matte"}]
+    parts = [{"file": str(stl), "color": dmeta["colour"]["hex"], "finish": "matte",
+              "texture": dmeta.get("texture")}]
+    for acc in dmeta.get("accents", []):
+        parts.append({"file": str(stl.parent / "accent" / f"{stl.stem}-{acc['part']}.stl"),
+                      "color": acc["colour"]["hex"], "finish": acc.get("finish", "gloss")})
     pr = props(meta, brand)
     if view == "empty":   # stand + chargers only
         pr = [x for x in pr if x[1] == "#F4F4F2"]

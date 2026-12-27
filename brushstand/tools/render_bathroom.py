@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--samples", type=int, default=192)
     ap.add_argument("--res", type=int, nargs=2, default=[1600, 1200])
     ap.add_argument("--suffix", default="")
+    ap.add_argument("--style", default="oak", choices=["oak", "luxe"])
     a = ap.parse_args()
     TMP.mkdir(parents=True, exist_ok=True)
     py = os.environ.get("BPY_PYTHON")
@@ -35,13 +36,17 @@ def main():
         stl = next(COLL.glob(f"designs/*/stl/{v}.stl"))
         meta = json.loads(stl.with_suffix(".iface.json").read_text())
         dmeta = json.loads((stl.parent.parent / "meta.json").read_text())
-        parts = [{"file": str(stl), "color": dmeta["colour"]["hex"], "finish": "satin", "role": "stand"}]
+        parts = [{"file": str(stl), "color": dmeta["colour"]["hex"], "finish": "satin", "role": "stand",
+                  "texture": dmeta.get("texture")}]
+        for acc in dmeta.get("accents", []):
+            parts.append({"file": str(stl.parent / "accent" / f"{v}-{acc['part']}.stl"),
+                          "color": acc["colour"]["hex"], "finish": acc.get("finish", "gloss"), "role": "accent"})
         for i, (m, col, fin) in enumerate(props(meta, meta["iface"]["brand"])):
             f = TMP / f"{v}-bath-prop{i}.stl"
             m.export(f)
             parts.append({"file": str(f), "color": col, "finish": fin, "role": "prop"})
         out = COLL / "renders" / f"bathroom-{v}{a.suffix}.jpg"
-        scene = {"parts": parts, "out": str(out), "samples": a.samples, "res": a.res}
+        scene = {"parts": parts, "out": str(out), "samples": a.samples, "res": a.res, "style": a.style}
         sf = TMP / f"{v}-bath.json"
         sf.write_text(json.dumps(scene))
         script = str(HERE / "render_bathroom_scene.py")

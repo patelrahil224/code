@@ -30,3 +30,17 @@ Two designs (MINIMAL, ORGANIZER) × two chargers (Oral-B 3757, Sonicare HX6100) 
 - [x] 10. Final renders, contact sheet `gallery/brushstand-contact-sheet.jpg`
 - [x] 11. READMEs (collection, per design), link from the main README
 - [x] 12. Clean rebuild + check + self-test, commit, push the development branch
+
+## Round 2: luxury designs (2026-12-27)
+- [x] 13. Visual references → `docs/REFERENCES-brushstand.md`
+- [x] 14. Briefs: 4 drafted, 2 kept (FLUTE, ARCADE) → `docs/DESIGN_BRIEFS-brushstand.md`
+- [x] 15. Library: flush stations, floating slab, arc-length points, arch panel, V-line grooves, cap-stone line
+- [x] 16. Accent parts: build to `stl/accent/`, check (closed, bed, wall, no overlap, seated), self-test (sunk, floating)
+- [x] 17. `check.py` reports missing variants (seen failing for 03/04 before the build)
+- [x] 18. Design 03 FLUTE: build → check → render
+- [x] 19. Design 04 ARCADE: build → check → render
+- [x] 20. Visual review:
+  - Round 1: FLUTE 4; ARCADE 3 (box + separate tombstones). Joined the arches into one screen and softened the block.
+  - Round 2: luxe bathroom scene (travertine, limewash, brass). ARCADE white read as plastic, so it became terracotta clay, with a cap-stone line. The cap line exposed panel corners poking past the rounded block (overhang check), so the panels are now clipped to the block.
+  - Round 3: FLUTE 4.5, ARCADE 4.
+- [ ] 21. Final renders (studio + luxe bathroom), contact sheet, docs, commit, push, merge to main

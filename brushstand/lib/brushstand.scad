@@ -177,3 +177,88 @@ module fit_test(b) {
         translate([-CORD_W/2, 0, -1]) cube([CORD_W, 100, CORD_H + 1]);
     }
 }
+
+// =====================================================================
+//  Luxe details (designs 03 FLUTE and 04 ARCADE)
+// =====================================================================
+FLUSH_DROP  = 2.0;   // stand top sits this far below the charger top
+LUX_LEAD    = 0.8;   // smaller pocket lead-in, so the top edge stays crisp
+REVEAL_H    = 1.6;   // floating shadow gap at the foot: inset part height
+REVEAL_IN   = 2.4;   // shadow-gap inset
+REVEAL_K    = 1.2;   // chamfer back out: rise / run (> 1, i.e. < 45 deg)
+VG_W        = 3.0;   // engraved V-line: width at the surface
+VG_D        = 1.1;   // depth (flank 36.3 deg from vertical: no overhang)
+ACC_CLR     = 0.15;  // press-fit clearance for separate accent parts
+
+function flush_h(b) = ch(b) - FLUSH_DROP;
+
+// Pocket through height h, small lead-in, cord channel.
+module station_cut_h(b, x, h, lead = LUX_LEAD) {
+    translate([x, 0, -1]) linear_extrude(h + 2) pocket_outline(b);
+    translate([x, 0, 0]) hull() {
+        translate([0, 0, h - lead]) linear_extrude(0.01) pocket_outline(b);
+        translate([0, 0, h + 0.01]) linear_extrude(0.01)
+            offset(delta = lead) pocket_outline(b);
+    }
+    translate([x - CORD_W/2, 0, -1]) cube([CORD_W, 300, CORD_H + 1]);
+}
+
+// Slab on a CONVEX 2D outline: floating shadow gap at the foot, eased
+// top edge. hull() is exact because the outline is convex.
+module floating_slab(h, top_r = 1.0) {
+    hull() {
+        linear_extrude(REVEAL_H) offset(delta = -REVEAL_IN) children();
+        translate([0, 0, REVEAL_H + REVEAL_K*REVEAL_IN])
+            linear_extrude(h - top_r - REVEAL_H - REVEAL_K*REVEAL_IN) children();
+        for (k = [1:3]) let(a = 90*k/3)
+            translate([0, 0, h - top_r + top_r*sin(a) - 0.01])
+                linear_extrude(0.01) offset(delta = -top_r*(1 - cos(a))) children();
+    }
+}
+
+// Points spaced evenly by arc length along a closed polygon.
+function _seg(p, i) = norm(p[(i + 1) % len(p)] - p[i]);
+function _cum(p, i = 0, acc = 0) =
+    i >= len(p) ? [acc] : concat([acc], _cum(p, i + 1, acc + _seg(p, i)));
+function even_points(p, n) = let(c = _cum(p), L = c[len(p)])
+    [for (k = [0:n-1]) let(t = L*k/n,
+         i = max([for (j = [0:len(p)-1]) if (c[j] <= t) j]),
+         f = (t - c[i]) / max(_seg(p, i), 1e-9))
+        p[i] + f*(p[(i + 1) % len(p)] - p[i])];
+
+// Engraved V-line arch on a panel face. Panel front face at y = yf
+// (material at y > yf), arch centre at (0, zs), radius r, legs down to z0.
+module arch_groove(yf, zs, r, z0) {
+    prof = [[r - VG_W/2, 0.5], [r + VG_W/2, 0.5], [r + VG_W/2, 0], [r, -VG_D], [r - VG_W/2, 0]];
+    translate([0, yf, zs]) rotate([90, 0, 0]) rotate_extrude(angle = 180, $fn = 160)
+        polygon(prof);
+    for (s = [-1, 1]) translate([0, 0, z0]) linear_extrude(zs - z0 + 0.01)
+        polygon([[s*(r - VG_W/2), yf - 0.5], [s*(r + VG_W/2), yf - 0.5],
+                 [s*(r + VG_W/2), yf], [s*r, yf + VG_D], [s*(r - VG_W/2), yf]]);
+}
+
+// Arch-topped panel: width w, total height h, thickness t, front at yf.
+module arch_panel(w, h, t, yf) {
+    zs = h - w/2;
+    translate([0, yf, 0]) rotate([-90, 0, 0]) mirror([0, 1, 0])
+        linear_extrude(t) union() {
+            translate([-w/2, 0]) square([w, zs]);
+            translate([0, zs]) circle(d = w, $fn = 160);
+        }
+}
+
+// Engraved V-line around a CONVEX 2D outline at height z (a "cap stone"
+// line). Subtract it from the slab. Flanks are 36 deg from vertical.
+module band_groove(z) {
+    difference() {
+        translate([0, 0, z - VG_W/2]) linear_extrude(VG_W) offset(delta = 2) children();
+        hull() {
+            translate([0, 0, z - VG_W/2 - 0.01]) linear_extrude(0.01) children();
+            translate([0, 0, z]) linear_extrude(0.01) offset(delta = -VG_D) children();
+        }
+        hull() {
+            translate([0, 0, z]) linear_extrude(0.01) offset(delta = -VG_D) children();
+            translate([0, 0, z + VG_W/2]) linear_extrude(0.01) children();
+        }
+    }
+}

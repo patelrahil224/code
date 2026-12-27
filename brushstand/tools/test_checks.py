@@ -80,6 +80,21 @@ def main():
         ok &= hit
         print(f"{'ok  ' if hit else 'MISS'} {name:30s} -> {probs[0] if probs else 'no failure reported'}")
 
+    # accent part: sunk 1 mm into the body (overlap), lifted 1 mm (floating)
+    fl = COLL / "designs/03_flute/stand.scad"
+    fbody, _ = built(fl)
+    with tempfile.TemporaryDirectory() as td:
+        bz = Path(td, "bz.stl")
+        build.build_one(fl, build.defines("oralb", 1, "bezel"), bz)
+        bezel = trimesh.load(bz, force="mesh")
+    for name, dz in (("accent (sunk into body)", -1.0), ("accent (floating)", 1.0)):
+        probs = C.c_accent(fbody, bezel.copy().apply_translation([0, 0, dz]), "bezel")
+        ok &= bool(probs)
+        print(f"{'ok  ' if probs else 'MISS'} {name:30s} -> {probs[0] if probs else 'no failure reported'}")
+    probs = C.c_accent(fbody, bezel, "bezel")
+    ok &= not probs
+    print(f"{'ok  ' if not probs else 'BAD '} good sample flute-oralb-1 bezel passes {probs or ''}")
+
     for nm, (m, meta) in (("minimal-oralb-1", (good, gmeta)), ("organizer-oralb-1", (org, ometa))):
         probs = [p for c in C.CHECKS for p in c(m, meta["iface"], meta)]
         ok &= not probs

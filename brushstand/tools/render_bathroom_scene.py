@@ -214,6 +214,73 @@ def oak_material():
     return m
 
 
+def travertine_material():
+    """Honed travertine: warm beige, soft cross-cut banding, small pits."""
+    m = principled("travertine", "#D6C3A3", rough=0.5, coat=0.08)
+    n, l = nodes(m)
+    b = n["Principled BSDF"]
+    co = obj_coords(m)
+    noise = n.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 1.5
+    noise.inputs["Detail"].default_value = 6
+    l.new(co, noise.inputs["Vector"])
+    wave = n.new("ShaderNodeTexWave")
+    wave.bands_direction = "Y"
+    wave.inputs["Scale"].default_value = 2.2
+    wave.inputs["Distortion"].default_value = 2.5
+    wave.inputs["Detail"].default_value = 4
+    l.new(co, wave.inputs["Vector"])
+    ramp = n.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = srgb("#B59B76")
+    ramp.color_ramp.elements[1].color = srgb("#DCC9AB")
+    l.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+    pits = n.new("ShaderNodeTexVoronoi")
+    pits.inputs["Scale"].default_value = 45
+    l.new(co, pits.inputs["Vector"])
+    pr = n.new("ShaderNodeValToRGB")
+    pr.color_ramp.elements[0].color = srgb("#9C8667")
+    pr.color_ramp.elements[1].position = 0.025
+    pr.color_ramp.elements[1].color = (1, 1, 1, 1)
+    l.new(pits.outputs["Distance"], pr.inputs["Fac"])
+    mix = n.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    l.new(ramp.outputs["Color"], mix.inputs["A"])
+    l.new(pr.outputs["Color"], mix.inputs["B"])
+    l.new(mix.outputs["Result"], b.inputs["Base Color"])
+    bump = n.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.06
+    l.new(pr.outputs["Color"], bump.inputs["Height"])
+    l.new(bump.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def plaster_material():
+    """Limewash plaster: soft, cloudy, matte."""
+    m = principled("plaster", "#D9CCBB", rough=0.92)
+    n, l = nodes(m)
+    b = n["Principled BSDF"]
+    co = obj_coords(m)
+    noise = n.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 2.5
+    noise.inputs["Detail"].default_value = 10
+    noise.inputs["Roughness"].default_value = 0.65
+    l.new(co, noise.inputs["Vector"])
+    ramp = n.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[0].color = srgb("#CDBEAB")
+    ramp.color_ramp.elements[1].position = 0.75
+    ramp.color_ramp.elements[1].color = srgb("#E3D9CC")
+    l.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    l.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    bump = n.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.15
+    l.new(noise.outputs["Fac"], bump.inputs["Height"])
+    l.new(bump.outputs[0], b.inputs["Normal"])
+    return m
+
+
 def petg_material(color):
     """Satin PETG with 0.2 mm layer lines (bump along z)."""
     m = principled("petg", color, rough=0.38, coat=0.15)
@@ -250,6 +317,34 @@ def towel_material(color):
     l.new(bump.outputs[0], b.inputs["Normal"])
     return m
 
+def add_stone(m):
+    """Speckle like stone-fill filament: dark and light flecks, soft clouding.
+    Object coordinates are STL millimetres."""
+    nt, lk = m.node_tree.nodes, m.node_tree.links
+    b = nt["Principled BSDF"]
+    base = tuple(b.inputs["Base Color"].default_value)
+    co = nt.new("ShaderNodeTexCoord").outputs["Object"]
+    vor = nt.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 1.6
+    lk.new(co, vor.inputs["Vector"])
+    flecks = nt.new("ShaderNodeValToRGB")
+    flecks.color_ramp.elements[0].position = 0.0
+    flecks.color_ramp.elements[0].color = (0.32, 0.29, 0.26, 1)
+    flecks.color_ramp.elements[1].position = 0.07
+    flecks.color_ramp.elements[1].color = base
+    lk.new(vor.outputs["Distance"], flecks.inputs["Fac"])
+    cloud = nt.new("ShaderNodeTexNoise")
+    cloud.inputs["Scale"].default_value = 0.035
+    cloud.inputs["Detail"].default_value = 6
+    lk.new(co, cloud.inputs["Vector"])
+    mix = nt.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 0.12
+    lk.new(flecks.outputs["Color"], mix.inputs["A"])
+    lk.new(cloud.outputs["Color"], mix.inputs["B"])
+    lk.new(mix.outputs["Result"], b.inputs["Base Color"])
+
 
 FIN = {"matte": (0.55, 0.0), "satin": (0.35, 0.1), "gloss": (0.15, 0.5)}
 
@@ -264,11 +359,16 @@ for i, p in enumerate(S["parts"]):
     o.scale = (MM, MM, MM)
     if p.get("role") == "stand":
         mat = petg_material(p["color"])
+        if p.get("texture") == "stone":
+            add_stone(mat)
         smooth(o, 28)
         for v in o.data.vertices:
             w = v.co * MM
             lo = Vector(map(min, lo, w))
             hi = Vector(map(max, hi, w))
+    elif p["finish"] == "metal":   # silk-gold accent: satin metal
+        mat = principled(f"p{i}", p["color"], rough=0.24, metal=1.0)
+        smooth(o, 32)
     else:
         r, c = FIN.get(p["finish"], FIN["satin"])
         mat = principled(f"p{i}", p["color"], rough=r, coat=c)
@@ -276,16 +376,19 @@ for i, p in enumerate(S["parts"]):
     o.data.materials.clear()
     o.data.materials.append(mat)
 
-# counter: 30 mm oiled oak top with an eased front edge
-cube("counter", (2.4, 0.62, 0.03), (0, WALL_Y - 0.31, -0.015), oak_material(), bevel=0.003)
+LUXE = S.get("style") == "luxe"
+# counter: 30 mm oiled oak top (or honed travertine) with an eased front edge
+cube("counter", (2.4, 0.62, 0.03), (0, WALL_Y - 0.31, -0.015),
+     travertine_material() if LUXE else oak_material(), bevel=0.003)
 # tiled wall
-tiles = tile_material()
+tiles = plaster_material() if LUXE else tile_material()
 cube("wall", (2.4, 0.02, 1.6), (0, WALL_Y + 0.01, 0.8), tiles)
 # side wall far left (window reveal) so the light has a source edge
 cube("sidewall", (0.02, 1.2, 1.6), (-1.0, WALL_Y - 0.6, 0.8), principled("paint", "#E9E4DC", rough=0.8))
 
 # vessel basin with a wall-mounted chrome spout
-ceramic = principled("ceramic", "#F7F6F3", rough=0.06, coat=0.6)
+ceramic = (principled("stone", "#E6DCCB", rough=0.45, coat=0.1) if LUXE
+           else principled("ceramic", "#F7F6F3", rough=0.06, coat=0.6))
 bm = bmesh.new()
 bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=48, radius=1.0)
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > 0.02], context="VERTS")
@@ -301,7 +404,8 @@ sol.offset = 1
 basin.modifiers.new("sub", "SUBSURF").levels = 1
 basin.data.materials.append(ceramic)
 smooth(basin, 60)
-chrome = principled("chrome", "#E8E8E8", rough=0.06, metal=1.0)
+chrome = (principled("brass", "#C9A66B", rough=0.3, metal=1.0) if LUXE
+          else principled("chrome", "#E8E8E8", rough=0.06, metal=1.0))
 cyl("rosette", 0.03, 0.012, (0.42, WALL_Y - 0.006, 0.26), chrome, rot=(math.pi / 2, 0, 0), bevel=0.002)
 cyl("spout", 0.011, 0.19, (0.42, WALL_Y - 0.095, 0.26), chrome, rot=(math.pi / 2, 0, 0), bevel=0.002)
 cyl("spout_tip", 0.0115, 0.02, (0.42, WALL_Y - 0.19, 0.254), chrome, rot=(0, 0, 0), bevel=0.002)
@@ -309,13 +413,16 @@ cyl("lever_base", 0.022, 0.03, (0.42, WALL_Y - 0.015, 0.34), chrome, rot=(math.p
 cyl("lever", 0.006, 0.09, (0.42, WALL_Y - 0.03, 0.385), chrome, bevel=0.002)
 
 # stacked hand towels and an amber glass soap dispenser on the left
-cube("towel1", (0.20, 0.15, 0.040), (-0.36, -0.02, 0.020), towel_material("#8E9A86"), bevel=0.014)
-cube("towel2", (0.20, 0.15, 0.040), (-0.36, -0.022, 0.060), towel_material("#D9D2C5"), bevel=0.014)
-amber = principled("amber", (0.62, 0.30, 0.05, 1), rough=0.03, trans=1.0, ior=1.5)
+cube("towel1", (0.20, 0.15, 0.040), (-0.36, -0.02, 0.020),
+     towel_material("#B9AA92" if LUXE else "#8E9A86"), bevel=0.014)
+cube("towel2", (0.20, 0.15, 0.040), (-0.36, -0.022, 0.060),
+     towel_material("#E6DED1" if LUXE else "#D9D2C5"), bevel=0.014)
+amber = (principled("blackceramic", "#1E1D1B", rough=0.55) if LUXE
+         else principled("amber", (0.62, 0.30, 0.05, 1), rough=0.03, trans=1.0, ior=1.5))
 bottle = cyl("bottle", 0.034, 0.13, (-0.205, 0.03, 0.065), amber, verts=96, bevel=0.012)
 liquid = principled("soap", (0.85, 0.70, 0.45, 1), rough=0.05, trans=0.9, ior=1.4)
 cyl("soap", 0.029, 0.085, (-0.205, 0.03, 0.047), liquid, verts=64)
-black = principled("pump", "#1C1C1C", rough=0.35)
+black = chrome if LUXE else principled("pump", "#1C1C1C", rough=0.35)
 cyl("collar", 0.016, 0.02, (-0.205, 0.03, 0.14), black, bevel=0.003)
 cyl("stem", 0.006, 0.03, (-0.205, 0.03, 0.164), black)
 cube("head", (0.022, 0.05, 0.014), (-0.205, 0.016, 0.182), black, bevel=0.004)
@@ -377,7 +484,7 @@ sc.cycles.transmission_bounces = 8
 sc.cycles.sample_clamp_indirect = 6
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - Medium High Contrast"
-sc.view_settings.exposure = S.get("exposure", -0.35)
+sc.view_settings.exposure = S.get("exposure", -0.6 if S.get("style") == "luxe" else -0.35)
 sc.render.resolution_x, sc.render.resolution_y = S.get("res", [1600, 1200])
 sc.render.filepath = S["out"]
 sc.render.image_settings.file_format = "JPEG"

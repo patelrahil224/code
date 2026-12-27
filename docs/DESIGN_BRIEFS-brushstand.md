@@ -30,3 +30,40 @@ Two designs were requested, each in four variants. Four frames were drafted and 
 ## Shared by both
 
 The same library (`brushstand/lib/brushstand.scad`) provides the charger pocket, the cord channel, the spine and the sloped collar. So a correction to a charger measurement fixes all eight stands at once.
+
+---
+
+# Round 2: luxury designs (2026-12-27)
+
+The brief was "really aesthetic, luxurious and modern", with visual references
+([`REFERENCES-brushstand.md`](REFERENCES-brushstand.md)). Four frames were drafted and two kept.
+
+| Draft frame | Kept? | Why |
+|---|---|---|
+| The stand as a **column base** | ✔ 03 FLUTE | Fluting plus a gold line is the strongest luxury signal in the references, and it hides the charger |
+| The stand as a **small loggia** (arcade) | ✔ 04 ARCADE | Arches are the 2026 bathroom motif; niches give the organizer a reason to be tall |
+| The stand as a **jewellery tray** (shallow brass-rimmed dish) | ✘ | A flat dish can't hide the charger, and its luxury depends on real metal |
+| The stand as a **glass cloche** | ✘ | Needs transparent material; FDM can't deliver clear glass |
+
+What changed against round 1, everywhere:
+- **The charger disappears.** The stand rises to 2 mm below the charger's top (`flush_h`), so only the seat shows. Round 1 left the white plastic puck in full view, which was the cheapest-looking part.
+- **No collar.** Luxury pieces are calm. The brush stands on its charger as the maker intended.
+- **Details that read at arm's length:** flutes, an inlay, engraved lines, a floating foot. All of them print without supports.
+
+## 03 FLUTE: the stand as a column base
+
+- **Frame:** the stand as a column base. Each brush rises from a short fluted drum like a column from its base.
+- **Analogy:** a classical colonnade. The drum is the column base, the brush is the shaft, the stylobate is the temple platform, and the gold ring is the astragal (the moulding between the parts of a column).
+- **Rule:** Ionic fluting. Flutes are spaced evenly *by arc length* around the charger-shaped drum (pitch 7.5 mm, radius 2.9 mm, 1.9 mm deep), with flat lands between them so no edge is thinner than 1.2 mm.
+- **Discipline:** modern classicism (restraint, one material and one metal line). SCAMPER *eliminate*: no collar, no visible charger.
+- **Palette and materials:** matte charcoal body, silk gold inlay as a separate press-fit part.
+- **One-second read:** "a fluted stone drum with a gold ring, and the brush just standing in it."
+
+## 04 ARCADE: the stand as a small loggia
+
+- **Frame:** the stand as a small loggia. A low monolith holds everything; behind it, a screen of arches makes a niche for each brush and for the toothpaste.
+- **Analogy:** a Mediterranean courtyard. The block is the stone terrace, the arches are the loggia, the brushes and tube are figures in the niches, and the engraved arch line is the stone moulding.
+- **Rule:** arch geometry: tall arches behind the brushes (168 mm), a lower arch behind the toothpaste (126 mm), joined by a wall up to the middle arch's springing line. A V-line 10 mm below the top splits the block into base and cap stone.
+- **Discipline:** contemporary Mediterranean (soft clay colour, few lines). TRIZ *merging*: charger stations, bays and backdrop are one object.
+- **Palette and materials:** terracotta clay (or warm-white stone, or travertine), matte.
+- **One-second read:** "a little clay block with arches behind it, like niches for each brush."
