@@ -45,12 +45,12 @@ def ledge(below, above):
 def build():
     (HERE / "stl").mkdir(exist_ok=True)
     out = {}
-    for p in ("body", "screw", "plate", "gauge"):
+    for p in ("body", "height", "clamp", "plate", "gauge"):
         f = HERE / "stl" / f"{p}.stl"
         fastscad.render(SCAD, f, [f'PART="{p}"'])
         out[p] = trimesh.load(f)
     scene = trimesh.Scene()                      # 3MF: three separate objects
-    names = ["body", "screw 1", "screw 2"]
+    names = ["clamp body", "height screw", "clamp screw"]
     for n, part in zip(names, sorted(out["plate"].split(), key=lambda m: -m.extents[0])):
         scene.add_geometry(part, node_name=n, geom_name=n)
     scene.export(HERE / "stl" / "binvent.3mf")
@@ -77,13 +77,13 @@ def main():
               and max(t.extents) < BED, f"{t.extents.round(1)} {t.volume / 1000:.0f} cm3")
 
     body = man(m["body"]).rotate([90, 0, 0]).translate([0, W / 2, 0])
-    screw = man(m["screw"])
+    hs, cs = man(m["height"]), man(m["clamp"])
 
     def height(gap, a):
-        return screw.rotate([0, 0, a]).rotate([180, 0, 0]).translate([e["HX"], 0, gap])
+        return hs.rotate([0, 0, a]).rotate([180, 0, 0]).translate([e["HX"], 0, gap])
 
     def clamp(rim, a):
-        return screw.rotate([0, 0, a]).rotate([0, -90, 0]).translate([rim + L + HEAD, 0, e["CZ"]])
+        return cs.rotate([0, 0, a]).rotate([0, -90, 0]).translate([rim + L + HEAD, 0, e["CZ"]])
 
     def free(pose):
         """Best turn angle: smallest overlap with the body."""
@@ -120,17 +120,16 @@ def main():
     check("jaws fit in width and depth", v < 0.01, f"rims 4-{RIM_MAX:.0f} mm wide, lips 10-60 mm deep")
     v = max((bin_(r, 60).translate([0, 0, -d]) ^ body).volume() for r in widths for d in range(0, 90, 6))
     check("jaws slide on from above", v < 0.01, "clamp screw backed out")
-    tip_top = e["CZ"] + 8
+    tip_top = e["CZ"] + param("C_MAJ")
     check("outer jaw reaches past the comb depth", param("OUTER_L") > 33, f"{param('OUTER_L'):.0f} mm > 33 mm")
     check("clamp screw presses the wall below the comb depth", tip_top < -33, f"from {-tip_top:.0f} mm down")
 
     # Overhang as the nozzle sees it: how far each 0.2 mm layer sticks out over the last.
     lay = 0.2
-    zs = np.arange(0.1, m["screw"].extents[2] - 0.1, lay)
-    secs = [mf_section(screw, z) for z in zs]
-    step = max(ledge(a, b) for a, b in zip(secs, secs[1:]))
-    ang = np.degrees(np.arctan(step / lay))
-    check("screw prints without supports", ang <= 50, f"max overhang {ang:.0f} deg")
+    for n, scr in (("height", hs), ("clamp", cs)):
+        secs = [mf_section(scr, z) for z in np.arange(0.1, m[n].extents[2] - 0.1, lay)]
+        ang = np.degrees(np.arctan(max(ledge(a, b) for a, b in zip(secs, secs[1:])) / lay))
+        check(f"{n} screw prints without supports", ang <= 50, f"max overhang {ang:.0f} deg")
 
     # Rough strength: 100 N (10 kg) pressed on the lid, thin rim (worst lever).
     M = 100 * e["HX"]

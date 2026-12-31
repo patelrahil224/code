@@ -36,7 +36,7 @@ def shot(name, parts, **cam):
             js.append({"file": f"{td}/{i}.stl", "color": c, "finish": "satin"})
         out = HERE / "renders" / f"{name}.png"
         out.parent.mkdir(exist_ok=True)
-        sc = {"parts": js, "samples": 64, "out": str(out), "res": 1400, **cam}
+        sc = {"parts": js, "samples": 40, "out": str(out), "res": 1000, **cam}
         Path(td, "s.json").write_text(json.dumps(sc))
         r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(BLENDER), "--", f"{td}/s.json"],
                            capture_output=True, text=True)
@@ -49,8 +49,8 @@ def fitted(gap, rim):
     e, W, L, H = echoes(), param("W"), param("SCREW_L"), param("HEAD_H")
     body = trimesh.load(HERE / "stl/body.stl")
     body.apply_transform(T.translation_matrix([0, W / 2, 0]) @ T.rotation_matrix(T.np.pi / 2, [1, 0, 0]))
-    h = trimesh.load(HERE / "stl/screw.stl")
-    c = h.copy()
+    h = trimesh.load(HERE / "stl/height.stl")
+    c = trimesh.load(HERE / "stl/clamp.stl")
     h.apply_transform(T.translation_matrix([e["HX"], 0, gap]) @ T.rotation_matrix(T.np.pi, [1, 0, 0]))
     c.apply_transform(T.translation_matrix([rim + L + H, 0, e["CZ"]]) @ T.rotation_matrix(-T.np.pi / 2, [0, 1, 0]))
     return [(body, GREEN), (h, AMBER), (c, AMBER)]

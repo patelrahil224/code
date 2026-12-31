@@ -1,6 +1,6 @@
 // =====================================================================
 //  BINVENT: holds a wheelie-bin (Muelltonne) lid open for air.
-//  One clamp body + two IDENTICAL screws:
+//  One clamp body + two screws of the same length and pitch:
 //    clamp screw  (horizontal, inside the bin) grips the rim
 //    height screw (vertical) carries the lid; 1 turn = 5 mm
 //
@@ -11,7 +11,7 @@
 // =====================================================================
 $fn = 64;
 
-PART    = "assembly";  // "assembly" | "body" | "screw" | "plate" | "gauge"
+PART    = "assembly";  // "assembly" | "body" | "height" | "clamp" | "plate" | "gauge"
 RIM     = 25;          // preview only: rim width shown in the assembly
 GAP     = 40;          // preview only: rim top to lid
 
@@ -21,7 +21,7 @@ SCREW_L = 60;          // screw length under the head
 CLR     = 0.40;        // thread clearance per side; 0.5 if too tight
 
 // ---------- body ------------------------------------------------------
-W       = 28;          // body width along the rim (= print height)
+W       = 32;          // body width along the rim (= print height)
 BRIDGE  = 12;          // thickness above the rim
 OUTER_T = 7;           // outer leg
 OUTER_L = 42;          // outer leg length below the rim top
@@ -33,16 +33,17 @@ CHAMF   = 0.8;         // edge chamfer, also against elephant foot
 // ---------- screw: a circle twisted off-centre, flanks 43 deg ---------
 PITCH   = 5;
 ECC     = 0.75;        // half the thread depth
-CORE_R  = 7.25;        // major diameter = 2*(CORE_R + ECC) = 16
-HEAD_R  = 12;
 HEAD_H  = 8;
+C_MAJ   = 8;           // clamp screw: 16 mm thread, 24 mm head
+C_HEAD  = 12;
+H_MAJ   = 10;          // height screw: 20 mm thread, 32 mm head
+H_HEAD  = 16;
 
-MAJ_R   = CORE_R + ECC;
-HX      = RIM_MAX + INNER_T + MAJ_R + 1;       // height screw axis (x)
-CZ      = -(SCREW_L - BRIDGE) - HEAD_R - 1;    // clamp screw axis (z): the
+HX      = RIM_MAX + INNER_T + H_MAJ + 1;       // height screw axis (x)
+CZ      = -(SCREW_L - BRIDGE) - C_HEAD - 1;    // clamp screw axis (z): the
                                                // screws can never touch
-BLOCK_X = HX + MAJ_R + CLR + COVER;
-LEG_Z   = CZ - MAJ_R - 5;
+BLOCK_X = HX + H_MAJ + CLR + COVER;
+LEG_Z   = CZ - C_MAJ - 5;
 
 GAP_MIN = BRIDGE + HEAD_H;
 GAP_MAX = GAP_MIN + SCREW_L - 15;              // 3 turns stay engaged
@@ -53,29 +54,32 @@ echo(RIM_MIN = RIM_MIN);
 echo(HX = HX);
 echo(CZ = CZ);
 
-module thread(len, clr = 0)
+module thread(maj, len, clr = 0)
     linear_extrude(height = len, twist = -360 * len / PITCH,
                    slices = ceil(len / PITCH * 30))
-        translate([ECC, 0]) circle(r = CORE_R + clr, $fn = 72);
+        translate([ECC, 0]) circle(r = maj - ECC + clr, $fn = 72);
 
 module rcyl(r1, r2, h, z) translate([0, 0, z]) cylinder(r1 = r1, r2 = r2, h = h);
 
 // Printed as modelled: head on the bed, thread up.
-module screw() {
+module screw(maj, head) {
     difference() {
         union() {
-            rcyl(HEAD_R - 1.2, HEAD_R, 1.2, 0);
-            rcyl(HEAD_R, HEAD_R, HEAD_H - 1.8, 1.2);
-            rcyl(HEAD_R, HEAD_R - 0.6, 0.6, HEAD_H - 0.6);
+            rcyl(head - 1.2, head, 1.2, 0);
+            rcyl(head, head, HEAD_H - 1.8, 1.2);
+            rcyl(head, head - 0.6, 0.6, HEAD_H - 0.6);
         }
-        for (a = [0:45:359]) rotate(a) translate([HEAD_R + 1.6, 0, 1.2])
+        for (a = [0:360 / round(head * 0.7):359]) rotate(a) translate([head + 1.6, 0, 1.2])
             cylinder(r = 3, h = HEAD_H);
     }
     intersection() {
-        translate([0, 0, HEAD_H - 0.01]) thread(SCREW_L + 0.01);
-        rcyl(MAJ_R + SCREW_L - 2, 6, MAJ_R + SCREW_L - 8, HEAD_H + 8 - MAJ_R + 0);
+        translate([0, 0, HEAD_H - 0.01]) thread(maj, SCREW_L + 0.01);
+        rcyl(maj + SCREW_L - 1, maj - 2, SCREW_L + 1, HEAD_H - 1);   // 45 deg tip
     }
 }
+
+module height_screw() screw(H_MAJ, H_HEAD);
+module clamp_screw()  screw(C_MAJ, C_HEAD);
 
 module profile() {
     difference() {
@@ -107,10 +111,10 @@ module body_print() {
         }
         // height screw
         translate([HX, BRIDGE - BLOCK_H - 5, W / 2]) rotate([-90, 0, 0])
-            thread(BLOCK_H + 10, CLR);
+            thread(H_MAJ, BLOCK_H + 10, CLR);
         // clamp screw
         translate([RIM_MAX - 5, CZ, W / 2]) rotate([0, 90, 0])
-            thread(INNER_T + 10, CLR);
+            thread(C_MAJ, INNER_T + 10, CLR);
     }
 }
 
@@ -118,14 +122,14 @@ module body() translate([0, W / 2, 0]) rotate([90, 0, 0]) body_print();
 
 module assembly() {
     color("#2f6b4f") body();
-    color("#e8a33d") translate([HX, 0, GAP]) rotate([180, 0, 0]) screw();
-    color("#e8a33d") translate([RIM + SCREW_L + HEAD_H, 0, CZ]) rotate([0, -90, 0]) screw();
+    color("#e8a33d") translate([HX, 0, GAP]) rotate([180, 0, 0]) height_screw();
+    color("#e8a33d") translate([RIM + SCREW_L + HEAD_H, 0, CZ]) rotate([0, -90, 0]) clamp_screw();
 }
 
 module plate() {
     body_print();
-    translate([RIM_MAX / 2, -28, 0]) screw();
-    translate([RIM_MAX / 2, -57, 0]) screw();
+    translate([RIM_MAX / 2, -23, 0]) height_screw();
+    translate([RIM_MAX / 2, -58, 0]) clamp_screw();
 }
 
 // 3 mm slice of the body to try on the real bin before printing the clamp.
@@ -141,6 +145,7 @@ module gauge() linear_extrude(height = 3) difference() {
 
 if (PART == "assembly") assembly();
 if (PART == "body")     body_print();
-if (PART == "screw")    screw();
+if (PART == "height")   height_screw();
+if (PART == "clamp")    clamp_screw();
 if (PART == "plate")    plate();
 if (PART == "gauge")    gauge();

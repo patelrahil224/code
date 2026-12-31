@@ -2,7 +2,7 @@
 
 ![Clamped to a bin rim, holding the lid up](renders/on-the-bin.png)
 
-One small clamp and two identical screws. The lower screw grips the bin, the upper screw sets how far the lid stays open. No hardware, no supports.
+One small clamp and two screws. The lower, smaller screw grips the bin; the upper, bigger screw sets how far the lid stays open. No hardware, no supports.
 
 ## Check the fit first
 
@@ -14,7 +14,7 @@ Print `stl/gauge.stl`, a 3 mm slice of the clamp, and hang it on the middle of t
 
 ## Print
 
-Open `stl/binvent.3mf` in Bambu Studio (all three parts are already laid out), or load `stl/body.stl` once and `stl/screw.stl` twice, exactly as they lie.
+Open `stl/binvent.3mf` in Bambu Studio (all three parts are already laid out), or load `stl/body.stl`, `stl/height.stl` and `stl/clamp.stl`, exactly as they lie.
 
 | Setting | Value |
 |---|---|
