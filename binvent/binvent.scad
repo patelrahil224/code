@@ -11,18 +11,18 @@
 // =====================================================================
 $fn = 64;
 
-PART    = "assembly";  // "assembly" | "body" | "screw" | "plate"
+PART    = "assembly";  // "assembly" | "body" | "screw" | "plate" | "gauge"
 RIM     = 25;          // preview only: rim width shown in the assembly
 GAP     = 40;          // preview only: rim top to lid
 
 // ---------- change these if your bin needs it ------------------------
-RIM_MAX = 36;          // widest rim that fits the mouth
+RIM_MAX = 50;          // widest rim that fits the mouth
 SCREW_L = 60;          // screw length under the head
 CLR     = 0.40;        // thread clearance per side; 0.5 if too tight
 
 // ---------- body ------------------------------------------------------
 W       = 28;          // body width along the rim (= print height)
-BRIDGE  = 10;          // thickness above the rim
+BRIDGE  = 12;          // thickness above the rim
 OUTER_T = 7;           // outer leg
 OUTER_L = 42;          // outer leg length below the rim top
 INNER_T = 11;          // inner leg (holds the clamp screw)
@@ -46,8 +46,10 @@ LEG_Z   = CZ - MAJ_R - 5;
 
 GAP_MIN = BRIDGE + HEAD_H;
 GAP_MAX = GAP_MIN + SCREW_L - 15;              // 3 turns stay engaged
+RIM_MIN = max(0, RIM_MAX + INNER_T - SCREW_L); // clamp screw fully in
 echo(GAP_MIN = GAP_MIN);
 echo(GAP_MAX = GAP_MAX);
+echo(RIM_MIN = RIM_MIN);
 echo(HX = HX);
 echo(CZ = CZ);
 
@@ -126,7 +128,19 @@ module plate() {
     translate([RIM_MAX / 2, -57, 0]) screw();
 }
 
+// 3 mm slice of the body to try on the real bin before printing the clamp.
+// Notches every 10 mm: along the top = rim width, down the leg = lip depth.
+module gauge() linear_extrude(height = 3) difference() {
+    intersection() {
+        profile();
+        translate([-OUTER_T, LEG_Z]) square([OUTER_T + RIM_MAX + INNER_T, 200]);
+    }
+    for (x = [10:10:RIM_MAX - 5]) translate([x, 0]) rotate(45) square(2.4, center = true);
+    for (z = [10:10:OUTER_L - 5]) translate([0, -z]) rotate(45) square(2.4, center = true);
+}
+
 if (PART == "assembly") assembly();
 if (PART == "body")     body_print();
 if (PART == "screw")    screw();
 if (PART == "plate")    plate();
+if (PART == "gauge")    gauge();

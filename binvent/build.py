@@ -45,7 +45,7 @@ def ledge(below, above):
 def build():
     (HERE / "stl").mkdir(exist_ok=True)
     out = {}
-    for p in ("body", "screw", "plate"):
+    for p in ("body", "screw", "plate", "gauge"):
         f = HERE / "stl" / f"{p}.stl"
         fastscad.render(SCAD, f, [f'PART="{p}"'])
         out[p] = trimesh.load(f)
@@ -90,11 +90,11 @@ def main():
         return min(((body ^ pose(a)).volume(), a) for a in range(0, 360, 12))
 
     gaps = np.linspace(e["GAP_MIN"], e["GAP_MAX"], 5)
-    rims = np.linspace(0, RIM_MAX, 5)
+    rims = np.linspace(e["RIM_MIN"], RIM_MAX, 5)
     hv = [free(lambda a, g=g: height(g, a)) for g in gaps]
     cv = [free(lambda a, r=r: clamp(r, a)) for r in rims]
     check("height screw turns freely", max(v for v, _ in hv) < 0.01, f"gap {gaps[0]:.0f}-{gaps[-1]:.0f} mm")
-    check("clamp screw turns freely", max(v for v, _ in cv) < 0.01, f"rim 0-{RIM_MAX:.0f} mm")
+    check("clamp screw turns freely", max(v for v, _ in cv) < 0.01, f"rim {rims[0]:.0f}-{RIM_MAX:.0f} mm")
 
     # Pushed 1.5 mm without turning, the threads must bite (they carry the load).
     a = hv[-1][1]
@@ -107,14 +107,22 @@ def main():
     v = max((height(g, 0) ^ clamp(r, 0)).volume() for g in gaps for r in rims)
     check("the two screws never touch", v == 0)
 
-    # The bin: a flat rim r wide (edges broken by 1 mm) with a 4 mm wall below its inner edge.
-    def bin_(r):
+    # The bin: a rim r wide (edges broken by 1 mm) whose outer lip hangs down by
+    # `lip`, and a 4 mm wall below its inner edge. EN 840-1 checks the front
+    # receiver at 33 mm depth, so lips around and beyond that are tried.
+    def bin_(r, lip):
         w = max(r, 4)
-        return (mf.Manifold.cube([w, 200, 24]).translate([0, -100, -25])
+        return (mf.Manifold.cube([w, 200, lip - 1]).translate([0, -100, -lip])
                 + mf.Manifold.cube([w - 2, 200, 1]).translate([1, -100, -1])
                 + mf.Manifold.cube([4, 200, 190]).translate([w - 4, -100, -200]))
-    v = max((bin_(r) ^ (body + height(e["GAP_MIN"], 0) + clamp(r, 0))).volume() for r in (4, 10, 20, 30, RIM_MAX))
-    check("clamp touches the bin only by contact, rims 4-36 mm", v < 0.01, f"{v:.3f} mm3")
+    widths, lips = (4, 10, 20, 30, 36, 40, 45, RIM_MAX), (10, 25, 33, 40, 60)
+    v = max((bin_(r, d) ^ (body + height(e["GAP_MIN"], 0) + clamp(r, 0))).volume() for r in widths for d in lips)
+    check("jaws fit in width and depth", v < 0.01, f"rims 4-{RIM_MAX:.0f} mm wide, lips 10-60 mm deep")
+    v = max((bin_(r, 60).translate([0, 0, -d]) ^ body).volume() for r in widths for d in range(0, 90, 6))
+    check("jaws slide on from above", v < 0.01, "clamp screw backed out")
+    tip_top = e["CZ"] + 8
+    check("outer jaw reaches past the comb depth", param("OUTER_L") > 33, f"{param('OUTER_L'):.0f} mm > 33 mm")
+    check("clamp screw presses the wall below the comb depth", tip_top < -33, f"from {-tip_top:.0f} mm down")
 
     # Overhang as the nozzle sees it: how far each 0.2 mm layer sticks out over the last.
     lay = 0.2

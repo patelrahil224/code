@@ -2,7 +2,15 @@
 
 ![Clamped to a bin rim, holding the lid up](renders/on-the-bin.png)
 
-One small clamp and two identical screws. The lower screw grips the bin, the upper screw sets how far the lid stays open. No hardware, no supports, no measuring.
+One small clamp and two identical screws. The lower screw grips the bin, the upper screw sets how far the lid stays open. No hardware, no supports.
+
+## Check the fit first
+
+Print `stl/gauge.stl`, a 3 mm slice of the clamp, and hang it on the middle of the front rim. The short leg goes outside.
+
+- It must drop on fully, so the bridge sits on the rim.
+- Lower the lid gently. If its front lip lands on the gauge, the clamp still works, but you need a higher setting.
+- The notches are 10 mm apart: along the bridge they show the rim width, down the leg the lip depth.
 
 ## Print
 
@@ -29,10 +37,11 @@ Open `stl/binvent.3mf` in Bambu Studio (all three parts are already laid out), o
 
 | | |
 |---|---|
-| Rim width | up to 36 mm, any shape with room for the 42 mm outer leg |
-| Space above the rim, at the clamp | 18 to 63 mm |
+| Rim width (jaw opening) | 1 to 50 mm |
+| Rim lip depth | 10 to 60 mm checked. The outer jaw reaches 42 mm down, the clamp screw presses on the smooth wall 53 to 69 mm down |
+| Space above the rim, at the clamp | 20 to 65 mm |
 
-No published rim width was found for household bins, so the 36 mm is a generous assumption. If your rim is wider, change `RIM_MAX` in `binvent.scad` (and `SCREW_L` by the same amount).
+**Where the numbers come from.** The bin standard EN 840-1 checks the hollow in the front rim, where the truck's comb grips, at 33 mm depth. The width of that hollow could not be read (only search excerpts of the standard were available), so the 50 mm opening is a generous margin, not a confirmed maximum. That is why the gauge exists. If your rim is wider, raise `RIM_MAX` in `binvent.scad` (and `SCREW_L` by the same amount).
 
 The lid's own lip hangs down outside the rim. At low settings that lip can rest on the clamp instead of the screw; just turn the screw higher until you see a gap.
 
@@ -40,7 +49,7 @@ The lid's own lip hangs down outside the rim. At low settings that lip can rest 
 
 ## Status
 
-**Not test-printed yet.** The software checks cover thread fit, collisions, rims from 4 to 36 mm, overhangs and rough strength (10 kg pressed on the lid). If the screws are too tight, raise `CLR` from 0.40 to 0.50.
+**Not test-printed yet.** The software checks cover thread fit, collisions, rims 4 to 50 mm wide with lips 10 to 60 mm deep, overhangs and rough strength (10 kg pressed on the lid). If the screws are too tight, raise `CLR` from 0.40 to 0.50.
 
 `python3 build.py` rebuilds and checks everything, `python3 render.py` redraws the pictures.
 

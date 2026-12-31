@@ -58,17 +58,17 @@ def fitted(gap, rim):
 
 def bin_rim(rim, wall=4, y0=-14, y1=90):
     """Hollow flanged rim: flat top, turned-down lip, wall below."""
-    return [(union(box([0, y0, -4], [rim, y1, 0]), box([0, y0, -25], [4, y1, 0]),
+    return [(union(box([0, y0, -4], [rim, y1, 0]), box([0, y0, -36], [4, y1, 0]),
                    box([rim - wall, y0, -105], [rim, y1, 0])), GREY)]
 
 
 SHOTS = {
-    "on-the-bin": lambda: (fitted(48, 28) + bin_rim(28) + [
-        (union(box([-12, -14, 48], [120, 90, 52]), box([-12, -14, 18], [-8, 90, 52])), LID)],
+    "on-the-bin": lambda: (fitted(50, 38) + bin_rim(38) + [
+        (union(box([-12, -14, 50], [130, 90, 54]), box([-12, -14, 20], [-8, 90, 54])), LID)],
         dict(az=-25, el=14, dist_k=2.4)),
     "low-and-high": lambda: ([(m.copy().apply_translation([dx, 0, 0]), c)
-                              for g, dx in ((echoes()["GAP_MIN"], 0), (echoes()["GAP_MAX"], 130))
-                              for m, c in fitted(g, 28) + bin_rim(28, y1=14)], dict(az=0, el=12, dist_k=2.3)),
+                              for g, dx in ((echoes()["GAP_MIN"], 0), (echoes()["GAP_MAX"], 150))
+                              for m, c in fitted(g, 38) + bin_rim(38, y1=14)], dict(az=0, el=12, dist_k=2.3)),
 }
 
 if __name__ == "__main__":
