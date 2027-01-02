@@ -4,7 +4,7 @@
 
 6 mm plywood clipped between the posts.
 
-**Size** 560 × 391 × 920 mm (W × D × H) · **filament** about 1820 g · function `cabinet()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 560 × 391 × 920 mm (W × D × H) · **filament** about 1690 g · function `cabinet()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

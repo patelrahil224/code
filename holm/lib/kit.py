@@ -28,7 +28,7 @@ def skin(field, lo, hi, h=0.5):
     d = np.broadcast_to(field(X, Y, Z), [len(a) for a in ax]).astype(np.float32)
     d = d + np.float32(1e-4)          # keep the surface off the grid nodes
     v, f, _, _ = marching_cubes(d, 0.0, spacing=(h, h, h))
-    return solid(v + org, f).simplify(0.01)
+    return solid(v + org, f).simplify(0.02)
 
 
 def solid(v, f):
@@ -81,7 +81,7 @@ def soft_extrude(poly, half, edge=1.6, h=0.5, chamfer=False):
         d = np.hypot(np.maximum(q0, 0), np.maximum(q1, 0)) + np.minimum(np.maximum(q0, q1), 0) - edge
     d = np.broadcast_to(d, [len(a) for a in ax]).astype(np.float32) + np.float32(1e-4)
     v, f, _, _ = marching_cubes(d, 0.0, spacing=(h, h, h))
-    return solid(v + org, f).simplify(0.01)
+    return solid(v + org, f).simplify(0.02)
 
 
 # ---------------------------------------------------------------- exact solids
@@ -117,7 +117,7 @@ def hull(*clouds):
 def prism(poly, x0, x1):
     """Exact extrusion of a (y, z) profile along x."""
     polys = [np.asarray(poly.exterior.coords)[:-1]] + [np.asarray(i.coords)[:-1] for i in poly.interiors]
-    cs = mf.CrossSection.even_odd(polys) if hasattr(mf.CrossSection, "even_odd") else mf.CrossSection(polys, mf.FillRule.EvenOdd)
+    cs = mf.CrossSection.even_odd(polys)
     m = mf.Manifold.extrude(cs, x1 - x0)
     return place(m, np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]]), (x0, 0, 0))
 

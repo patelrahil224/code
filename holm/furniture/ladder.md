@@ -4,7 +4,7 @@
 
 Leans on the wall; TPU caps do not slip.
 
-**Size** 518 × 357 × 1672 mm (W × D × H) · **filament** about 1210 g · function `ladder()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 518 × 357 × 1672 mm (W × D × H) · **filament** about 1060 g · function `ladder()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

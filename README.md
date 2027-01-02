@@ -30,6 +30,7 @@ print-ready STL and multi-part 3MF files.
 
 ## Also in this repository
 
+- **[HOLM](holm/README.md)**: a modular furniture system. 41 printed joints and fittings turn Ø 28 mm round rods and ordinary boards into shelves, tables, racks, drawers, cabinets and lamps; one printed wedge locks three rods.
 - **[BRUSHSTAND](brushstand/README.md)**: charging stands for electric toothbrushes (Oral-B 3757 and Philips Sonicare HX6100 chargers), in ten designs, from calm (MINIMAL) to sculptural (TORSION, NAUTILUS, VEIL, ORGAN, SOLITAIRE, DISSOLVE), for one or two brushes.
 
 ## How the designs were made

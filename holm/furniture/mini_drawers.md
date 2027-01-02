@@ -4,7 +4,7 @@
 
 One-piece printed drawers.
 
-**Size** 350 × 400 × 421 mm (W × D × H) · **filament** about 2460 g · function `mini_drawers()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 350 × 400 × 421 mm (W × D × H) · **filament** about 2190 g · function `mini_drawers()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

@@ -4,7 +4,7 @@
 
 Eight wall screws.
 
-**Size** 800 × 265 × 913 mm (W × D × H) · **filament** about 1190 g · function `wall_shelf()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 800 × 265 × 913 mm (W × D × H) · **filament** about 1050 g · function `wall_shelf()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

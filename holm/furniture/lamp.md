@@ -4,7 +4,7 @@
 
 Any angle in 15 degree steps.
 
-**Size** 764 × 340 × 1722 mm (W × D × H) · **filament** about 420 g · function `lamp_stand()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 754 × 400 × 1722 mm (W × D × H) · **filament** about 340 g · function `lamp_stand()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 
@@ -17,7 +17,7 @@ Cutting plan for 2 m rods (3 mm saw kerf): **1:** 1467; **2:** 820.
 
 | Board | Size (mm) | Pieces |
 |---|---|---|
-| base | 340 × 340 × 27 | 1 |
+| base | 400 × 400 × 27 | 1 |
 
 ## Print
 

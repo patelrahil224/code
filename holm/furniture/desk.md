@@ -4,7 +4,7 @@
 
 Posts touch the table top; saddles only hold it down.
 
-**Size** 1200 × 600 × 740 mm (W × D × H) · **filament** about 1150 g · function `desk()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 1200 × 600 × 740 mm (W × D × H) · **filament** about 1050 g · function `desk()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

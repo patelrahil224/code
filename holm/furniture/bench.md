@@ -4,17 +4,17 @@
 
 27 mm seat; load-test before sitting.
 
-**Size** 1000 × 303 × 450 mm (W × D × H) · **filament** about 1290 g · function `bench()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 1000 × 303 × 450 mm (W × D × H) · **filament** about 1190 g · function `bench()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 
 | Round rod Ø 28 mm | Pieces |
 |---|---|
-| 856 mm | 5 |
+| 926 mm | 5 |
 | 392 mm | 4 |
 | 296 mm | 4 |
 
-Cutting plan for 2 m rods (3 mm saw kerf): **1:** 856 + 856; **2:** 856 + 856; **3:** 856 + 392 + 392 + 296; **4:** 392 + 392 + 296 + 296 + 296.
+Cutting plan for 2 m rods (3 mm saw kerf): **1:** 926 + 926; **2:** 926 + 926; **3:** 926 + 392 + 392; **4:** 392 + 392 + 296 + 296 + 296 + 296.
 
 | Board | Size (mm) | Pieces |
 |---|---|---|

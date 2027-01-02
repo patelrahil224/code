@@ -25,8 +25,6 @@ class Part:
     body: mf.Manifold
     up: tuple = (0, 0, 1)
     accent: bool = False                 # printed in the key colour
-    note: str = ""
-    flip: bool = False
     extra: dict = field(default_factory=dict)
 
     def printable(self):
@@ -76,6 +74,7 @@ AXES = {  # rod axis: point on it (base hand "R")
     "z": (np.array([A, -A, 0]), np.array([0, 0, 1.0])),
 }
 KNOT_FILLET = 15.0       # blend between the three sleeves: this is where the strength is
+LINK_FEET = 26.0        # a LINK has only two sleeves to stand on, so its feet are larger
 KNOT_FEET = 30.0        # print face: three flats this far from the centre, on the tip side of the KEY
 KEY_FRAME = k.frame(DIAG, AXES["z"][0])     # key +x face looks at the z rod
 
@@ -96,7 +95,7 @@ def _knot(rods):
                 ds.append(k.sleeve(r2, t - 4.5, 10.5, R_OUT - 2.3, R_OUT - 4.5, 4.0))     # short on the bed side
         d = k.smin(k.smin(ds[0], ds[1], KNOT_FILLET), ds[2], KNOT_FILLET)
         s = (x + y + z) / S3      # three small feet: a stable stance on the bed
-        return k.smax(k.smax(d, -s - KNOT_FEET, 0.6), s - 34.0, 1.0)
+        return k.smax(k.smax(d, -s - (KNOT_FEET if len(rods) == 3 else LINK_FEET), 0.6), s - 34.0, 1.0)
 
     m = k.skin(f, (-37,) * 3, (37,) * 3, 0.5)
     up = DIAG
@@ -107,7 +106,7 @@ def _knot(rods):
         e = up - a * (up @ a)
         e /= np.linalg.norm(e)
         m -= k.cyl(BORE / 2 - 0.35, p + e * 0.85 - a * 60, p + e * 0.85 + a * 60)
-    r = KEY_R + 0.06 * 24 + KEY_CLR       # room for the KEY from either end
+    r = KEY_R + KEY_TAPER * 31 + KEY_CLR       # room for the KEY from either end
     sec = key_section(r)
     chan = k.hull(np.c_[sec, np.full(len(sec), -60)], np.c_[sec, np.full(len(sec), 60)])
     chan = k.place(chan, KEY_FRAME)
@@ -291,13 +290,13 @@ def splice():
 
 
 # ---------------------------------------------------------------- LEG
-LEG_TILT = 8.0
+LEG_TILT = 12.0
 LEG_DEPTH = 8.0      # rod end below the board
 
 
 @functools.lru_cache(None)
 def leg():
-    """Screws under a board and holds one leg, splayed 8 degrees (foot to -y)."""
+    """Screws under a board and holds one leg, splayed 12 degrees (foot to -y)."""
     t = np.radians(LEG_TILT)
     d = np.array([-np.sin(t), -np.cos(t)])              # (y, z) down the leg
     u = np.array([np.cos(t), -np.sin(t)])               # towards the KEY
@@ -315,6 +314,34 @@ def leg():
         for x in (-11, 11):
             m -= screw((x, y, -6.2), (0, 0, 1), 20)
     return Part("LEG", m, up=(1, 0, 0), extra={"seat": [(tuple(o), tuple(u))], "dir": d})
+
+
+CROWN_TILT = float(np.degrees(np.arccos(1 / S3)))     # rods of a KNOT stood on its diagonal
+CROWN_L0 = 26.0
+
+
+@functools.lru_cache(None)
+def crown():
+    """Screws a table top onto a rod that leans at 54.7 degrees: with a KNOT stood
+    on its diagonal, three of them make a table. Board at z = 0, the rod runs
+    down towards -y. No KEY: the KNOT already holds the rod."""
+    t = np.radians(CROWN_TILT)
+    d, n = np.array([-np.sin(t), -np.cos(t)]), np.array([np.cos(t), -np.sin(t)])
+    L1, R = CROWN_L0 + 32, BORE / 2 + 4.2
+
+    def q(a, b):
+        return tuple(a * n + b * d)
+    body = Polygon([q(-R, 0), q(-R, L1), q(R, L1), q(R, 4), (26, 0)])
+    prof = k.soft(unary_union([body, rect(-52, -4, 48, 4), rect(0, -7, 48, 4)]), 2.5, 8.0).intersection(rect(-90, -90, 90, 0))
+    b = prof.bounds
+    m = dual(prof, _plan(b[0], b[2], 5), 1.2)
+    p0, p1 = (0, *(d * CROWN_L0)), (0, *(d * 120))
+    rib = k.place(_ribs(BORE / 2, 0, 31), k.frame(np.subtract(p1, p0)), p0)
+    m -= bore(p0, p1) - rib
+    for x in (-11, 11):
+        m -= screw((x, 37, -6.2), (0, 0, 1), 20)
+    m = max(m.decompose(), key=lambda g: g.volume())
+    return Part("CROWN", m, up=(1, 0, 0), extra={"dir": d})
 
 
 # ================================================================== snap parts
@@ -379,7 +406,7 @@ def cup():
     """Cup on a post along z (pens, a 60 mm plant pot, cutlery); front +y."""
     R, H, w = 34.0, 62.0, 2.4
     yc = CLIP_R + CLIP_T - 0.6 + R
-    clip = rotate(clip_poly(-90, 240), 0, origin=(0, 0))
+    clip = clip_poly(-90, 240)
     outer = k.soft(unary_union([clip, Point(0, yc).buffer(R, quad_segs=48)]), 0.9, 6.0).difference(Point(0, 0).buffer(CLIP_R, quad_segs=48))
     # soft_extrude runs along x with a (y, z) profile: turn it upright
     m = k.soft_extrude(outer, H / 2, edge=1.0, h=0.5, chamfer=True)
@@ -586,7 +613,6 @@ def _gear():
 def swivel():
     """Half of an any-angle joint (15 degree steps). Two halves + one M8 x 90
     bolt with a wing nut. Mating face at x = HALF_W."""
-    K = 0.0
     prof = unary_union([rect(-R_OUT, -26, R_OUT, 26), Point(GEAR_Y, 0).buffer(20, quad_segs=32),
                         Polygon([(0, -26), (20, -26), (NOSE + 5, -9), (NOSE + 5, 9), (20, 26), (0, 26)]), rect(GEAR_Y, -18, 0, 18)])
     b = k.soft(prof, 3.0, 8.0)
@@ -594,12 +620,12 @@ def swivel():
     m = m.trim_by_plane([-1, 0, 0], -HALF_W + GEAR_H / 2)
     m += _gear().translate([HALF_W - GEAR_H / 2, GEAR_Y, 0])
     m -= bore((0, 0, -60), (0, 0, 60), crown=(1, 0, 0)).trim_by_plane([-1, 0, 0], -(HALF_W - GEAR_H / 2 - 2.0))
-    m -= _seat_cut((0, K), (1, 0))
+    m -= _seat_cut((0, 0), (1, 0))
     m -= k.cyl(4.3, (-40, GEAR_Y, 0), (40, GEAR_Y, 0), seg=48)
     hexa = k.cyl(7.7, (-HALF_W - 1, GEAR_Y, 0), (-HALF_W + 7, GEAR_Y, 0), seg=6)       # captive M8 head or nut
     m -= hexa
     m = max(m.decompose(), key=lambda q: q.volume())
-    return Part("SWIVEL", m, up=(1, 0, 0), extra={"seat": [((0, K), (1, 0))], "pivot": (GEAR_Y, 0)})
+    return Part("SWIVEL", m, up=(1, 0, 0), extra={"seat": [((0, 0), (1, 0))]})
 
 
 @functools.lru_cache(None)
@@ -609,7 +635,6 @@ def saw_guide():
     m = dual(k.soft(prof, 4, 6), _plan(-R_OUT, NOSE + 5), 1.4)
     m -= bore((0, 0, -80), (0, 0, 80)) + _seat_cut((0, -14), (1, 0))
     m -= k.box((-15.2, -60, 36), (60, 60, 37.6))
-    m -= k.box((-15.2, -60, 36.8), (60, 60, 36.81))
     return Part("SAW-GUIDE", m, up=(1, 0, 0), extra={"seat": [((0, -14), (1, 0))]})
 
 
@@ -687,13 +712,14 @@ def bookend():
 
 
 # ================================================================== panels and doors
-def _panel(name, clip, half, floor):
+def _panel(clip):
+    """Clip plus a 6 mm slot: returns outline, slot and where the panel edge sits."""
     s = PLY + 0.25
     y0 = CLIP_R + CLIP_T - 0.8
     prof = unary_union([clip, rect(y0, -s / 2 - 2.6, y0 + 17, s / 2 + 2.6), rect(CLIP_R + 1, -7.5, y0 + 2, 7.5)])
     prof = k.soft(prof, 0.9, 5.0)
     slot = rect(y0 + 3.4, -s / 2, y0 + 40, s / 2)
-    bumps = [Point(y0 + 13, s / 2 + 0.55).buffer(0.9), Point(y0 + 13, -s / 2 - 0.55).buffer(0.9)]
+    bumps = [Point(y0 + 13, q * (s / 2 + 0.55)).buffer(0.9) for q in (1, -1)]
     prof = prof.union(Point(y0 + 15, s / 2 + 1.3).buffer(1.3)).union(Point(y0 + 15, -s / 2 - 1.3).buffer(1.3))
     return prof, slot.difference(unary_union(bumps)), y0 + 3.4
 
@@ -701,7 +727,7 @@ def _panel(name, clip, half, floor):
 @functools.lru_cache(None)
 def panel():
     """Holds the edge of a 6 mm panel beside a rod (along x); panel towards +y."""
-    prof, slot, y = _panel("PANEL", clip_poly(180), 12, 0)
+    prof, slot, y = _panel(clip_poly(180))
     hole = Point(0, 0).buffer(CLIP_R, quad_segs=48)
     m = snap(prof.difference(slot).difference(hole), 12.0)
     return Part("PANEL", m, up=(1, 0, 0), extra={"edge": y})
@@ -713,7 +739,7 @@ def hinge():
     r = BORE / 2 + 0.15
     c = clip_poly(180, 236, 4.0)
     c = c.buffer(r - CLIP_R).difference(Point(0, 0).buffer(r, quad_segs=48))
-    prof, slot, y = _panel("HINGE", c, 20, 3)
+    prof, slot, y = _panel(c)
     hole = Point(0, 0).buffer(r, quad_segs=48)
     prof = prof.difference(hole)
     m = k.soft_extrude(prof, 20.0, edge=1.0, h=0.45, chamfer=True)
@@ -746,7 +772,6 @@ def twin():
     prof = k.soft(unary_union([a, b, rect(-7, -9, 7, 9)]), 0.9, 6.0)
     for s in (-1, 1):
         prof = prof.difference(Point(s * c, 0).buffer(CLIP_R, quad_segs=48))
-    prof = rotate(prof, 0)
     return Part("TWIN", snap(prof, 12.0), up=(1, 0, 0), extra={"c": c})
 
 
@@ -866,6 +891,6 @@ def fit_test():
 
 def catalogue():
     return [key_long(), key_short(), knot("R"), knot("L"), link("R"), link("L"), perch(), perch_xl(),
-            anchor(), splice(), leg(), saddle(), runner(), hook(), cup(), foot(), pad(), cap(), corner(), pull(), bin_(),
+            anchor(), splice(), leg(), crown(), saddle(), runner(), hook(), cup(), foot(), pad(), cap(), corner(), pull(), bin_(),
             tee(), elbow(), brace(), flange(), swivel(), box_l(), box_t(), bookend(), panel(), hinge(), latch(), collar(),
             twin(), cord(), tray(), lamp(), castor(), saw_guide(), fit_test()]

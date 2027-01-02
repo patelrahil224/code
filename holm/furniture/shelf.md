@@ -4,17 +4,17 @@
 
 Anchored to the wall with two screws.
 
-**Size** 1024 × 407 × 1650 mm (W × D × H) · **filament** about 2060 g · function `shelf()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 1022 × 407 × 1650 mm (W × D × H) · **filament** about 1850 g · function `shelf()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 
 | Round rod Ø 28 mm | Pieces |
 |---|---|
 | 1612 mm | 4 |
-| 1000 mm | 4 |
+| 998 mm | 4 |
 | 377 mm | 4 |
 
-Cutting plan for 2 m rods (3 mm saw kerf): **1:** 1612 + 377; **2:** 1612 + 377; **3:** 1612 + 377; **4:** 1612 + 377; **5:** 1000; **6:** 1000; **7:** 1000; **8:** 1000.
+Cutting plan for 2 m rods (3 mm saw kerf): **1:** 1612 + 377; **2:** 1612 + 377; **3:** 1612 + 377; **4:** 1612 + 377; **5:** 998 + 998; **6:** 998 + 998.
 
 | Board | Size (mm) | Pieces |
 |---|---|---|

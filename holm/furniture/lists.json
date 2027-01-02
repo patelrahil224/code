@@ -3,13 +3,13 @@
   "title": "Shelf",
   "note": "anchored to the wall with two screws",
   "size": [
-   1024,
+   1022,
    407,
    1650
   ],
   "rods": {
    "1612": 4,
-   "1000": 4,
+   "998": 4,
    "377": 4
   },
   "boards": [
@@ -36,7 +36,7 @@
    "PAD": 4,
    "ANCHOR": 2
   },
-  "grams": 2056,
+  "grams": 1855,
   "screws": 8,
   "hardware": {},
   "bars_2m": [
@@ -57,16 +57,12 @@
     377
    ],
    [
-    1000
+    998,
+    998
    ],
    [
-    1000
-   ],
-   [
-    1000
-   ],
-   [
-    1000
+    998,
+    998
    ]
   ]
  },
@@ -107,7 +103,7 @@
    "LINK-L": 1,
    "LINK-R": 1
   },
-  "grams": 1148,
+  "grams": 1051,
   "screws": 6,
   "hardware": {},
   "bars_2m": [
@@ -138,12 +134,12 @@
   "title": "Coffee table",
   "note": "one joint carries everything; light duty",
   "size": [
+   622,
    600,
-   600,
-   403
+   431
   ],
   "rods": {
-   "620": 3
+   "650": 3
   },
   "boards": [
    {
@@ -151,25 +147,26 @@
     "size": [
      600.0,
      600.0,
-     18.0
+     27.0
     ],
     "shape": "round",
     "n": 1
    }
   ],
   "prints": {
-   "CAP": 6,
+   "CAP": 3,
+   "CROWN": 3,
    "KEY": 1,
    "KNOT-R": 1
   },
-  "grams": 151,
-  "screws": 0,
+  "grams": 267,
+  "screws": 6,
   "hardware": {},
   "bars_2m": [
    [
-    620,
-    620,
-    620
+    650,
+    650,
+    650
    ]
   ]
  },
@@ -182,7 +179,7 @@
    480
   ],
   "rods": {
-   "449": 3
+   "454": 4
   },
   "boards": [
    {
@@ -197,18 +194,19 @@
    }
   ],
   "prints": {
-   "CAP": 3,
-   "KEY-S": 3,
-   "LEG": 3
+   "CAP": 4,
+   "KEY-S": 4,
+   "LEG": 4
   },
-  "grams": 303,
-  "screws": 12,
+  "grams": 360,
+  "screws": 16,
   "hardware": {},
   "bars_2m": [
    [
-    449,
-    449,
-    449
+    454,
+    454,
+    454,
+    454
    ]
   ]
  },
@@ -221,7 +219,7 @@
    450
   ],
   "rods": {
-   "856": 5,
+   "926": 5,
    "392": 4,
    "296": 4
   },
@@ -247,27 +245,27 @@
    "LINK-L": 1,
    "LINK-R": 1
   },
-  "grams": 1292,
+  "grams": 1187,
   "screws": 4,
   "hardware": {},
   "bars_2m": [
    [
-    856,
-    856
+    926,
+    926
    ],
    [
-    856,
-    856
+    926,
+    926
    ],
    [
-    856,
+    926,
     392,
-    392,
-    296
+    392
    ],
    [
     392,
     392,
+    296,
     296,
     296,
     296
@@ -278,13 +276,13 @@
   "title": "Coat rack",
   "note": "",
   "size": [
-   1007,
+   1005,
    484,
    1623
   ],
   "rods": {
    "1558": 2,
-   "1000": 2,
+   "998": 2,
    "480": 2,
    "208": 2,
    "122": 4
@@ -293,7 +291,7 @@
    {
     "name": "shoe board",
     "size": [
-     923.0,
+     921.0,
      300.0,
      18.0
     ],
@@ -313,7 +311,7 @@
    "LINK-L": 2,
    "LINK-R": 2
   },
-  "grams": 1104,
+  "grams": 1004,
   "screws": 4,
   "hardware": {},
   "bars_2m": [
@@ -329,12 +327,12 @@
     122
    ],
    [
-    1000,
-    480,
-    480
+    998,
+    998
    ],
    [
-    1000,
+    480,
+    480,
     122
    ]
   ]
@@ -407,7 +405,7 @@
    "PAD": 4,
    "PULL": 3
   },
-  "grams": 3098,
+  "grams": 2918,
   "screws": 16,
   "hardware": {},
   "bars_2m": [
@@ -466,7 +464,7 @@
    "ANCHOR": 4,
    "CAP": 4
   },
-  "grams": 1188,
+  "grams": 1053,
   "screws": 6,
   "hardware": {
    "wall screw 5 x 60 + plug": 8
@@ -519,7 +517,7 @@
    "LINK-L": 1,
    "LINK-R": 1
   },
-  "grams": 1852,
+  "grams": 1695,
   "screws": 8,
   "hardware": {
    "castor, 11 mm grip-ring stem": 4
@@ -640,7 +638,7 @@
    "LATCH": 1,
    "PULL": 1
   },
-  "grams": 1824,
+  "grams": 1689,
   "screws": 12,
   "hardware": {},
   "bars_2m": [
@@ -717,7 +715,7 @@
    "BOX-L": 8,
    "BOX-T": 4
   },
-  "grams": 416,
+  "grams": 359,
   "screws": 28,
   "hardware": {},
   "bars_2m": [
@@ -733,8 +731,8 @@
   "title": "Boom lamp with tray",
   "note": "any angle in 15 degree steps",
   "size": [
-   764,
-   340,
+   754,
+   400,
    1722
   ],
   "rods": {
@@ -745,8 +743,8 @@
    {
     "name": "base",
     "size": [
-     340.0,
-     340.0,
+     400.0,
+     400.0,
      27.0
     ],
     "shape": "",
@@ -761,7 +759,7 @@
    "FLANGE": 1,
    "TRAY": 1
   },
-  "grams": 418,
+  "grams": 337,
   "screws": 2,
   "hardware": {
    "M8 x 80 bolt + wing nut + 2 washers": 1,
@@ -795,7 +793,7 @@
    "CAP": 2,
    "ELBOW": 2
   },
-  "grams": 1214,
+  "grams": 1065,
   "screws": 0,
   "hardware": {},
   "bars_2m": [
@@ -849,7 +847,7 @@
    "KNOT-L": 2,
    "KNOT-R": 2
   },
-  "grams": 2464,
+  "grams": 2194,
   "screws": 4,
   "hardware": {},
   "bars_2m": [

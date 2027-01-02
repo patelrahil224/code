@@ -4,15 +4,15 @@
 
 Four screws per leg, no frame.
 
-**Size** 420 × 420 × 480 mm (W × D × H) · **filament** about 300 g · function `side_table()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 420 × 420 × 480 mm (W × D × H) · **filament** about 360 g · function `side_table()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 
 | Round rod Ø 28 mm | Pieces |
 |---|---|
-| 449 mm | 3 |
+| 454 mm | 4 |
 
-Cutting plan for 2 m rods (3 mm saw kerf): **1:** 449 + 449 + 449.
+Cutting plan for 2 m rods (3 mm saw kerf): **1:** 454 + 454 + 454 + 454.
 
 | Board | Size (mm) | Pieces |
 |---|---|---|
@@ -22,10 +22,10 @@ Cutting plan for 2 m rods (3 mm saw kerf): **1:** 449 + 449 + 449.
 
 | Part | Pieces |
 |---|---|
-| [CAP](../stl/cap.stl) | 3 |
-| [KEY-S](../stl/key-s.stl) | 3 |
-| [LEG](../stl/leg.stl) | 3 |
+| [CAP](../stl/cap.stl) | 4 |
+| [KEY-S](../stl/key-s.stl) | 4 |
+| [LEG](../stl/leg.stl) | 4 |
 
 ## Fasteners
 
-- 12 × wood screw 4 × 16 mm countersunk
+- 16 × wood screw 4 × 16 mm countersunk

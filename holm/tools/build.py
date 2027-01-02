@@ -41,7 +41,7 @@ def export():
 
 
 DOCS = {}
-for fn in ("key_long key_short knot link perch perch_xl anchor splice leg saddle runner hook cup cap foot pad corner pull bin_ tee elbow brace "
+for fn in ("key_long key_short knot link perch perch_xl anchor splice leg crown saddle runner hook cup cap foot pad corner pull bin_ tee elbow brace "
            "flange swivel box_l box_t bookend panel hinge latch collar twin cord tray lamp castor saw_guide fit_test").split():
     f = getattr(P, fn)
     DOCS[f().name] = (f.__doc__ or "").split("\n\n")[0]
@@ -59,11 +59,11 @@ def lists(info):
         size = np.round(bb[:, 3:].max(0) - bb[:, :3].min(0)).astype(int).tolist()
         d = dict(title=b.title, note=b.note, size=size, rods={str(k): v for k, v in sorted(rods.items(), reverse=True)},
                  boards=[dict(name=k[0], size=k[1:4], shape=k[4], n=v) for k, v in boards.items()],
-                 prints=prints, grams=grams, screws=b.screws, hardware=dict(b.extra_hw), bars_2m=bars)
+                 prints=prints, grams=round(grams), screws=b.screws, hardware=dict(b.extra_hw), bars_2m=bars)
         out[key] = d
         L = [f"# {b.title}", "", f"![{b.title}](../renders/{key}.jpg)", "",
              f"{b.note[:1].upper()}{b.note[1:]}." if b.note else "", "",
-             f"**Size** {size[0]} × {size[1]} × {size[2]} mm (W × D × H) · **filament** about {round(grams, -1)} g · function `{fn.__name__}()` in [`lib/furniture.py`](../lib/furniture.py)", "",
+             f"**Size** {size[0]} × {size[1]} × {size[2]} mm (W × D × H) · **filament** about {int(round(grams, -1))} g · function `{fn.__name__}()` in [`lib/furniture.py`](../lib/furniture.py)", "",
              "## Buy and cut", ""]
         if rods:
             L += ["| Round rod Ø 28 mm | Pieces |", "|---|---|"] + [f"| {k} mm | {v} |" for k, v in sorted(rods.items(), reverse=True)]
@@ -77,7 +77,7 @@ def lists(info):
         hw = ([f"{b.screws} × wood screw 4 × 16 mm countersunk"] if b.screws else []) + [f"{v} × {k}" for k, v in b.extra_hw.items()]
         L += ["", "## Fasteners", "", "\n".join(f"- {h}" for h in hw) if hw else "None.", ""]
         (HOME / "furniture" / f"{key}.md").write_text("\n".join(L))
-        print(f"{b.title:24s} {size}  {sum(rods.values())} rods in {len(bars)} bars of 2 m, {sum(prints.values())} prints, {grams} g, {b.screws} screws {dict(b.extra_hw)}")
+        print(f"{b.title:24s} {size}  {sum(rods.values())} rods in {len(bars)} bars of 2 m, {sum(prints.values())} prints, {grams:.0f} g, {b.screws} screws {dict(b.extra_hw)}")
     (HOME / "furniture" / "lists.json").write_text(json.dumps(out, indent=1))
 
 

@@ -4,7 +4,7 @@
 
 Rods in the edges, boards cut square.
 
-**Size** 720 × 306 × 380 mm (W × D × H) · **filament** about 420 g · function `cubes()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 720 × 306 × 380 mm (W × D × H) · **filament** about 360 g · function `cubes()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

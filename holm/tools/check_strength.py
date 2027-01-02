@@ -152,7 +152,7 @@ def knot_coffee():
             d = np.ones(3) / 3 ** 0.5
             n = d - a * (d @ a)
             n /= np.linalg.norm(n)
-            f += _couple(p, c, a, -n, 10 * 9.81 / 3 * 506)
+            f += _couple(p, c, a, -n, 10 * 9.81 / 3 * 530)
         return f
     return P.knot().body, load, None
 

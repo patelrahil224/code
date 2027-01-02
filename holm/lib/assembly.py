@@ -86,7 +86,7 @@ class Build:
 
     # ------------------------------------------------ parts
     def put(self, part, M, joins=None, name=None, screws=0):
-        self.items.append(Item("part", name or part.name, part.body.transform(np.asarray(M)[:3]), accent=part.accent, joins=joins, M=np.asarray(M)))
+        self.items.append(Item("part", name or part.name, part.body.transform(np.asarray(M)[:3]), accent=part.accent, joins=joins, M=np.asarray(M), part=part))
         self.screws += screws
         return self.items[-1]
 

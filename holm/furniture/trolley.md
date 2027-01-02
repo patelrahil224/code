@@ -4,7 +4,7 @@
 
 Rolls on four standard castors.
 
-**Size** 752 × 514 × 820 mm (W × D × H) · **filament** about 1850 g · function `trolley()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 752 × 514 × 820 mm (W × D × H) · **filament** about 1700 g · function `trolley()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

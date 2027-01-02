@@ -4,7 +4,7 @@
 
 Drawers run on the frame itself.
 
-**Size** 440 × 401 × 683 mm (W × D × H) · **filament** about 3100 g · function `drawers()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 440 × 401 × 683 mm (W × D × H) · **filament** about 2920 g · function `drawers()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 

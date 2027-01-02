@@ -4,23 +4,23 @@
 
 
 
-**Size** 1007 × 484 × 1623 mm (W × D × H) · **filament** about 1100 g · function `coat_rack()` in [`lib/furniture.py`](../lib/furniture.py)
+**Size** 1005 × 484 × 1623 mm (W × D × H) · **filament** about 1000 g · function `coat_rack()` in [`lib/furniture.py`](../lib/furniture.py)
 
 ## Buy and cut
 
 | Round rod Ø 28 mm | Pieces |
 |---|---|
 | 1558 mm | 2 |
-| 1000 mm | 2 |
+| 998 mm | 2 |
 | 480 mm | 2 |
 | 208 mm | 2 |
 | 122 mm | 4 |
 
-Cutting plan for 2 m rods (3 mm saw kerf): **1:** 1558 + 208 + 208; **2:** 1558 + 122 + 122 + 122; **3:** 1000 + 480 + 480; **4:** 1000 + 122.
+Cutting plan for 2 m rods (3 mm saw kerf): **1:** 1558 + 208 + 208; **2:** 1558 + 122 + 122 + 122; **3:** 998 + 998; **4:** 480 + 480 + 122.
 
 | Board | Size (mm) | Pieces |
 |---|---|---|
-| shoe board | 923 × 300 × 18 | 1 |
+| shoe board | 921 × 300 × 18 | 1 |
 
 ## Print
 

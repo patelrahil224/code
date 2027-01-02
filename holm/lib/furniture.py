@@ -10,6 +10,7 @@ G = OFFSET                                # 30 mm rod offset
 TOP = ROD / 2 + SADDLE_H                  # rail axis to board underside
 OVER = SLEEVE - 1.5                       # rod ends sit 1.5 mm inside the sleeve
 Z0 = 31.0                                 # rod bottom on FOOT + PAD
+RAIL = 998.0                              # two long rails out of one 2 m rod
 GAP = R_OUT + 1.2                         # post axis to a board edge
 
 
@@ -41,15 +42,15 @@ def saddles(b, axis, lines, at, z, screws=0):
             b.on_rail(P.saddle(), pos, axis, screws=screws)
 
 
-def perches(b, px, py, z, part=None, screws=0, side_out=True):
+def perches(b, px, py, z, screws=0):
     """Four PERCHes carry a board underside at height z."""
     for sx in (-1, 1):
         for sy in (-1, 1):
             M = mat(rotz(0 if sy < 0 else 180), (sx * px, sy * py, z))
-            b.lock(part or P.perch(), M, side=sx * (1 if sy < 0 else -1), screws=screws)
+            b.lock(P.perch(), M, side=sx * (1 if sy < 0 else -1), screws=screws)
 
 
-def drawer(b, rx, yf, zr, length, front="ply", pull_dx=0):
+def drawer(b, rx, yf, zr, length):
     """Plywood drawer on two y rails at x = +-rx (rail axis height zr)."""
     w, z = rx + RUN_OUT - 0.75, zr + RUN_FLOOR + 0.1
     b.board((-w, yf, z), (w, yf + length, z + PLY), "drawer floor", grain=0)
@@ -61,7 +62,7 @@ def drawer(b, rx, yf, zr, length, front="ply", pull_dx=0):
         b.board((-i + 12.5, y0, zt), (i - 12.5, y0 + PLY, zt + DRAWER_H), "drawer front/back", grain=0)
     for x0 in (-i + P.C_IN + 0.15, i - P.C_IN - 0.15 - PLY):
         b.board((x0, yf + 12.5, zt), (x0 + PLY, yf + length - 12.5, zt + DRAWER_H), "drawer side", grain=1)
-    b.put(P.pull(), mat(t=(pull_dx, yf + P.C_IN + 0.15 + PLY / 2, zt + DRAWER_H)), joins="board")
+    b.put(P.pull(), mat(t=(0, yf + P.C_IN + 0.15 + PLY / 2, zt + DRAWER_H)), joins="board")
 
 
 def runners(b, rx, zr, ys, stop_y=None):
@@ -76,7 +77,8 @@ def runners(b, rx, zr, ys, stop_y=None):
 def shelf(w=1000, d=300, h=1650, levels=4, t=18, anchor=True, brace=False):
     """Bookshelf: one board length = one rod length, so the long rods are uncut."""
     b = Build("shelf", "Shelf", "anchored to the wall with two screws")
-    px, py = w / 2 - OVER + A, d / 2 + GAP
+    rail = RAIL if w == 1000 else w
+    px, py = rail / 2 - OVER + A, d / 2 + GAP
     z1, z2 = 130.0, h - 6.5 - t - TOP - A      # joint heights
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -129,20 +131,26 @@ def desk(w=1200, d=600, h=740, t=18):
     return b
 
 
-def coffee_table(L=620, top=600, t=18):
-    """One KNOT, one KEY, three rods. Light duty: see the load notes."""
+def coffee_table(foot=380, arm=270, top=600, t=27):
+    """One KNOT, one KEY, three rods: `foot` and `arm` are the rod lengths below
+    and above the joint. Light duty: see the load notes."""
     b = Build("coffee-table", "Coffee table", "one joint carries everything; light duty")
-    for n, (p, a) in P.AXES.items():
-        b.rod(p - a * L / 2, p + a * L / 2, "01")
+    for p, a in P.AXES.values():
+        b.rod(p - a * foot, p + a * arm, "0")
     b.node(rx=(A, -A), ry=(-A, A), rz=(A, -A), out=(1, 1, 1))
-    R = rot((1, -1, 0), np.degrees(np.arccos(1 / np.sqrt(3))))
+    ang = np.degrees(np.arccos(1 / np.sqrt(3)))
+    R = rot((1, -1, 0), ang)
     if (R @ np.ones(3))[2] < 1.7:
-        R = rot((1, -1, 0), -np.degrees(np.arccos(1 / np.sqrt(3))))
-    move(b, mat(R))
-    lo = min(i.solid.bounding_box()[2] for i in b.items)
-    hi = max(i.solid.bounding_box()[5] for i in b.items)
-    move(b, mat(rotz(20), (0, 0, -lo)))
-    b.board((-top / 2, -top / 2, hi - lo), (top / 2, top / 2, hi - lo + t), "round top", shape="round")
+        R = rot((1, -1, 0), -ang)
+    move(b, mat(rotz(20) @ R))
+    move(b, mat(t=(0, 0, -min(i.solid.bounding_box()[2] for i in b.items))))
+    for r in [i for i in b.items if i.kind == "rod"]:
+        e = (r.p1 - r.p0) / np.linalg.norm(r.p1 - r.p0)
+        o = r.p1 + e * (P.CROWN_L0 + 0.5)
+        h = np.array([e[0], e[1], 0]) / np.hypot(e[0], e[1])
+        b.put(P.crown(), mat(np.c_[np.cross(h, [0, 0, 1]), h, [0, 0, 1]], o), joins="rod", screws=2)
+        z = o[2]
+    b.board((-top / 2, -top / 2, z), (top / 2, top / 2, z + t), "round top", shape="round")
     return b
 
 
@@ -155,14 +163,14 @@ def move(b, M):
             i.M = M @ i.M
 
 
-def side_table(top=420, h=480, t=18, legs=3):
+def side_table(top=420, h=480, t=18, legs=4):
     b = Build("side-table", "Side table", "four screws per leg, no frame")
     zb = h - t
     b.board((-top / 2, -top / 2, zb), (top / 2, top / 2, h), "round top", shape="round")
-    tilt = np.radians(P.LEG_TILT)
+    tilt, r = np.radians(P.LEG_TILT), top / 2 - 62
     for i in range(legs):
-        a = 90 + 360 * i / legs
-        M = mat(rotz(a + 90), (118 * np.cos(np.radians(a)), 118 * np.sin(np.radians(a)), zb))
+        a = 45 + 360 * i / legs
+        M = mat(rotz(a + 90), (r * np.cos(np.radians(a)), r * np.sin(np.radians(a)), zb))
         b.lock(P.leg(), M, screws=4)
         d = np.array([0, -np.sin(tilt), -np.cos(tilt)])
         p0 = M[:3, :3] @ (d * (P.LEG_DEPTH / np.cos(tilt) + 1)) + M[:3, 3]
@@ -176,7 +184,7 @@ def side_table(top=420, h=480, t=18, legs=3):
 
 def bench(w=1000, d=300, h=450, t=27):
     b = Build("bench", "Bench with shoe rack", "27 mm seat; load-test before sitting")
-    px, py = w / 2 - 90, d / 2 - 20
+    px, py = w / 2 - 55, d / 2 - 20
     zc = h - t - TOP - A
     top = zc + A + TOP
     for sx in (-1, 1):
@@ -196,6 +204,7 @@ def bench(w=1000, d=300, h=450, t=27):
 
 def coat_rack(w=1000, h=1620, d=480, t=18):
     b = Build("coat-rack", "Coat rack", "")
+    w = RAIL if w == 1000 else w
     px = w / 2 - OVER + A
     X, zc = px - G, 120.0
     zy, zx = zc + A, zc - A
@@ -252,16 +261,17 @@ def drawers(n=3, t=18):
     return b
 
 
-def wall_shelf(w=800, d=200, h=900, z=900, t=18):
+def wall_shelf(w=800, d=200, h=900, z=900, t=18, levels=3):
     b = Build("wall-shelf", "Wall shelf", "eight wall screws")
     px = w / 2 - 110
+    zs = [z + 190 + (h - 345) * i / max(1, levels - 1) for i in range(levels)]
     for s in (-1, 1):
         b.rod((s * px, 0, z), (s * px, 0, z + h), "01")
         for za in (z + 60, z + h - 70):
             b.lock(P.anchor(), mat(t=(s * px, 0, za)), side=s)
-        for zb in (z + 190, z + 480, z + 745):
+        for zb in zs:
             b.lock(P.perch_xl(), mat(rotz(180), (s * px, 0, zb)), side=-s, screws=1)
-    for zb in (z + 190, z + 480, z + 745):
+    for zb in zs:
         b.board((-w / 2, -d - GAP, zb), (w / 2, -GAP, zb + t), "shelf board")
     b.extra_hw["wall screw 5 x 60 + plug"] = 8
     return b
@@ -394,7 +404,7 @@ def cubes(w=720, h=380, d=300):
 
 def lamp_stand(h=1500, boom=820, tilt=60):
     b = Build("lamp", "Boom lamp with tray", "any angle in 15 degree steps")
-    b.board((-170, -170, 0), (170, 170, 27), "base")
+    b.board((-110, -200, 0), (290, 200, 27), "base")          # reaches out under the boom
     F = mat(rot((1, 0, 0), 180), (0, 0, 27))
     b.lock(P.flange(), F, screws=2)
     b.rod((0, 0, 33), (0, 0, h), "1")
