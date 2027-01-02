@@ -509,7 +509,9 @@ def shoot(S, shot):
         ctr = Vector((c.x, y_top + (hi.y - y_top) * 0.50, 0))
         pane = max(size * 0.78, frame_h * 0.30)
         window_gobo(d, (c.x + pane * 0.98, c.y - pane * 0.95, WALL), pane * 2, pane * 2, 3.2, (1, 1), pane * 0.13)
-        fill = area("bounce", 20 * (frame_h / 0.8) ** 2, 1.6, ctr + Vector((0.8, 0.5, 2.4)), ctr, (0.92, 0.95, 1.0))
+        far = max(1.0, frame_h / 1.05)      # big pieces: move the light back too, or they wash out
+        fill = area("bounce", 20 * (frame_h / 0.8) ** 2, 1.6 * far, ctr + Vector((0.8, 0.5, 2.4)) * far, ctr,
+                    (0.92, 0.95, 1.0))
         fin = {p.get("finish") for p in S["parts"]}
         # silk and metal filament needs this light to shine; on gloss and glass it is only grey glare
         fill.visible_glossy = bool(fin & {"metal", "silk"}) and not fin & {"gloss", "glass"}
@@ -529,7 +531,7 @@ def shoot(S, shot):
         bx = c.x + par - side * min(half * 0.62, width / 2 - 0.18)
         kindv = ("round", "tall", "round", "tall")[dec]
         vh = vase((vx, y_top, zc + 0.02), sc_p * (0.78 if k < 2 else 1.0), pal[0], kindv, rng)
-        bh = min(hi.y - y_top - vh, 0.62) * (0.55 if k < 2 else 0.72)
+        bh = min(hi.y - y_top - vh, 0.62) * ((0.55 if dec % 2 else 0.40) if k < 2 else 0.72)
         branches((vx, y_top + vh * 0.9, zc + 0.02), bh, rng, 5 if dec != 2 else 7, dec != 1, pal[2], side)
         y = books((bx, y_top, zc + 0.03), rng, [pal[1], pal[2], pal[3]][: 2 + dec % 2])
         if dec == 1:
