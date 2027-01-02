@@ -56,4 +56,4 @@ def scene(name, brushes, **cam):
 
 if __name__ == "__main__":
     scene("in-use", True, az=-22, el=24)
-    scene("top", False, az=0, el=88)
+    scene("top", False, az=0, el=88, res=[1600, 760])

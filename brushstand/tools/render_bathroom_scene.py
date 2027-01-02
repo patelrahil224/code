@@ -219,45 +219,53 @@ def oak_material():
     return m
 
 
-def travertine_material():
-    """Honed travertine: warm beige, soft cross-cut banding, small pits."""
-    m = principled("travertine", "#D6C3A3", rough=0.5, coat=0.08)
+def marble_material():
+    """Honed cream marble: broad soft veins, fine dark hairlines along them, a faint warm cloud."""
+    m = principled("marble", "#EFE9DF", rough=0.20, coat=0.25)
     n, l = nodes(m)
     b = n["Principled BSDF"]
-    co = obj_coords(m)
-    noise = n.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 1.5
-    noise.inputs["Detail"].default_value = 6
-    l.new(co, noise.inputs["Vector"])
-    wave = n.new("ShaderNodeTexWave")
-    wave.bands_direction = "Y"
-    wave.inputs["Scale"].default_value = 2.2
-    wave.inputs["Distortion"].default_value = 2.5
-    wave.inputs["Detail"].default_value = 4
-    l.new(co, wave.inputs["Vector"])
-    ramp = n.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = srgb("#B59B76")
-    ramp.color_ramp.elements[1].color = srgb("#DCC9AB")
-    l.new(wave.outputs["Fac"], ramp.inputs["Fac"])
-    pits = n.new("ShaderNodeTexVoronoi")
-    pits.inputs["Scale"].default_value = 45
-    l.new(co, pits.inputs["Vector"])
-    pr = n.new("ShaderNodeValToRGB")
-    pr.color_ramp.elements[0].color = srgb("#9C8667")
-    pr.color_ramp.elements[1].position = 0.025
-    pr.color_ramp.elements[1].color = (1, 1, 1, 1)
-    l.new(pits.outputs["Distance"], pr.inputs["Fac"])
-    mix = n.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.blend_type = "MULTIPLY"
-    mix.inputs["Factor"].default_value = 1.0
-    l.new(ramp.outputs["Color"], mix.inputs["A"])
-    l.new(pr.outputs["Color"], mix.inputs["B"])
-    l.new(mix.outputs["Result"], b.inputs["Base Color"])
-    bump = n.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.06
-    l.new(pr.outputs["Color"], bump.inputs["Height"])
-    l.new(bump.outputs[0], b.inputs["Normal"])
+    mapping = n.new("ShaderNodeMapping")
+    mapping.inputs["Rotation"].default_value = (0, 0, math.radians(-32))
+    mapping.inputs["Scale"].default_value = (1.0, 2.1, 1.0)     # veins run diagonally
+    l.new(obj_coords(m), mapping.inputs["Vector"])
+
+    def ridge(scale, detail, distortion, width, strength):
+        """1 on the zero line of a noise field, falling to 0 at `width`: a vein of changing thickness."""
+        t = n.new("ShaderNodeTexNoise")
+        t.inputs["Scale"].default_value = scale
+        t.inputs["Detail"].default_value = detail
+        t.inputs["Distortion"].default_value = distortion
+        l.new(mapping.outputs[0], t.inputs["Vector"])
+        sub = n.new("ShaderNodeMath")
+        sub.operation = "SUBTRACT"
+        sub.inputs[1].default_value = 0.5
+        l.new(t.outputs["Fac"], sub.inputs[0])
+        ab = n.new("ShaderNodeMath")
+        ab.operation = "ABSOLUTE"
+        l.new(sub.outputs[0], ab.inputs[0])
+        mr = n.new("ShaderNodeMapRange")
+        mr.interpolation_type = "SMOOTHSTEP"
+        mr.inputs["From Max"].default_value = width
+        mr.inputs["To Min"].default_value = strength
+        mr.inputs["To Max"].default_value = 0.0
+        l.new(ab.outputs[0], mr.inputs["Value"])
+        return mr.outputs["Result"]
+
+    def layer(below, fac, color):
+        mix = n.new("ShaderNodeMixRGB")
+        l.new(fac, mix.inputs[0])
+        if isinstance(below, str):
+            mix.inputs[1].default_value = srgb(below)
+        else:
+            l.new(below, mix.inputs[1])
+        mix.inputs[2].default_value = srgb(color)
+        return mix.outputs[0]
+
+    c = layer("#EFE9DF", ridge(1.5, 3, 0.5, 0.20, 0.45), "#DFD4C4")
+    c = layer(c, ridge(1.7, 7, 0.7, 0.032, 0.42), "#A89F93")
+    c = layer(c, ridge(1.7, 7, 0.7, 0.007, 0.38), "#7D756B")
+    c = layer(c, ridge(4.5, 6, 0.6, 0.008, 0.28), "#B89A70")
+    l.new(c, b.inputs["Base Color"])
     return m
 
 
@@ -386,9 +394,9 @@ for i, p in enumerate(S["parts"]):
     o.data.materials.append(mat)
 
 LUXE = S.get("style") == "luxe"
-# counter: 30 mm oiled oak top (or honed travertine) with an eased front edge
+# counter: 30 mm oiled oak top (or honed marble) with an eased front edge
 cube("counter", (2.4, 0.62, 0.03), (0, WALL_Y - 0.31, -0.015),
-     travertine_material() if LUXE else oak_material(), bevel=0.003)
+     marble_material() if LUXE else oak_material(), bevel=0.003)
 # tiled wall
 tiles = tile_material(S.get("tiles", "#EFEBE4"))
 cube("wall", (2.4, 0.02, 1.6), (0, WALL_Y + 0.01, 0.8), tiles)
