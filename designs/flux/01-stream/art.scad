@@ -24,4 +24,4 @@ module accent() translate([0, 0, BASE_T]) linear_extrude(RIDGE_H) ridges(STREAM_
 
 if (PART == "base") base();
 else if (PART == "accent") accent();
-else { color("#EDE7DA") base(); color("#B4563B") accent(); }
+else { color("#F2EBDD") base(); color("#C4512F") accent(); }

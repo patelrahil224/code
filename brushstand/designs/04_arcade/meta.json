@@ -4,9 +4,23 @@
  "frame": "The stand as a small loggia",
  "one_second_read": "a little stone block with arches behind it, like niches for each brush",
  "material": "PETG (matte) or stone-/marble-effect PLA",
- "colour": {"name": "terracotta clay", "hex": "#94533A"},
+ "colour": {
+  "name": "terracotta clay",
+  "hex": "#94533A"
+ },
  "texture": "stone",
- "process": {"layer_height": 0.16, "walls": 4, "top_bottom_layers": 6, "infill": "25 % gyroid (heft)",
-             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
- "supported_overhangs": []
+ "process": {
+  "layer_height": 0.16,
+  "walls": 4,
+  "top_bottom_layers": 6,
+  "infill": "25 % gyroid (heft)",
+  "supports": "none",
+  "orientation": "as modelled, flat side down",
+  "brim": "none"
+ },
+ "supported_overhangs": [],
+ "photo": {
+  "backdrop": "#D9CDBB",
+  "tiles": "#E6DDCD"
+ }
 }

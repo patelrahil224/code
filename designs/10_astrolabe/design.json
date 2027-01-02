@@ -13,21 +13,20 @@
     252
   ],
   "face_z": 3,
-  "wall": "#2c2a33",
+  "wall": "#6A4B45",
   "parts": [
     {
       "name": "mater",
       "role": "body",
-      "color": "#B08D57",
-      "finish": "silk",
-      "filament": "PLA Silk Bronze / Antique Brass",
-      "ams": 1,
-      "above_hands": true
+      "color": "#C79A4E",
+      "finish": "metal",
+      "filament": "PLA Silk Gold / Bronze",
+      "ams": 1
     },
     {
       "name": "tympan",
       "role": "body",
-      "color": "#1C2B4A",
+      "color": "#1B2D55",
       "finish": "matte",
       "filament": "PLA Matte Dark Blue",
       "ams": 2
@@ -35,17 +34,28 @@
     {
       "name": "rete",
       "role": "body",
-      "color": "#C9A45C",
-      "finish": "silk",
-      "filament": "PLA Silk Gold (separate print, glued)"
+      "color": "#E2BC68",
+      "finish": "metal",
+      "filament": "PLA Silk Gold",
+      "ams": 3,
+      "one_piece": true
+    },
+    {
+      "name": "marks",
+      "role": "body",
+      "color": "#1B2D55",
+      "finish": "matte",
+      "filament": "PLA Matte Dark Blue",
+      "ams": 2,
+      "above_hands": true
     },
     {
       "name": "hour",
       "role": "hand",
       "kind": "hour",
       "length": 62,
-      "color": "#D4AF37",
-      "finish": "silk",
+      "color": "#E8C468",
+      "finish": "metal",
       "filament": "PLA Silk Gold"
     },
     {
@@ -53,8 +63,8 @@
       "role": "hand",
       "kind": "minute",
       "length": 90,
-      "color": "#D9D9D9",
-      "finish": "silk",
+      "color": "#E3E5E8",
+      "finish": "metal",
       "filament": "PLA Silk Silver"
     },
     {
@@ -62,9 +72,9 @@
       "role": "hand",
       "kind": "second",
       "length": 92,
-      "color": "#D4AF37",
-      "finish": "silk",
-      "filament": "PLA Silk Gold (optional)"
+      "color": "#E8C468",
+      "finish": "metal",
+      "filament": "PLA Silk Gold"
     },
     {
       "name": "foot",
@@ -88,5 +98,8 @@
     "supports": "none",
     "hands": "0.12 mm, 100%",
     "time_estimate": "~7 h + 1 h rete"
+  },
+  "studio": {
+    "furniture": "walnut"
   }
 }

@@ -3,61 +3,72 @@
   "name": "KINTSUGI",
   "frame": "The clock as a repaired heirloom",
   "methods": [
-    "Kintsugi / wabi-sabi / shibui",
-    "Voronoi fracture (impact-radial seeds)",
-    "TRIZ 1 Segmentation",
-    "TRIZ 40 Composite"
+    "Kintsugi / yobitsugi (called-in shards)",
+    "Wabi-sabi, shibui",
+    "Impact fracture (Voronoi, noise-bent cracks)",
+    "TRIZ 1 Segmentation · 40 Composite"
   ],
   "size_mm": [
     240,
     240
   ],
   "face_z": 3,
-  "wall": "#e8e2d6",
+  "wall": "#CFC5B4",
   "parts": [
     {
       "name": "shards",
       "role": "body",
-      "color": "#2E2C2B",
-      "finish": "matte",
-      "filament": "PLA Matte Charcoal (or Marble/Stone PLA)",
+      "color": "#17283F",
+      "finish": "gloss",
+      "filament": "PLA Silk / Glossy Dark Blue",
       "ams": 1,
-      "above_hands": false
+      "above_hands": true
+    },
+    {
+      "name": "patch",
+      "role": "body",
+      "color": "#A9C4B4",
+      "finish": "gloss",
+      "filament": "PLA Matte Pale Green (celadon)",
+      "ams": 2,
+      "above_hands": true
     },
     {
       "name": "gold",
       "role": "body",
-      "color": "#B8892A",
+      "color": "#D9A441",
       "finish": "metal",
       "filament": "PLA Silk Gold",
-      "ams": 2
+      "ams": 3,
+      "above_hands": true,
+      "one_piece": true
     },
     {
       "name": "hour",
       "role": "hand",
       "kind": "hour",
-      "length": 62,
-      "color": "#B8892A",
-      "finish": "metal",
-      "filament": "PLA Silk Gold"
+      "length": 60,
+      "color": "#F3ECDD",
+      "finish": "satin",
+      "filament": "PLA Matte Ivory White"
     },
     {
       "name": "minute",
       "role": "hand",
       "kind": "minute",
-      "length": 90,
-      "color": "#B8892A",
-      "finish": "metal",
-      "filament": "PLA Silk Gold"
+      "length": 88,
+      "color": "#F3ECDD",
+      "finish": "satin",
+      "filament": "PLA Matte Ivory White"
     },
     {
       "name": "second",
       "role": "hand",
       "kind": "second",
-      "length": 92,
-      "color": "#EEE7D8",
-      "finish": "satin",
-      "filament": "PLA Ivory (optional)"
+      "length": 90,
+      "color": "#D9A441",
+      "finish": "metal",
+      "filament": "PLA Silk Gold"
     },
     {
       "name": "foot",
@@ -73,13 +84,16 @@
     }
   ],
   "print": {
-    "orientation": "Face up. Load shards + gold as one object with two parts; gold = AMS slot 2. The colour change happens once at z = 2.0 except inside the 12 hour bars.",
+    "orientation": "Face up. Three parts, one object: the gold body is the dish, the shards are a 1.2 mm glaze skin on top of it.",
     "layer_height": 0.2,
     "walls": 3,
     "top_bottom": "4 / 4 (ironing on top surfaces for a glazed look)",
     "infill": "15% gyroid",
     "supports": "none",
     "hands": "0.12 mm, 100% infill, silk gold; print flat",
-    "time_estimate": "~7 h"
+    "time_estimate": "~10 h"
+  },
+  "studio": {
+    "furniture": "oak"
   }
 }

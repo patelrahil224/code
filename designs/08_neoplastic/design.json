@@ -13,7 +13,7 @@
     248
   ],
   "face_z": 3,
-  "wall": "#dedbd4",
+  "wall": "#D9D4C9",
   "parts": [
     {
       "name": "white",
@@ -107,5 +107,8 @@
     "supports": "none",
     "hands": "0.12 mm, 100%",
     "time_estimate": "~7 h"
+  },
+  "studio": {
+    "furniture": "ebony"
   }
 }

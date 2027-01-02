@@ -9,7 +9,7 @@ PART     = "assembly";        // "base" | "t1" | "t2" | "t3" | "assembly"
 BASE_T   = 8;                 // pebble slab (>= KH_MIN_T)
 STEP     = 1.6;               // terrace height
 KEYHOLES = [[-60, 30], [60, 30]];
-COLOURS  = ["#23405E", "#4C7A9E", "#9DBFD6", "#E9F1F5"];
+COLOURS  = ["#10304F", "#2F77A6", "#8FCBDD", "#F4F8F6"];
 
 module shape(list) for (p = list) polygon(p[0], p[1]);
 module terrace(i, list) translate([0, 0, BASE_T + (i - 1) * STEP]) linear_extrude(STEP) shape(list);

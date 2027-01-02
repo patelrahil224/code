@@ -20,9 +20,11 @@ COLL = HERE.parent
 TMP = COLL.parent / "build_tmp" / "brushstand"
 sys.path.insert(0, str(HERE))
 from check import stations, superellipse  # noqa: E402
+sys.path.insert(0, str(COLL.parent / "tools"))
+import studio_run  # noqa: E402
 
-WHITE = "#EEEDEA"
-ACCENTS = ["#2F6CA8", "#C4577A"]
+WHITE = "#F3F1EC"
+ACCENTS = ["#2F7FB8", "#E0705C"]
 
 
 def cyl(r0, r1, h, z, x=0.0, y=0.0, n=64):
@@ -35,6 +37,27 @@ def cyl(r0, r1, h, z, x=0.0, y=0.0, n=64):
 
 def hull(*pts):
     return trimesh.convex.convex_hull(np.vstack(pts))
+
+
+def lofted(stations_, x, y, n=72):
+    """Smooth body through elliptical stations [(z, rx, ry), ...], refined by a monotone spline."""
+    from scipy.interpolate import PchipInterpolator
+    st_ = np.array(stations_, float)
+    z = np.linspace(st_[0, 0], st_[-1, 0], max(2, 6 * len(st_)))
+    rx, ry = PchipInterpolator(st_[:, 0], st_[:, 1])(z), PchipInterpolator(st_[:, 0], st_[:, 2])(z)
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    v = np.vstack([np.c_[x + a * np.cos(t), y + b * np.sin(t), np.full(n, q)] for q, a, b in zip(z, rx, ry)])
+    f = []
+    for j in range(len(z) - 1):
+        for i in range(n):
+            p0, p1 = j * n + i, j * n + (i + 1) % n
+            f += [[p0, p1, p1 + n], [p0, p1 + n, p0 + n]]
+    c0, c1 = len(v), len(v) + 1
+    v = np.vstack([v, [x, y, z[0]], [x, y, z[-1]]])
+    top = (len(z) - 1) * n
+    for i in range(n):
+        f += [[c0, (i + 1) % n, i], [c1, top + i, top + (i + 1) % n]]
+    return trimesh.Trimesh(v, f, process=False)
 
 
 def ring_pts(cx, cy, z, rx, ry, n=48):
@@ -60,24 +83,32 @@ def props(meta, brand):
         y = y0
         s = f["seat"]
         r = f["handle_d"] / 2
+        face = lambda m: m.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))  # noqa: E731
         if brand == "oralb":
-            handle = hull(ring_pts(x, y, s + 2, r - 1, r - 1), ring_pts(x, y, s + 8, r, r),
-                          ring_pts(x, y, s + 120, r - 1.5, r - 2.0), ring_pts(x, y, s + 140, r - 4, r - 4.5))
-            neck = hull(ring_pts(x, y - 2, s + 138, 6, 5), ring_pts(x, y - 4, s + 195, 3.2, 3))
-            head = cyl(7.5, 7.5, 6, 0).apply_transform(
-                trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])).apply_translation([x, y - 6, s + 192])
-            bristle = cyl(6.5, 6.0, 9, 0).apply_transform(
-                trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])).apply_translation([x, y - 9, s + 192])
+            handle = lofted([(s + 2, r - 1.5, r - 1.5), (s + 6, r - .2, r - .2), (s + 12, r, r), (s + 60, r - .8, r - .9),
+                             (s + 118, r - 1.2, r - 1.6), (s + 132, r - 2.6, r - 3.2), (s + 140, r - 5, r - 5.6), (s + 143, r - 8, r - 8.4)], x, y)
+            ring = lofted([(s + 143, 6.6, 6.2), (s + 147, 6.4, 6.0)], x, y)
+            neck = lofted([(s + 147, 6.2, 5.8), (s + 156, 5.4, 4.8), (s + 175, 3.6, 3.4), (s + 192, 3.1, 3.0)], x, y)
+            head = face(cyl(7.6, 7.6, 5, 0)).apply_translation([x, y + .5, s + 194])
+            tufts = [(0.0, 0.0)] + [(q * np.cos(t), q * np.sin(t)) for q, k in ((2.6, 7), (5.4, 14)) for t in np.linspace(0, 2 * np.pi, k, endpoint=False)]
+            bristle = [face(cyl(1.0, 0.95, 9.5, 0, n=10)).apply_translation([x + u, y - 4.2, s + 194 + v]) for u, v in tufts]
         else:
-            handle = hull(ring_pts(x, y, s + 2, r - 2, r - 4), ring_pts(x, y, s + 10, r, r - 3),
-                          ring_pts(x, y, s + 125, r - 2, r - 5), ring_pts(x, y, s + 145, r - 6, r - 8))
-            neck = hull(ring_pts(x, y - 1, s + 143, 5.5, 4.5), ring_pts(x, y - 3, s + 205, 3.2, 2.6))
-            head = hull(ring_pts(x, y - 5, s + 188, 5.5, 2.5), ring_pts(x, y - 5, s + 212, 5.5, 2.5))
-            bristle = hull(ring_pts(x, y - 9, s + 189, 4.8, 3), ring_pts(x, y - 9, s + 211, 4.8, 3))
-        button = hull(ring_pts(x, y - r + 1.2, s + 95, 4.5, 0.6), ring_pts(x, y - r + 0.4, s + 95, 4.5, 0.6),
-                      ring_pts(x, y - r + 0.4, s + 103, 4.5, 0.6), ring_pts(x, y - r + 1.2, s + 103, 4.5, 0.6))
-        out += [(handle, WHITE, "gloss"), (neck, WHITE, "gloss"), (head, WHITE, "gloss"),
-                (bristle, acc, "matte"), (button, acc, "satin")]
+            handle = lofted([(s + 2, r - 2, r - 3), (s + 8, r - .3, r - 1.4), (s + 16, r, r - 1.2), (s + 70, r - .9, r - 2.2),
+                             (s + 122, r - 1.8, r - 3.4), (s + 137, r - 3.6, r - 5.2), (s + 146, r - 6.6, r - 7.8), (s + 149, r - 9, r - 9.6)], x, y)
+            ring = lofted([(s + 149, 5.9, 5.3), (s + 152.5, 5.8, 5.2)], x, y)
+            neck = lofted([(s + 152.5, 5.6, 5.0), (s + 165, 4.6, 3.9), (s + 184, 3.3, 2.9), (s + 190, 3.4, 2.6)], x, y)
+            head = lofted([(s + 188, 3.0, 2.2), (s + 191, 5.2, 2.4), (s + 210, 5.4, 2.4), (s + 214, 3.4, 2.2)], x, y)
+            bristle = [face(cyl(.95, .9, 9 + (1.2 if abs(j - 4) > 2 else 0), 0, n=10)).apply_translation([x - 3.6 + 2.4 * i_, y - 2.0, s + 192 + 2.3 * j])
+                       for i_ in range(4) for j in range(9)]
+        mid = len(bristle) // 2
+        # pill-shaped power button in a soft recess, with a small charge light under it
+        pill = lambda w_, h_, z_, d_: hull(*[face(cyl(w_, w_, 1.2, 0, n=40)).apply_translation([x, y - r + d_, z_ + k_]).vertices for k_ in (-h_, h_)])  # noqa: E731
+        k = 1.5 if brand == "oralb" else 3.0
+        button = pill(4.6, 4.0, s + 98, k)
+        light = pill(0.9, 2.0, s + 78, k - .1)
+        out += [(handle, WHITE, "satin"), (neck, WHITE, "satin"), (head, WHITE, "satin"), (ring, acc, "satin"),
+                (trimesh.util.concatenate(bristle[:mid]), "#F7F7F5", "satin"), (trimesh.util.concatenate(bristle[mid:]), acc, "satin"),
+                (button, "#D9DADB", "satin"), (light, "#63C08A", "gloss")]
     for name, bx, by, w, d, floor, h, *a in meta["bays"]:
         items = []
         if name == "toothpaste":
@@ -138,7 +169,7 @@ def render(stl: Path, samples: int, out: Path, view="front"):
     parts = body_parts(stl, meta, dmeta, "matte")
     for acc in dmeta.get("accents", []):
         parts.append({"file": str(stl.parent / "accent" / f"{stl.stem}-{acc['part']}.stl"),
-                      "color": acc["colour"]["hex"], "finish": acc.get("finish", "gloss")})
+                      "color": acc["colour"]["hex"], "finish": acc.get("finish", "gloss"), "role": "stand"})
     pr = props(meta, brand)
     if view == "empty":   # stand + chargers only
         pr = [x for x in pr if x[1] == "#F4F4F2"]
@@ -147,11 +178,12 @@ def render(stl: Path, samples: int, out: Path, view="front"):
         m.export(f)
         parts.append({"file": str(f), "color": col, "finish": fin})
     scene = {"parts": parts, "samples": samples, "out": str(out), "view": view,
-             "bbox": meta["bbox"], "res": 1200}
+             "res": [1000, 1000] if view == "empty" else [960, 1200],
+             **dmeta.get("photo", {})}
     sf = TMP / f"{stl.stem}-{view}.json"
     sf.write_text(json.dumps(scene))
-    r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(HERE / "render_blender.py"), "--", str(sf)],
-                       capture_output=True, text=True)
+    cmd = [x if x != studio_run.STUDIO else str(HERE / "render_blender.py") for x in studio_run.studio_cmd()]
+    r = subprocess.run([*cmd, str(sf)], capture_output=True, text=True)
     if r.returncode != 0 or not out.exists():
         raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
 
@@ -159,7 +191,7 @@ def render(stl: Path, samples: int, out: Path, view="front"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("only", nargs="*")
-    ap.add_argument("--samples", type=int, default=48)
+    ap.add_argument("--samples", type=int, default=32)
     a = ap.parse_args()
     (COLL / "renders").mkdir(exist_ok=True)
     for stl in sorted(COLL.glob("designs/*/stl/*.stl")):

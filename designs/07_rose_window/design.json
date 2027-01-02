@@ -2,27 +2,104 @@
   "id": "07",
   "name": "ROSE WINDOW",
   "frame": "The clock as a window",
-  "methods": ["Gothic tracery: equilateral lancets, Y-tracery, trefoils", "Ma — negative space; the wall is the glass", "TRIZ 31 Porous material", "Hours = lights (one lancet per hour)"],
-  "size_mm": [240, 240],
+  "methods": [
+    "Gothic tracery (Chartres, York)",
+    "Stained glass: translucent panes in rebates",
+    "Negative space (ma) between stone bars",
+    "Twelvefold symmetry = hours"
+  ],
+  "size_mm": [
+    240,
+    240
+  ],
   "face_z": 3,
-  "wall": "#7a3b2e",
+  "wall": "#4B5A57",
   "parts": [
-    {"name": "tracery", "role": "body", "color": "#ECE6D8", "finish": "matte", "filament": "PLA Matte Ivory / Bone (or Stone PLA)", "ams": 1},
-    {"name": "hour",    "role": "hand", "kind": "hour",   "length": 58, "color": "#1E1E1E", "finish": "satin", "filament": "PLA Black"},
-    {"name": "minute",  "role": "hand", "kind": "minute", "length": 90, "color": "#1E1E1E", "finish": "satin", "filament": "PLA Black"},
-    {"name": "second",  "role": "hand", "kind": "second", "length": 92, "color": "#8E1B1B", "finish": "satin", "filament": "PLA Burgundy (optional)"},
-    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
-    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+    {
+      "name": "tracery",
+      "role": "body",
+      "color": "#EFE6D3",
+      "finish": "matte",
+      "filament": "PETG Matte White / Bone",
+      "ams": 1,
+      "one_piece": true
+    },
+    {
+      "name": "cobalt",
+      "role": "body",
+      "color": "#1F4FC4",
+      "finish": "glass",
+      "filament": "PETG Translucent Blue",
+      "ams": 2
+    },
+    {
+      "name": "ruby",
+      "role": "body",
+      "color": "#C81E33",
+      "finish": "glass",
+      "filament": "PETG Translucent Red",
+      "ams": 3
+    },
+    {
+      "name": "amber",
+      "role": "body",
+      "color": "#F2A81D",
+      "finish": "glass",
+      "filament": "PETG Translucent Orange / Amber",
+      "ams": 4
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 58,
+      "color": "#2A2320",
+      "finish": "satin",
+      "filament": "PLA Matte Charcoal"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 90,
+      "color": "#2A2320",
+      "finish": "satin",
+      "filament": "PLA Matte Charcoal"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 92,
+      "color": "#F2A81D",
+      "finish": "satin",
+      "filament": "PLA Matte Mandarin / Saffron"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
   ],
   "print": {
-    "orientation": "Face up, single colour. Openwork: enable 'Avoid crossing walls' and 'Only one wall on top surfaces' off.",
+    "orientation": "Face up. Four parts, one object. The panes are the first 1 mm, so the colour changes end after 5 layers.",
     "layer_height": 0.16,
     "walls": 3,
     "top_bottom": "4 / 4",
     "infill": "20% gyroid (thin bars need solid-ish fill)",
     "supports": "none",
     "hands": "0.12 mm, 100%",
-    "time_estimate": "~5 h",
+    "time_estimate": "~10 h",
     "tip": "Hang 5–10 mm proud of a coloured wall or put a coloured card behind it: the openings become stained glass."
+  },
+  "studio": {
+    "furniture": "oak"
   }
 }

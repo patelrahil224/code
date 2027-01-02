@@ -71,8 +71,8 @@ brushstand/
   tools/build.py             OpenSCAD → Manifold → STL / 3MF, interface report
   tools/check.py             10 automatic checks (below)
   tools/test_checks.py       proves every check can fail
-  tools/render.py            Blender renders with generic stand-in props
-  tools/render_bathroom.py   photoreal bathroom renders (oak top, subway tiles, basin, window light)
+  tools/render.py            product photos on a plinth, with generic stand-in props
+  tools/render_bathroom.py   photoreal bathroom renders (glazed finger tiles in a colour per stand, low sun)
   tools/contact_sheet.py, gen_docs.py
 docs/SPEC-brushstand.md, DESIGN_BRIEFS-brushstand.md, PLAN-brushstand.md
 ```
@@ -81,15 +81,14 @@ docs/SPEC-brushstand.md, DESIGN_BRIEFS-brushstand.md, PLAN-brushstand.md
 
 ```
 pip install trimesh manifold3d shapely scipy networkx lxml pillow
-sudo apt install openscad blender
+sudo apt install openscad
+pip install bpy                            # Blender as a module, for the photos
 python3 brushstand/tools/build.py         # 40 stands + their second-colour parts + 2 fit tests
 python3 brushstand/tools/check.py         # must print "all variants pass"
 python3 brushstand/tools/test_checks.py   # must print "all checks proven"
 python3 brushstand/tools/render.py && python3 brushstand/tools/contact_sheet.py
-# bathroom scenes need a Blender with OpenImageDenoise (Ubuntu's has none):
-uv venv -p 3.11 bpyenv && uv pip install -p bpyenv/bin/python "bpy==4.2.*"
-BPY_PYTHON=bpyenv/bin/python python3 brushstand/tools/render_bathroom.py minimal-sonicare-2 organizer-sonicare-2
-BPY_PYTHON=bpyenv/bin/python python3 brushstand/tools/render_bathroom.py flute-sonicare-2 arcade-sonicare-2 --style luxe
+python3 brushstand/tools/render_bathroom.py minimal-sonicare-2 organizer-sonicare-2
+python3 brushstand/tools/render_bathroom.py flute-sonicare-2 arcade-sonicare-2 --style luxe
 ```
 
 Checks: watertight · fits the bed and lies flat · pocket matches the library · charger + 0.5 mm clearance is free · Ø 31 mm handle is free · lift-and-tilt removal path is free · no wall under 1.2 mm · no overhang over 45° except the cord-channel bridges · bays at least their library size · tip angle ≥ 15° with toothpaste, floss and interdentals loaded · accent parts closed, not overlapping the body, and seated on it.

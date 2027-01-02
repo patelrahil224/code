@@ -61,8 +61,8 @@ module paper() {
     }
 }
 
-module hour_hand()   { hand("baton",  "hour",   62, 6.0); }
-module minute_hand() { hand("baton",  "minute", 96, 4.2); }
+module hour_hand()   { hand("baton",  "hour",   62, 7.5); }
+module minute_hand() { hand("baton",  "minute", 96, 5.0); }
 module second_hand() { hand("needle", "second", 100, 1.4, t = 0.8); }
 
 if (PART == "paper")    paper();

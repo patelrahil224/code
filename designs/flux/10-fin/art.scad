@@ -11,7 +11,7 @@ W        = 240;  H = 150;     // landscape panel (fin layout: tools/flux/gen_fin
 CORNER_R = 2;
 BASE_T   = 8;                 // slab (>= KH_MIN_T); must match gen_fin.py
 KEYHOLES = [[-70, 25], [70, 25]];
-COLOURS  = ["#24423A", "#E8DCC4"];   // forest, sand
+COLOURS  = ["#153B34", "#F3E6CB"];   // forest, sand
 
 module outline() offset(r = CORNER_R) offset(delta = -CORNER_R) square([W, H], center = true);
 module ground() with_keyholes(KEYHOLES) linear_extrude(BASE_T) outline();

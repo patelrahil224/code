@@ -4,7 +4,10 @@
  "frame": "The panel as one brushstroke of wind",
  "read": "flowing ribbons, a brushstroke",
  "generator": "tools/flux/gen_xl_ribbon.py",
- "wall": "#d7d5d0",
+ "wall": "#BFC9C1",
+ "studio": {
+  "furniture": "oak"
+ },
  "print": {
   "orientation": "face up, one tile per plate (same 4 AMS slots)",
   "layer_height": 0.2,
@@ -543,9 +546,9 @@
   {
    "name": "t00_c0",
    "plate": "t00",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -556,9 +559,9 @@
   {
    "name": "t00_c1",
    "plate": "t00",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -569,9 +572,9 @@
   {
    "name": "t01_c0",
    "plate": "t01",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -582,9 +585,9 @@
   {
    "name": "t01_c2",
    "plate": "t01",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -595,9 +598,9 @@
   {
    "name": "t01_c3",
    "plate": "t01",
-   "color": "#7C2E22",
+   "color": "#54203F",
    "finish": "matte",
-   "filament": "PLA Matte Rust / Burgundy",
+   "filament": "PLA Matte Plum",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -608,9 +611,9 @@
   {
    "name": "t02_c0",
    "plate": "t02",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -621,9 +624,9 @@
   {
    "name": "t02_c2",
    "plate": "t02",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -634,9 +637,9 @@
   {
    "name": "t02_c3",
    "plate": "t02",
-   "color": "#7C2E22",
+   "color": "#54203F",
    "finish": "matte",
-   "filament": "PLA Matte Rust / Burgundy",
+   "filament": "PLA Matte Plum",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -647,9 +650,9 @@
   {
    "name": "t03_c0",
    "plate": "t03",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -660,9 +663,9 @@
   {
    "name": "t03_c1",
    "plate": "t03",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -673,9 +676,9 @@
   {
    "name": "t03_c2",
    "plate": "t03",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -686,9 +689,9 @@
   {
    "name": "t03_c3",
    "plate": "t03",
-   "color": "#7C2E22",
+   "color": "#54203F",
    "finish": "matte",
-   "filament": "PLA Matte Rust / Burgundy",
+   "filament": "PLA Matte Plum",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -699,9 +702,9 @@
   {
    "name": "t04_c0",
    "plate": "t04",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -712,9 +715,9 @@
   {
    "name": "t04_c2",
    "plate": "t04",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -725,9 +728,9 @@
   {
    "name": "t04_c3",
    "plate": "t04",
-   "color": "#7C2E22",
+   "color": "#54203F",
    "finish": "matte",
-   "filament": "PLA Matte Rust / Burgundy",
+   "filament": "PLA Matte Plum",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -738,9 +741,9 @@
   {
    "name": "t05_c0",
    "plate": "t05",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -751,9 +754,9 @@
   {
    "name": "t05_c2",
    "plate": "t05",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -764,9 +767,9 @@
   {
    "name": "t05_c3",
    "plate": "t05",
-   "color": "#7C2E22",
+   "color": "#54203F",
    "finish": "matte",
-   "filament": "PLA Matte Rust / Burgundy",
+   "filament": "PLA Matte Plum",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -777,9 +780,9 @@
   {
    "name": "t06_c0",
    "plate": "t06",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -790,9 +793,9 @@
   {
    "name": "t06_c1",
    "plate": "t06",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -803,9 +806,9 @@
   {
    "name": "t06_c2",
    "plate": "t06",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -816,9 +819,9 @@
   {
    "name": "t06_c3",
    "plate": "t06",
-   "color": "#7C2E22",
+   "color": "#54203F",
    "finish": "matte",
-   "filament": "PLA Matte Rust / Burgundy",
+   "filament": "PLA Matte Plum",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -829,9 +832,9 @@
   {
    "name": "t07_c0",
    "plate": "t07",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -842,9 +845,9 @@
   {
    "name": "t07_c2",
    "plate": "t07",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -855,9 +858,9 @@
   {
    "name": "t07_c3",
    "plate": "t07",
-   "color": "#7C2E22",
+   "color": "#54203F",
    "finish": "matte",
-   "filament": "PLA Matte Rust / Burgundy",
+   "filament": "PLA Matte Plum",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -868,9 +871,9 @@
   {
    "name": "t08_c0",
    "plate": "t08",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -881,9 +884,9 @@
   {
    "name": "t08_c1",
    "plate": "t08",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -894,9 +897,9 @@
   {
    "name": "t09_c0",
    "plate": "t09",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -907,9 +910,9 @@
   {
    "name": "t09_c1",
    "plate": "t09",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -920,9 +923,9 @@
   {
    "name": "t10_c0",
    "plate": "t10",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -933,9 +936,9 @@
   {
    "name": "t10_c1",
    "plate": "t10",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -946,9 +949,9 @@
   {
    "name": "t11_c0",
    "plate": "t11",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -959,9 +962,9 @@
   {
    "name": "t11_c1",
    "plate": "t11",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -972,9 +975,9 @@
   {
    "name": "t12_c0",
    "plate": "t12",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -985,9 +988,9 @@
   {
    "name": "t12_c1",
    "plate": "t12",
-   "color": "#C98B5E",
+   "color": "#F0A057",
    "finish": "matte",
-   "filament": "PLA Matte Clay / Caramel",
+   "filament": "PLA Matte Mandarin / Apricot",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -998,9 +1001,9 @@
   {
    "name": "t12_c2",
    "plate": "t12",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1011,9 +1014,9 @@
   {
    "name": "t13_c0",
    "plate": "t13",
-   "color": "#E4D2B0",
+   "color": "#F6DCA8",
    "finish": "matte",
-   "filament": "PLA Matte Sand / Latte",
+   "filament": "PLA Matte Sand / Cream",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -1024,9 +1027,9 @@
   {
    "name": "t13_c2",
    "plate": "t13",
-   "color": "#B4512E",
+   "color": "#D24A3A",
    "finish": "matte",
-   "filament": "PLA Matte Terracotta",
+   "filament": "PLA Matte Scarlet / Coral",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",

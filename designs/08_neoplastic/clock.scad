@@ -58,8 +58,8 @@ module black()  {
 }
 module white() { difference() { plate(); } }
 
-module hour_hand()   { hand("baton", "hour",   56, 6.0); }
-module minute_hand() { hand("baton", "minute", 82, 4.2); }
+module hour_hand()   { hand("baton", "hour",   56, 7.0); }
+module minute_hand() { hand("baton", "minute", 82, 4.8); }
 module second_hand() { hand("needle","second", 86, 1.4, t = 0.8); }
 
 if (PART == "white")    white();

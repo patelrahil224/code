@@ -2,29 +2,104 @@
   "id": "04",
   "name": "TERRAIN",
   "frame": "The clock as a landscape (an atoll)",
-  "methods": ["Cartography: contour terraces + hypsometric tint", "Procedural height field (fBm + 12 summits)", "TRIZ 32 Colour change by height", "Analogy: summits = hours, lagoon = centre"],
-  "size_mm": [240, 240],
+  "methods": [
+    "Bathymetric charts (far-domain analogy)",
+    "Domain-warped noise contours",
+    "TRIZ 32 Colour change (by height)",
+    "Hours as summits"
+  ],
+  "size_mm": [
+    240,
+    240
+  ],
   "face_z": 3,
-  "wall": "#e4e1da",
+  "wall": "#D9CFBE",
   "parts": [
-    {"name": "water", "role": "body", "color": "#2F6F8F", "finish": "satin", "filament": "PLA Basic Blue-Grey / Ocean", "ams": 1},
-    {"name": "green", "role": "body", "color": "#7FA36B", "finish": "matte", "filament": "PLA Matte Grass/Sage Green", "ams": 2},
-    {"name": "sand",  "role": "body", "color": "#C9B48A", "finish": "matte", "filament": "PLA Matte Desert Tan", "ams": 3, "above_hands": true},
-    {"name": "snow",  "role": "body", "color": "#F2F0EA", "finish": "matte", "filament": "PLA Matte Ivory White", "ams": 4, "above_hands": true},
-    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 58, "color": "#232323", "finish": "satin", "filament": "PLA Black"},
-    {"name": "minute", "role": "hand", "kind": "minute", "length": 86, "color": "#232323", "finish": "satin", "filament": "PLA Black"},
-    {"name": "second", "role": "hand", "kind": "second", "length": 88, "color": "#D9502E", "finish": "satin", "filament": "PLA Orange (optional)"},
-    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
-    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+    {
+      "name": "deep",
+      "role": "body",
+      "color": "#0F2C4C",
+      "finish": "matte",
+      "filament": "PLA Matte Dark Blue",
+      "ams": 1,
+      "one_piece": true
+    },
+    {
+      "name": "shelf",
+      "role": "body",
+      "color": "#1F6A8C",
+      "finish": "matte",
+      "filament": "PLA Matte Marine Blue",
+      "ams": 2
+    },
+    {
+      "name": "shoal",
+      "role": "body",
+      "color": "#6DB9BC",
+      "finish": "matte",
+      "filament": "PLA Matte Ice Blue / Teal",
+      "ams": 3
+    },
+    {
+      "name": "reef",
+      "role": "body",
+      "color": "#F3E8D2",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory White",
+      "ams": 4,
+      "above_hands": true
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 58,
+      "color": "#EE6C43",
+      "finish": "satin",
+      "filament": "PLA Matte Mandarin Orange"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 86,
+      "color": "#EE6C43",
+      "finish": "satin",
+      "filament": "PLA Matte Mandarin Orange"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 86,
+      "color": "#F3E8D2",
+      "finish": "satin",
+      "filament": "PLA Matte Ivory White"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
   ],
   "print": {
-    "orientation": "Face up. Load the 4 bodies as one object with 4 parts (AMS 1–4). Colour changes are by height, so purge is small.",
+    "orientation": "Face up. Four parts, one object; colour changes only with height (3 filament changes).",
     "layer_height": 0.2,
     "walls": 2,
     "top_bottom": "4 / 3",
     "infill": "10% gyroid",
     "supports": "none",
     "hands": "0.12 mm, 100%",
-    "time_estimate": "~8 h (incl. ~140 colour changes)"
+    "time_estimate": "~10 h"
+  },
+  "studio": {
+    "furniture": "oak"
   }
 }

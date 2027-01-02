@@ -103,9 +103,14 @@ def cyl(name, r, h, loc, mat, rot=(0, 0, 0), verts=96, bevel=0.0):
 
 
 # ------------------------------------------------------------ materials
-def tile_material():
-    """Glossy off-white subway tiles, 150 x 75 mm, with recessed grout."""
-    m = principled("tiles", "#EFEBE4", rough=0.12, coat=0.3)
+def shade(h, k):
+    h = h.lstrip("#")
+    return "#" + "".join(f"{max(0, min(255, round(int(h[i:i + 2], 16) * k))):02x}" for i in (0, 2, 4))
+
+
+def tile_material(color="#EFEBE4"):
+    """Hand-glazed finger tiles, 38 x 150 mm, stacked upright, with recessed grout."""
+    m = principled("tiles", color, rough=0.12, coat=0.3)
     n, l = nodes(m)
     b = n["Principled BSDF"]
     sep = n.new("ShaderNodeSeparateXYZ")
@@ -114,15 +119,15 @@ def tile_material():
     l.new(sep.outputs["X"], comb.inputs["X"])
     l.new(sep.outputs["Z"], comb.inputs["Y"])
     br = n.new("ShaderNodeTexBrick")
-    br.offset = 0.5
+    br.offset = 0.0
     br.inputs["Scale"].default_value = 1.0
-    br.inputs["Brick Width"].default_value = 0.150
-    br.inputs["Row Height"].default_value = 0.075
-    br.inputs["Mortar Size"].default_value = 0.0022
+    br.inputs["Brick Width"].default_value = 0.038
+    br.inputs["Row Height"].default_value = 0.150
+    br.inputs["Mortar Size"].default_value = 0.0012
     br.inputs["Mortar Smooth"].default_value = 0.6
-    br.inputs["Color1"].default_value = srgb("#F1EDE6")
-    br.inputs["Color2"].default_value = srgb("#E7E1D8")
-    br.inputs["Mortar"].default_value = srgb("#CFC9BF")
+    br.inputs["Color1"].default_value = srgb(shade(color, 1.10))
+    br.inputs["Color2"].default_value = srgb(shade(color, 0.86))
+    br.inputs["Mortar"].default_value = srgb("#DDD5C8")
     l.new(comb.outputs[0], br.inputs["Vector"])
     l.new(br.outputs["Color"], b.inputs["Base Color"])
     rmix = n.new("ShaderNodeMapRange")
@@ -361,7 +366,7 @@ for i, p in enumerate(S["parts"]):
         mat = petg_material(p["color"])
         if p.get("finish") == "metal":   # silk-gold filament change
             b_ = mat.node_tree.nodes["Principled BSDF"]
-            b_.inputs["Metallic"].default_value = 1.0
+            b_.inputs["Metallic"].default_value = 0.70
             b_.inputs["Roughness"].default_value = 0.28
         if p.get("texture") == "stone":
             add_stone(mat)
@@ -371,7 +376,7 @@ for i, p in enumerate(S["parts"]):
             lo = Vector(map(min, lo, w))
             hi = Vector(map(max, hi, w))
     elif p["finish"] == "metal":   # silk-gold accent: satin metal
-        mat = principled(f"p{i}", p["color"], rough=0.24, metal=1.0)
+        mat = principled(f"p{i}", p["color"], rough=0.28, metal=0.70)
         smooth(o, 32)
     else:
         r, c = FIN.get(p["finish"], FIN["satin"])
@@ -385,10 +390,11 @@ LUXE = S.get("style") == "luxe"
 cube("counter", (2.4, 0.62, 0.03), (0, WALL_Y - 0.31, -0.015),
      travertine_material() if LUXE else oak_material(), bevel=0.003)
 # tiled wall
-tiles = plaster_material() if LUXE else tile_material()
+tiles = tile_material(S.get("tiles", "#EFEBE4"))
 cube("wall", (2.4, 0.02, 1.6), (0, WALL_Y + 0.01, 0.8), tiles)
 # side wall far left (window reveal) so the light has a source edge
-cube("sidewall", (0.02, 1.2, 1.6), (-1.0, WALL_Y - 0.6, 0.8), principled("paint", "#E9E4DC", rough=0.8))
+side = cube("sidewall", (0.02, 1.2, 1.6), (-1.0, WALL_Y - 0.6, 0.8), principled("paint", "#E9E4DC", rough=0.8))
+side.visible_shadow = False      # the sun comes through it
 
 # vessel basin with a wall-mounted chrome spout
 ceramic = (principled("stone", "#E6DCCB", rough=0.45, coat=0.1) if LUXE
@@ -446,8 +452,14 @@ def area(name, energy, size, loc, kelvin_rgb, target):
 
 
 centre = (lo + hi) / 2
-area("window", 120, (1.1, 1.3), (-0.98, -0.45, 0.75), (0.93, 0.97, 1.0), (0, 0, 0.08))
-area("ceiling", 25, (0.6, 0.6), (0.1, -0.5, 1.45), (1.0, 0.86, 0.70), (0, 0, 0))
+area("window", 34, (1.1, 1.3), (-0.98, -0.45, 0.75), (0.93, 0.97, 1.0), (0, 0, 0.08))
+# low sun through that window: crisp relief, long soft shadows
+sl = bpy.data.lights.new("sun", "SUN")
+sl.energy, sl.angle, sl.color = 4.2, math.radians(2.4), (1.0, 0.92, 0.80)
+so = bpy.data.objects.new("sun", sl)
+sc.collection.objects.link(so)
+so.rotation_euler = Vector((0.80, 0.50, -0.60)).to_track_quat("-Z", "Y").to_euler()
+area("ceiling", 12, (0.6, 0.6), (0.1, -0.5, 1.45), (1.0, 0.86, 0.70), (0, 0, 0))
 area("bounce", 10, (1.5, 0.8), (0.6, -1.4, 0.4), (1.0, 0.95, 0.9), (0, 0, 0.1))
 
 world = bpy.data.worlds.new("w")
@@ -477,7 +489,7 @@ sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
 sc.cycles.samples = S.get("samples", 160)
 sc.cycles.use_adaptive_sampling = True
-sc.cycles.adaptive_threshold = 0.015
+sc.cycles.adaptive_threshold = 0.05
 sc.cycles.use_denoising = True
 try:
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -486,9 +498,9 @@ except Exception:
 sc.cycles.max_bounces = 8
 sc.cycles.transmission_bounces = 8
 sc.cycles.sample_clamp_indirect = 6
-sc.view_settings.view_transform = "AgX"
-sc.view_settings.look = "AgX - Medium High Contrast"
-sc.view_settings.exposure = S.get("exposure", -0.8 if S.get("style") == "luxe" else -0.35)
+sc.view_settings.view_transform = "Khronos PBR Neutral"     # true filament colours
+sc.view_settings.look = "None"
+sc.view_settings.exposure = S.get("exposure", -1.15)
 sc.render.resolution_x, sc.render.resolution_y = S.get("res", [1600, 1200])
 sc.render.filepath = S["out"]
 sc.render.image_settings.file_format = "JPEG"

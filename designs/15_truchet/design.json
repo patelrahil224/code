@@ -2,21 +2,86 @@
   "id": "15",
   "name": "TRUCHET",
   "frame": "The clock as a labyrinth",
-  "methods": ["Truchet tiling (Smith quarter-arc variant)", "Seeded generative design: unique yet reproducible", "Labyrinth walk analogy; hours = closed tiles", "Two-colour terracotta + bone"],
-  "size_mm": [236, 236],
+  "methods": [
+    "Truchet / Smith quarter-arc tiles",
+    "Parity two-colouring (islands and sea)",
+    "Seeded randomness: every clock unique",
+    "Hours as calm discs in the maze"
+  ],
+  "size_mm": [
+    236,
+    236
+  ],
   "face_z": 3,
-  "wall": "#efe9df",
+  "wall": "#DCCFB8",
   "parts": [
-    {"name": "plate",  "role": "body", "color": "#B5523B", "finish": "matte", "filament": "PLA Matte Terracotta", "ams": 1},
-    {"name": "paths",  "role": "body", "color": "#F3EBDD", "finish": "matte", "filament": "PLA Matte Bone White", "ams": 2},
-    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 58, "color": "#1E1E1E", "finish": "matte", "filament": "PLA Matte Black"},
-    {"name": "minute", "role": "hand", "kind": "minute", "length": 92, "color": "#1E1E1E", "finish": "matte", "filament": "PLA Matte Black"},
-    {"name": "second", "role": "hand", "kind": "second", "length": 94, "color": "#F3EBDD", "finish": "matte", "filament": "PLA Bone (optional)"},
-    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
-    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+    {
+      "name": "plate",
+      "role": "body",
+      "color": "#1D2B44",
+      "finish": "matte",
+      "filament": "PLA Matte Dark Blue",
+      "ams": 1
+    },
+    {
+      "name": "island",
+      "role": "body",
+      "color": "#C95B3B",
+      "finish": "matte",
+      "filament": "PLA Matte Terracotta",
+      "ams": 2
+    },
+    {
+      "name": "paths",
+      "role": "body",
+      "color": "#F5EBD8",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory White",
+      "ams": 3,
+      "above_hands": true
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 56,
+      "color": "#F5EBD8",
+      "finish": "satin",
+      "filament": "PLA Matte Ivory White"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 90,
+      "color": "#F5EBD8",
+      "finish": "satin",
+      "filament": "PLA Matte Ivory White"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 92,
+      "color": "#F2B544",
+      "finish": "satin",
+      "filament": "PLA Matte Mandarin / Saffron"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
   ],
   "print": {
-    "orientation": "Face up, plate + paths as one object (AMS 1/2).",
+    "orientation": "Face up. Three parts, one object.",
     "layer_height": 0.2,
     "walls": 2,
     "top_bottom": "4 / 3",
@@ -25,5 +90,8 @@
     "hands": "0.12 mm, 100%",
     "time_estimate": "~5 h",
     "variation": "Set SEED in the Customizer for a different labyrinth."
+  },
+  "studio": {
+    "furniture": "walnut"
   }
 }

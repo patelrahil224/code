@@ -2,7 +2,8 @@
 // Florence Nightingale's polar-area "rose" (1858) as an outline: twelve
 // equal-angle wedges, one per hour, whose radius grows 7.2 % per hour
 // (r = 62·1.072^h). The silhouette spirals like a nautilus and IS the data.
-// Wedges also step up 0.18 mm per hour and darken through four AMS tints.
+// Wedges also step up 0.18 mm per hour and deepen from dawn peach to night
+// plum through four AMS tints.
 // The minute hand overruns the small early wedges: time exceeding the chart.
 include <../../lib/clock.scad>
 
@@ -56,11 +57,11 @@ module tint_part(t) {
     if (t == 3) base();
 }
 
-module hour_hand()   { hand("baton",  "hour",   50, 5.0); }
-module minute_hand() { hand("baton",  "minute", 96, 3.4); }
+module hour_hand()   { hand("sword",  "hour",   52, 7.0); }
+module minute_hand() { hand("sword",  "minute", 96, 5.6); }
 module second_hand() { hand("needle", "second", 100, 1.2, t = 0.8); }
 
-TINTS = ["#CFE8E4", "#7FC1B8", "#2E8C84", "#0F4C4A"];
+TINTS = ["#F3B562", "#EA7A3C", "#C23A38", "#5A1E38"];
 if (PART == "tint1")    tint_part(0);
 if (PART == "tint2")    tint_part(1);
 if (PART == "tint3")    tint_part(2);
@@ -72,7 +73,7 @@ if (PART == "foot")     foot(false);
 if (PART == "foot_key") foot(true);
 if (PART == "assembly") {
     for (t = [0:3]) color(TINTS[t]) tint_part(t);
-    color("#1A1A1A") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
-    color("#1A1A1A") place_hand(57, FACE_Z + MIN_Z) minute_hand();
-    color("#E4572E") place_hand(180, FACE_Z + SEC_Z) second_hand();
+    color("#FBF3E4") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
+    color("#FBF3E4") place_hand(57, FACE_Z + MIN_Z) minute_hand();
+    color("#2A1420") place_hand(180, FACE_Z + SEC_Z) second_hand();
 }

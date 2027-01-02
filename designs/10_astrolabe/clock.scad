@@ -1,11 +1,11 @@
 // 10 · ASTROLABE — "the clock as an instrument"
 // Mater with a raised limb (72 graduations, Roman hours), a dark tympan
 // engraved with almucantar circles and azimuth arcs, and a pierced brass
-// rete (eccentric ecliptic ring + flame star pointers) laid on top
+// rete (eccentric ecliptic ring + curling star tendrils) laid on top
 // (TRIZ 7 Nesting). The hour hand is a sun, the minute hand a moon.
 include <../../lib/clock.scad>
 
-PART   = "assembly";   // mater | tympan | rete | hour | minute | second | foot | foot_key
+PART   = "assembly";   // mater | tympan | rete | marks | hour | minute | second | foot | foot_key
 R      = 118;
 MATER  = 2.0;
 TYMP   = 1.0;
@@ -25,12 +25,7 @@ module mater() {
                 translate([0, 12]) circle(r = 8, $fn = 48);
             }
         }
-        // graduations: 72 x 5°, long at hours
-        for (i = [0:71]) rotate(ca(i * 5)) translate([LIMB_R + 2, -0.45, 7.4])
-            cube([i % 6 == 0 ? 6.5 : 3.2, 0.9, 2]);
-        for (h = [1:12]) rotate(hour_ang(h)) translate([LIMB_R + 13, 0, 7.4]) rotate(-90)
-            linear_extrude(2) text(["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][h-1],
-                                   size = 4.2, font = "Liberation Serif:style=Bold", halign = "center", valign = "center");
+        marks(7.4, 2);
         // suspension hole in the throne (decorative shackle)
         translate([0, R + 8, -1]) cylinder(r = 4, h = 12, $fn = 48);
         movement_cut(FACE_Z, pocket = false);
@@ -56,27 +51,49 @@ module tympan() {
     }
 }
 
-// flame-shaped star pointer from p (on the rete) to tip q
-module flame(p, q, w = 4) {
-    d = q - p; L = norm(d); a = atan2(d[1], d[0]);
-    translate(p) rotate(a) polygon([for (t = [0:0.1:1]) [L*t, w/2*(1-t)*(1 + 0.6*sin(t*360))],
-                                    for (t = [1:-0.1:0]) [L*t, -w/2*(1-t)]]);
+// star pointers as on Gothic astrolabes: a tendril grows out of the ecliptic
+// ring, curls, and ends in a point that marks one star. Roots sit on the ring,
+// so the rete is one connected piece.
+EC = [0, 20];  ER = 62;                 // ecliptic centre and radius
+function bez(p, c, q, t) = (1-t)*(1-t)*p + 2*t*(1-t)*c + t*t*q;
+module tendril(f, tip, curl, w = 5.2) {  // f: root angle on the ring, tip: [x, y]
+    p = EC + polar(ER, f); d = tip - p; L = norm(d);
+    c = p + d * 0.45 + [-d[1], d[0]] * curl;
+    n = 18;
+    pts = [for (i = [0:n]) bez(p, c, tip, i / n)];
+    nrm = [for (i = [0:n]) let(u = pts[min(i+1, n)] - pts[max(i-1, 0)]) [-u[1], u[0]] / norm(u)];
+    wid = [for (i = [0:n]) let(t = i / n) w/2 * (1 - t) * (1 + 0.55 * sin(t * 250)) + 0.45];
+    polygon(concat([for (i = [0:n]) pts[i] + nrm[i] * wid[i]], [for (i = [n:-1:0]) pts[i] - nrm[i] * wid[i]]));
+    translate(p) circle(r = w * 0.62, $fn = 28);
 }
-STARS = [[[0,66],[14,82]], [[-40,52],[-55,66]], [[52,30],[72,36]], [[-62,-8],[-84,-14]],
-         [[38,-46],[54,-64]], [[-30,-58],[-40,-80]], [[66,-14],[88,-20]], [[-58,32],[-78,46]],
-         [[12,-66],[16,-88]], [[60,52],[70,70]]];
+// every tendril curls the same way round, like a wheel of flames: mirrored pairs read as a face
+STARS = concat([for (f = [176, 206, 234, 262, 290, 318, 346]) [f, polar(89, f < 200 || f > 340 ? f + 14 : f + 17), 0.26]],
+               [for (f = [15, 65, 115, 165, 215, 265, 315]) [f, EC + polar(33, f + 34), 0.30]]);
 module rete() {
     translate([0, 0, FACE_Z]) difference() {
-        linear_extrude(RETE_T) union() {
-            ring2d(LIMB_R - 0.3, LIMB_R - 4.5);                      // rim
-            translate([0, 20]) ring2d(64, 60.5);                      // ecliptic (eccentric)
-            ring2d(17, 10);                                           // hub ring (around the nut)
-            for (a = [0, 90, 180, 270]) rotate(a) translate([12, -1.3]) square([LIMB_R - 15, 2.6]);  // equatorial bars
-            translate([0, 20]) for (i = [0:71]) rotate(i * 5)      // ecliptic zodiac teeth
-                translate([60.5, -0.45]) square([2.2, 0.9]);
-            for (s = STARS) flame(s[0], s[1]);
+        union() {
+            linear_extrude(RETE_T - 0.4) rete2d();
+            linear_extrude(RETE_T) offset(delta = -0.35) rete2d();     // softened arris
         }
         movement_cut(RETE_T + 1, pocket = false);
+    }
+}
+module rete2d() {
+    ring2d(LIMB_R - 0.3, LIMB_R - 4.5);                       // rim
+    translate(EC) ring2d(ER + 2, ER - 2);                      // ecliptic (eccentric)
+    ring2d(17, 10);                                            // hub ring (around the nut)
+    for (a = [0, 90, 180, 270]) rotate(a) translate([12, -1.3]) square([LIMB_R - 15, 2.6]);   // equatorial bars
+    translate(EC) for (i = [0:71]) rotate(i * 5) translate([ER + 1.5, -0.45]) square([i % 6 == 0 ? 3.6 : 2.2, 0.9]);
+    for (s = STARS) tendril(s[0], s[1], s[2]);
+}
+
+// graduations and hour numerals: a flush dark inlay in the brass limb
+module marks(z = 7.4, h = 0.6) {
+    translate([0, 0, z]) linear_extrude(h) {
+        for (i = [0:71]) rotate(ca(i * 5)) translate([LIMB_R + 2.4, -0.5]) square([i % 6 == 0 ? 4.6 : 2.8, 1.0]);
+        for (h = [1:12]) rotate(hour_ang(h)) translate([LIMB_R + 12, 0]) rotate(-90)
+            text(["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][h-1],
+                 size = 5.6, font = "Liberation Serif:style=Bold", halign = "center", valign = "center");
     }
 }
 
@@ -87,6 +104,7 @@ module second_hand() { hand("needle","second", 92, 1.2, t = 0.8); }
 if (PART == "mater")    mater();
 if (PART == "tympan")   tympan();
 if (PART == "rete")     rete();
+if (PART == "marks")    marks();
 if (PART == "hour")     hour_hand();
 if (PART == "minute")   minute_hand();
 if (PART == "second")   second_hand();
@@ -95,7 +113,8 @@ if (PART == "foot_key") foot(true);
 if (PART == "assembly") {
     color("#B08D57") mater();
     color("#1C2B4A") tympan();
-    color("#C9A45C") rete();
+    color("#E2BC68") rete();
+    color("#1C2B4A") marks();
     color("#D4AF37") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
     color("#D9D9D9") place_hand(57, FACE_Z + MIN_Z) minute_hand();
     color("#D4AF37") place_hand(180, FACE_Z + SEC_Z) second_hand();

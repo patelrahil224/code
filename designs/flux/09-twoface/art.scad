@@ -14,7 +14,7 @@ CIRCLE_R = 68;                // picture A
 DIAMOND  = 84;                // picture B: half-diagonal
 MIN_PIECE= 2.5;                 // shortest picture piece along a prism (mm)
 KEYHOLES = [[-55, 40], [55, 40]];
-COLOURS  = ["#F2EEE6", "#E8664A", "#1F8A8A"];  // field, coral, teal
+COLOURS  = ["#F6F1E6", "#EC5A3C", "#12807F"];  // field, coral, teal
 $fn = 200;
 
 module outline() offset(r = CORNER_R) offset(delta = -CORNER_R) square(S, center = true);

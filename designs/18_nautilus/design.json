@@ -2,28 +2,105 @@
   "id": "18",
   "name": "NAUTILUS",
   "frame": "The clock as growth by proportion",
-  "methods": ["Golden logarithmic spiral (×φ per quarter turn)", "Biomimicry: chambered nautilus septa", "Hours repeat at every scale (self-similarity)", "Asymmetric silhouette around a true pole"],
-  "size_mm": [206, 150],
+  "methods": [
+    "Measured nautilus growth (×1.33 per quarter turn)",
+    "Septa on the hour angles, self-similar",
+    "TRIZ 4 Asymmetry",
+    "Tonal gradient by age"
+  ],
+  "size_mm": [
+    206,
+    150
+  ],
   "face_z": 3,
-  "wall": "#d9dfe0",
+  "wall": "#9FB2AE",
   "parts": [
-    {"name": "shell",  "role": "body", "color": "#F2EAE0", "finish": "satin", "filament": "PLA Silk/Satin Pearl White", "ams": 1},
-    {"name": "septa",  "role": "body", "color": "#9A6B3F", "finish": "silk",  "filament": "PLA Silk Bronze / Copper", "ams": 2},
-    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 56, "color": "#3B2A1E", "finish": "satin", "filament": "PLA Dark Brown"},
-    {"name": "minute", "role": "hand", "kind": "minute", "length": 92, "color": "#3B2A1E", "finish": "satin", "filament": "PLA Dark Brown"},
-    {"name": "second", "role": "hand", "kind": "second", "length": 96, "color": "#9A6B3F", "finish": "silk", "filament": "PLA Silk Copper (optional)"},
-    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
-    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+    {
+      "name": "shell",
+      "role": "body",
+      "color": "#33201D",
+      "finish": "satin",
+      "filament": "PLA Matte Dark Chocolate",
+      "ams": 1,
+      "above_hands": true,
+      "one_piece": true
+    },
+    {
+      "name": "pearl",
+      "role": "body",
+      "color": "#F5E7D0",
+      "finish": "satin",
+      "filament": "PLA Matte Ivory White",
+      "ams": 2
+    },
+    {
+      "name": "apricot",
+      "role": "body",
+      "color": "#EFA566",
+      "finish": "satin",
+      "filament": "PLA Matte Apricot / Mandarin",
+      "ams": 3
+    },
+    {
+      "name": "coral",
+      "role": "body",
+      "color": "#CC4F38",
+      "finish": "satin",
+      "filament": "PLA Matte Terracotta / Scarlet",
+      "ams": 4
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 54,
+      "color": "#33201D",
+      "finish": "satin",
+      "filament": "PLA Matte Dark Chocolate"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 90,
+      "color": "#33201D",
+      "finish": "satin",
+      "filament": "PLA Matte Dark Chocolate"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 92,
+      "color": "#EFA566",
+      "finish": "satin",
+      "filament": "PLA Matte Apricot / Mandarin"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
   ],
   "print": {
-    "orientation": "Face up, shell + septa one object (AMS 1/2).",
+    "orientation": "Face up. Four parts, one object.",
     "layer_height": 0.16,
     "walls": 3,
     "top_bottom": "4 / 4",
     "infill": "15% gyroid",
     "supports": "none",
     "hands": "0.12 mm, 100%",
-    "time_estimate": "~4 h",
+    "time_estimate": "~8 h",
     "balance": "The shell is asymmetric: hang it from the keyhole foot nearest the top of the silhouette, or add a 20 g coin in the large chamber back pocket to level it."
+  },
+  "studio": {
+    "furniture": "walnut"
   }
 }

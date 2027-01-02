@@ -4,9 +4,27 @@
  "frame": "The stand as a woven light cage",
  "one_second_read": "a gold wire cage around the brush on a charcoal drum",
  "material": "matte PETG or PLA drum, silk gold above (one AMS colour change)",
- "colour": {"name": "matte charcoal", "hex": "#2B2A28"},
- "split_colour": {"name": "silk gold", "hex": "#C9A45C", "finish": "metal"},
- "process": {"layer_height": 0.16, "walls": 4, "top_bottom_layers": 6, "infill": "25 % gyroid (heft)",
-             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
- "supported_overhangs": []
+ "colour": {
+  "name": "matte charcoal",
+  "hex": "#2B2A28"
+ },
+ "split_colour": {
+  "name": "silk gold",
+  "hex": "#DDAF55",
+  "finish": "metal"
+ },
+ "process": {
+  "layer_height": 0.16,
+  "walls": 4,
+  "top_bottom_layers": 6,
+  "infill": "25 % gyroid (heft)",
+  "supports": "none",
+  "orientation": "as modelled, flat side down",
+  "brim": "none"
+ },
+ "supported_overhangs": [],
+ "photo": {
+  "backdrop": "#B9A896",
+  "tiles": "#7E9188"
+ }
 }

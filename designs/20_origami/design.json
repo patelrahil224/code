@@ -2,17 +2,68 @@
   "id": "20",
   "name": "ORIGAMI",
   "frame": "The clock as a folded sheet",
-  "methods": ["Origami tessellation (waterbomb / Yoshimura, Ron Resch)", "Hour lines = valley folds", "Exact planar facets (polyhedron prisms)", "Monochrome: light is the colour"],
-  "size_mm": [236, 236],
-  "face_z": 3,
-  "wall": "#c9ccc7",
+  "methods": [
+    "Origami tessellation (waterbomb / Yoshimura, Ron Resch)",
+    "Hour lines = valley folds",
+    "Exact planar facets (polyhedron prisms)",
+    "Monochrome: light is the colour"
+  ],
+  "size_mm": [
+    238,
+    238
+  ],
+  "face_z": 9,
+  "wall": "#3E5568",
   "parts": [
-    {"name": "sheet",  "role": "body", "color": "#F4F1EC", "finish": "matte", "filament": "PLA Matte Ivory White (or a pastel)", "ams": 1},
-    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 58, "color": "#2F3136", "finish": "matte", "filament": "PLA Matte Graphite"},
-    {"name": "minute", "role": "hand", "kind": "minute", "length": 86, "color": "#2F3136", "finish": "matte", "filament": "PLA Matte Graphite"},
-    {"name": "second", "role": "hand", "kind": "second", "length": 90, "color": "#C8553D", "finish": "matte", "filament": "PLA Terracotta (optional)"},
-    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
-    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+    {
+      "name": "sheet",
+      "role": "body",
+      "color": "#F4F1EC",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory White",
+      "ams": 1,
+      "above_hands": false,
+      "one_piece": true
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 56,
+      "color": "#D9532C",
+      "finish": "matte",
+      "filament": "PLA Matte Mandarin Orange"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 85,
+      "color": "#D9532C",
+      "finish": "matte",
+      "filament": "PLA Matte Mandarin Orange"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 86,
+      "color": "#2B3440",
+      "finish": "satin",
+      "filament": "PLA Matte Charcoal"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
   ],
   "print": {
     "orientation": "Face up, single colour.",
@@ -23,6 +74,13 @@
     "supports": "none",
     "ironing": "Top surfaces — gives each facet a paper sheen",
     "hands": "0.12 mm, 100%",
-    "time_estimate": "~6 h"
+    "time_estimate": "~9 h"
+  },
+  "studio": {
+    "furniture": "oak",
+    "light": {
+      "rake": 0.55,
+      "sky": 0.7
+    }
   }
 }

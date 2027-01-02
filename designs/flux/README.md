@@ -26,9 +26,9 @@ printed keyhole slots.
 ![XL contact sheet](../../gallery/flux/contact_sheet_xl.png)
 
 Ten more designs, same method, up to 1000 mm: DIFFUSER (a working acoustic diffuser), GIRIH (Hankin star pattern),
-FACET (a white moon that appears in raking light), RIBBON (a shaped cut-paper brushstroke), DAYLIGHT (a year of daylight
-at 52° N), CHLADNI (sound made visible), FROST (space-colonisation growth), METAMORPH (squares → circles → stars),
-CELLS (Voronoi domes on jigsaw tiles), VORTEX (a spiral galaxy seen at an angle).
+FACET (an ivory moon whose craters appear in raking light), RIBBON (a shaped cut-paper brushstroke), DAYLIGHT (a year of daylight
+at 52° N), CHLADNI (sound made visible in gold), FROST (space-colonisation growth), METAMORPH (squares → circles → stars),
+CELLS (Voronoi domes on jigsaw tiles), VORTEX (a spiral galaxy with frayed, nebula-like arms).
 
 **How the tiles become one piece** (full guide: [`docs/ASSEMBLY-flux-xl.md`](../../docs/ASSEMBLY-flux-xl.md)):
 - Tiles ≤ 250 mm butt edge to edge with sharp front edges; printed **teardrop dowel holes** (pins, alignment + flush face)
@@ -56,12 +56,12 @@ Fifteen briefs were drafted; the ten strongest were kept and then refined in a v
 ## Repository map (this collection)
 ```
 lib/wallart.scad              every shared number (bed, depth cap, minima, keyhole, screw) + keyhole module
-designs/flux/NN-name/         art.scad · data.scad (generated) · meta.json · README · render.png · stl/ · *.3mf
+designs/flux/NN-name/         art.scad · data.scad (generated) · meta.json · README · render.png · detail · room.jpg · stl/ · *.3mf
 tools/flux/build.py           generator → STL per colour (OpenSCAD → CSG → Manifold) → checks → 3MF → render
 tools/flux/check.py           every rule from docs/SPEC-flux.md as an automatic check
 tools/flux/gen_*.py           seeded generators (stream, ripple, weave, fin) and gen_xl_*.py (designs 11–20)
 tools/flux/xl.py              XL layout engine: tiles, seams, pins, keys, keyholes, per-tile clipping
-tools/flux/render_blender.py  studio render: raking light, true colours, light switch as scale cue
+tools/studio.py               photo studio shared with the clocks: hero, close-up, room; true filament colours
 tools/flux/contact_sheet.py · gen_docs.py · morph_check.py · lib.py · gen_util.py
 tests/flux/test_checks.py     each check is fed a deliberately broken sample and must fail
 calibration/keyhole_test.scad keyhole fit test + screw-depth shim (print this first)
@@ -72,7 +72,7 @@ docs/SPEC-flux-xl.md · DESIGN_BRIEFS-flux-xl.md · PLAN-flux-xl.md · REVIEW-fl
 
 ## Rebuild
 ```bash
-pip install manifold3d trimesh shapely scikit-image pillow numpy   # + OpenSCAD and Blender on PATH
+pip install manifold3d trimesh shapely scikit-image pillow numpy bpy   # + OpenSCAD on PATH
 python3 tools/flux/build.py                 # all 10: generate, export, check, 3MF, render
 python3 tools/flux/build.py 03 --no-render  # one design, no render
 python3 tools/flux/build.py --check         # checks only (+ morphological box)

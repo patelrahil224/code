@@ -9,7 +9,7 @@ include <data.scad>
 PART     = "assembly";        // "ground" | "a" | "b" | "c" | "assembly"
 BASE_T   = 8;                 // hexagon slab (>= KH_MIN_T); must match gen_weave.py
 KEYHOLES = [[-55, 40], [55, 40]];
-COLOURS  = ["#2E2B29", "#E6DCC8", "#9E4426", "#C48A2C"];  // charcoal, linen, rust, ochre
+COLOURS  = ["#1F2E33", "#F0E5CF", "#C04A2B", "#E2A23A"];  // charcoal, linen, rust, ochre
 
 module shape(list) for (p = list) polygon(p[0], p[1]);
 module ground() with_keyholes(KEYHOLES) linear_extrude(BASE_T) shape(HEX);

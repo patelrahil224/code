@@ -24,9 +24,9 @@ TILE_GRID = 160               # jigsaw: cells are assigned to 160 mm squares by 
 GRID_OFFSETS = [0, 20, 40, 60, 80, 100, 120, 140]   # tried in order
 BASE_T = 9.0
 COLOURS = [("#2B2A28", "PLA Matte Charcoal", "matte"),
-           ("#2E7D7A", "PLA Matte Teal", "matte"),
-           ("#9DB08C", "PLA Matte Sage", "matte"),
-           ("#E3CFA6", "PLA Matte Sand", "matte")]
+           ("#1C7C7D", "PLA Matte Teal", "matte"),
+           ("#9CC08F", "PLA Matte Sage", "matte"),
+           ("#F6D9A0", "PLA Matte Sand", "matte")]
 
 
 def poisson(rng, r, k=30):
@@ -110,7 +110,7 @@ def main():
         raise SystemExit("no jigsaw grid offset joins every seam")
     print(f"   jigsaw grid offset {off} mm")
     meta = {"id": "19", "name": "CELLS", "frame": "The panel as living tissue under a microscope",
-            "read": "cells, pebbles, a honeycomb of domes", "generator": "tools/flux/gen_xl_cells.py", "wall": "#d2cec6",
+            "read": "cells, pebbles, a honeycomb of domes", "generator": "tools/flux/gen_xl_cells.py", "wall": "#B9744F", "studio": {"furniture": "walnut"},
             "print": {"orientation": "face up, one tile per plate (same 4 AMS slots)", "layer_height": 0.16, "walls": 3,
                       "top_bottom": "5 / 4", "infill": "10% gyroid", "supports": "none",
                       "colour_changes": "cells of up to 3 colours share each tile's dome layers (≤ 3 changes per layer)"}}

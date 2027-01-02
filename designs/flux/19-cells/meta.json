@@ -4,7 +4,10 @@
  "frame": "The panel as living tissue under a microscope",
  "read": "cells, pebbles, a honeycomb of domes",
  "generator": "tools/flux/gen_xl_cells.py",
- "wall": "#d2cec6",
+ "wall": "#B9744F",
+ "studio": {
+  "furniture": "walnut"
+ },
  "print": {
   "orientation": "face up, one tile per plate (same 4 AMS slots)",
   "layer_height": 0.16,
@@ -1766,7 +1769,7 @@
   {
    "name": "t00_c1",
    "plate": "t00",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -1779,7 +1782,7 @@
   {
    "name": "t00_c2",
    "plate": "t00",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -1805,7 +1808,7 @@
   {
    "name": "t01_c2",
    "plate": "t01",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -1818,7 +1821,7 @@
   {
    "name": "t01_c3",
    "plate": "t01",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -1844,7 +1847,7 @@
   {
    "name": "t02_c1",
    "plate": "t02",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -1857,7 +1860,7 @@
   {
    "name": "t02_c2",
    "plate": "t02",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -1883,7 +1886,7 @@
   {
    "name": "t03_c3",
    "plate": "t03",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -1909,7 +1912,7 @@
   {
    "name": "t04_c1",
    "plate": "t04",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -1935,7 +1938,7 @@
   {
    "name": "t05_c1",
    "plate": "t05",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -1961,7 +1964,7 @@
   {
    "name": "t06_c1",
    "plate": "t06",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -1974,7 +1977,7 @@
   {
    "name": "t06_c2",
    "plate": "t06",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2000,7 +2003,7 @@
   {
    "name": "t07_c2",
    "plate": "t07",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2026,7 +2029,7 @@
   {
    "name": "t08_c2",
    "plate": "t08",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2039,7 +2042,7 @@
   {
    "name": "t08_c3",
    "plate": "t08",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2065,7 +2068,7 @@
   {
    "name": "t09_c3",
    "plate": "t09",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2091,7 +2094,7 @@
   {
    "name": "t10_c1",
    "plate": "t10",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2117,7 +2120,7 @@
   {
    "name": "t11_c1",
    "plate": "t11",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2143,7 +2146,7 @@
   {
    "name": "t12_c1",
    "plate": "t12",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2156,7 +2159,7 @@
   {
    "name": "t12_c2",
    "plate": "t12",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2182,7 +2185,7 @@
   {
    "name": "t13_c2",
    "plate": "t13",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2208,7 +2211,7 @@
   {
    "name": "t14_c3",
    "plate": "t14",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2234,7 +2237,7 @@
   {
    "name": "t15_c3",
    "plate": "t15",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2260,7 +2263,7 @@
   {
    "name": "t16_c2",
    "plate": "t16",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2273,7 +2276,7 @@
   {
    "name": "t16_c3",
    "plate": "t16",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2299,7 +2302,7 @@
   {
    "name": "t17_c3",
    "plate": "t17",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2325,7 +2328,7 @@
   {
    "name": "t18_c1",
    "plate": "t18",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2351,7 +2354,7 @@
   {
    "name": "t19_c1",
    "plate": "t19",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2377,7 +2380,7 @@
   {
    "name": "t20_c1",
    "plate": "t20",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2390,7 +2393,7 @@
   {
    "name": "t20_c2",
    "plate": "t20",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2416,7 +2419,7 @@
   {
    "name": "t21_c2",
    "plate": "t21",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2429,7 +2432,7 @@
   {
    "name": "t21_c3",
    "plate": "t21",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2455,7 +2458,7 @@
   {
    "name": "t22_c1",
    "plate": "t22",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2481,7 +2484,7 @@
   {
    "name": "t23_c1",
    "plate": "t23",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2507,7 +2510,7 @@
   {
    "name": "t24_c2",
    "plate": "t24",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2533,7 +2536,7 @@
   {
    "name": "t25_c2",
    "plate": "t25",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2546,7 +2549,7 @@
   {
    "name": "t25_c3",
    "plate": "t25",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2572,7 +2575,7 @@
   {
    "name": "t26_c3",
    "plate": "t26",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2598,7 +2601,7 @@
   {
    "name": "t27_c3",
    "plate": "t27",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2624,7 +2627,7 @@
   {
    "name": "t28_c1",
    "plate": "t28",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2650,7 +2653,7 @@
   {
    "name": "t29_c1",
    "plate": "t29",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2676,7 +2679,7 @@
   {
    "name": "t30_c2",
    "plate": "t30",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2689,7 +2692,7 @@
   {
    "name": "t30_c3",
    "plate": "t30",
-   "color": "#E3CFA6",
+   "color": "#F6D9A0",
    "finish": "matte",
    "filament": "PLA Matte Sand",
    "ams": 4,
@@ -2715,7 +2718,7 @@
   {
    "name": "t31_c1",
    "plate": "t31",
-   "color": "#2E7D7A",
+   "color": "#1C7C7D",
    "finish": "matte",
    "filament": "PLA Matte Teal",
    "ams": 2,
@@ -2728,7 +2731,7 @@
   {
    "name": "t31_c2",
    "plate": "t31",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,
@@ -2754,7 +2757,7 @@
   {
    "name": "t32_c2",
    "plate": "t32",
-   "color": "#9DB08C",
+   "color": "#9CC08F",
    "finish": "matte",
    "filament": "PLA Matte Sage",
    "ams": 3,

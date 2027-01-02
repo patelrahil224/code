@@ -11,8 +11,10 @@ movement from Amazon or the Bambu Lab Clock Kit.
 Each clock starts from a different answer to the question *"what is a clock?"*:
 a seed head, a repaired heirloom, a landscape, a record, a window, a dataset,
 a breath, a folded sheet… The CAD is fully parametric OpenSCAD, with Python
-generators for the mathematical fields, and every design has Blender renders,
-print-ready STL and multi-part 3MF files.
+generators for the mathematical fields, and every design has Blender renders
+(hero, close-up and in a room), print-ready STL and multi-part 3MF files.
+
+![Twelve of the designs in a room](gallery/rooms.jpg)
 
 <!-- GALLERY -->
 | [![PHYLLO](gallery/01_phyllo.jpg)](designs/01_phyllo/README.md) | [![KINTSUGI](gallery/02_kintsugi.jpg)](designs/02_kintsugi/README.md) | [![GUILLOCHÉ](gallery/03_guilloche.jpg)](designs/03_guilloche/README.md) | [![TERRAIN](gallery/04_terrain.jpg)](designs/04_terrain/README.md) |
@@ -68,8 +70,9 @@ designs/NN_name/          clock.scad · design.json · README · render.png · s
 calibration/              hand-bore & shaft fit test (print this first)
 tools/build.py            STL export → checks → 3MF → Blender render
 tools/fastscad.py         OpenSCAD → CSG → Manifold evaluator (minutes → seconds)
-tools/render_blender.py   studio render (Cycles), hands set to 10:09:30
-tools/gen_*.py            generators: Voronoi, terrain, Turing, Penrose, harmonograph
+tools/studio.py           photo studio (Cycles + OIDN): hero, close-up, room; true filament colours
+tools/studio_run.py       starts it with the `bpy` module or the Blender binary
+tools/gen_*.py            generators: phyllotaxis, kintsugi, terrain, ensō, Turing, Truchet, Penrose, nautilus, harmonograph
 tools/gen_docs.py         per-design READMEs + gallery
 tools/contact_sheet.py    contact sheet of all renders
 docs/                     plan, design briefs, printing guide, movement & DFM
@@ -88,23 +91,25 @@ gallery/                  thumbnails + contact sheet
   code is plain OpenSCAD and works in 2021.01 and in the 2024+ Manifold builds.
 - **Other CAD (Fusion, SolidWorks and others):** import the STLs or the 3MF.
   Each colour is a separate body in a shared coordinate frame.
-- **Blender:** `tools/render_blender.py` builds the studio scene. Run
-  `python3 tools/build.py NN --render-only` (Blender 3.6–4.x on your PATH).
+- **Blender:** `tools/studio.py` builds the studio scenes. Run
+  `python3 tools/build.py NN --render-only` (`pip install bpy`, or Blender 4.2+ on your PATH).
 
 ## Rebuild everything
 
 ```bash
-pip install manifold3d trimesh numpy scipy shapely scikit-image networkx lxml pillow
+pip install manifold3d trimesh numpy scipy shapely scikit-image networkx lxml pillow bpy
 python3 tools/gen_kintsugi.py   # (and the other gen_*.py) only if you change a generator
 python3 tools/build.py          # all 20: STL + checks + 3MF + render
 python3 tools/build.py 07 --no-render
 python3 tools/build.py --check  # verify only
-python3 tools/gen_docs.py && python3 tools/contact_sheet.py gallery/contact_sheet.png
+python3 tools/gen_docs.py && python3 tools/contact_sheet.py gallery/contact_sheet.png --cols 5 --size 400
+python3 tools/contact_sheet.py gallery/rooms.jpg --rooms
 ```
 
 `build.py` fails loudly if a part is not watertight, exceeds the 256 mm bed,
 rises more than 2 mm above the face datum inside the hand sweep, or if two
-colour bodies overlap (which would confuse AMS part assignment).
+colour bodies overlap (which would confuse AMS part assignment), or a part that must be
+one piece falls apart into loose ones.
 
 ## Movement
 

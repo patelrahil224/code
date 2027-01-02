@@ -5,7 +5,8 @@ For every design folder (designs/NN_slug) this:
   1. exports each part in design.json to stl/<part>.stl via OpenSCAD,
   2. checks the meshes (watertight, fits the bed, hand length, sweep clearance),
   3. writes a multi-object <slug>.3mf for Bambu Studio / OrcaSlicer,
-  4. renders a studio image with Blender (render.png).
+  4. renders a hero shot, a close-up and a room shot with Blender
+     (render.png, detail.jpg, room.jpg; tools/studio.py).
 
 Usage:
   python3 tools/build.py                 # everything
@@ -18,7 +19,6 @@ import argparse
 import json
 import math
 import os
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -28,6 +28,7 @@ import trimesh
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fastscad  # noqa: E402
+from studio_run import run_scene  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DESIGNS = ROOT / "designs"
@@ -70,6 +71,11 @@ def check_design(d: Path, meta: dict) -> list[str]:
         ext = m.bounds[1] - m.bounds[0]
         if not m.is_watertight:
             problems.append(f"{p['name']}: not watertight")
+        # one-piece parts must really be one piece (loose islands would fall off the bed)
+        if p.get("role") == "hand" or p.get("one_piece"):
+            n = len(m.split(only_watertight=False))
+            if n != 1:
+                problems.append(f"{p['name']}: {n} loose pieces, expected one")
         if ext[0] > BED or ext[1] > BED:
             problems.append(f"{p['name']}: {ext[0]:.0f}x{ext[1]:.0f} exceeds bed")
         if p.get("role") == "hand" and p["kind"] == "minute" and ext[1] > 140:
@@ -116,33 +122,28 @@ def export_3mf(d: Path, meta: dict):
     scene.export(out)
 
 
-def render(d: Path, meta: dict, samples: int):
+SHOTS = {"hero": ("render.png", [1200, 1200]), "detail": ("detail.jpg", [1200, 1200]), "room": ("room.jpg", [1200, 1500])}
+
+
+def render(d: Path, meta: dict, samples: int, kinds=tuple(SHOTS), scale=1.0):
+    """Hero, close-up and room shot of the assembled clock at 10:09:30 (tools/studio.py)."""
     ang = hand_angles()
-    face_z = meta["face_z"]
     stack = meta.get("hand_z", {"hour": 3.5, "minute": 6.0, "second": 8.5})
     parts = []
     for p in meta["parts"]:
         if p.get("role") == "foot":
             continue
-        e = {"file": str(d / "stl" / f"{p['name']}.stl"), "color": p["color"],
-             "finish": p.get("finish", "matte"), "rot": 0.0, "z": 0.0}
+        e = {"file": str(d / "stl" / f"{p['name']}.stl"), "color": p["color"], "finish": p.get("finish", "matte")}
         if p.get("role") == "hand":
-            e["rot"] = ang[p["kind"]]
-            e["z"] = face_z + stack[p["kind"]]
+            e.update(rot=ang[p["kind"]], loc=[0, 0, meta["face_z"] + stack[p["kind"]]])
         parts.append(e)
-    scene = {"parts": parts, "wall": meta.get("wall", "#d9d6cf"),
-             "standoff": meta.get("standoff", 18), "size": max(meta["size_mm"]),
-             "samples": samples, "out": str(d / "render.png")}
-    sj = d / "stl" / "_scene.json"
-    sj.write_text(json.dumps(scene))
-    r = subprocess.run(["blender", "-b", "--factory-startup", "-P",
-                        str(ROOT / "tools" / "render_blender.py"), "--", str(sj)],
-                       capture_output=True, text=True)
-    sj.unlink(missing_ok=True)
-    if r.returncode != 0 or not (d / "render.png").exists():
-        print(r.stdout[-3000:], r.stderr[-3000:])
-        return False
-    return True
+    st = meta.get("studio", {})
+    shots = [{"kind": k, "out": str(d / SHOTS[k][0]), "res": [int(x * scale) for x in SHOTS[k][1]],
+              "samples": samples, **st.get(k, {})} for k in kinds]
+    scene = {"parts": parts, "shots": shots, "wall": meta.get("wall", "#d9d6cf"), "standoff": meta.get("standoff", 18),
+             "seed": int(meta["id"]), "decor": st.get("decor", int(meta["id"]) % 4),
+             **{k: v for k, v in st.items() if k in ("light", "furniture", "props")}}
+    return run_scene(scene)
 
 
 def main():
@@ -151,6 +152,7 @@ def main():
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--render-only", action="store_true")
     ap.add_argument("--samples", type=int, default=96)
+    ap.add_argument("--shots", default="hero,detail,room", help="which images to render")
     ap.add_argument("--check", action="store_true", help="only run the design checks")
     a = ap.parse_args()
     if a.check:
@@ -178,7 +180,7 @@ def main():
         if not a.render_only:
             export_3mf(d, meta)
         if not a.no_render:
-            ok = render(d, meta, a.samples)
+            ok = render(d, meta, a.samples, a.shots.split(","))
             failed |= not ok
         print(f"[{d.name}] done{' with problems' if probs else ''}")
     sys.exit(1 if failed else 0)

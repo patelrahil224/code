@@ -2,9 +2,12 @@
  "id": "16",
  "name": "CHLADNI",
  "frame": "The panel as sound made visible",
- "read": "a symmetrical gold pattern, sound waves",
+ "read": "a symmetrical gold pattern, sound waves made visible",
  "generator": "tools/flux/gen_xl_chladni.py",
- "wall": "#d6d2ca",
+ "wall": "#B9AD9C",
+ "studio": {
+  "furniture": "walnut"
+ },
  "print": {
   "orientation": "face up, one tile per plate",
   "layer_height": 0.2,
@@ -12,7 +15,7 @@
   "top_bottom": "4 / 4",
   "infill": "10% gyroid",
   "supports": "none",
-  "colour_changes": "gold only on layers 9.0–9.8 mm: 4 layers with one change each"
+  "colour_changes": "one change at 9 mm: everything above the slab is gold"
  },
  "size_mm": [
   960,
@@ -703,7 +706,7 @@
   {
    "name": "t00_c0",
    "plate": "t00",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -716,8 +719,8 @@
   {
    "name": "t00_c1",
    "plate": "t00",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -729,7 +732,7 @@
   {
    "name": "t01_c0",
    "plate": "t01",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -742,8 +745,8 @@
   {
    "name": "t01_c1",
    "plate": "t01",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -755,7 +758,7 @@
   {
    "name": "t02_c0",
    "plate": "t02",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -768,8 +771,8 @@
   {
    "name": "t02_c1",
    "plate": "t02",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -781,7 +784,7 @@
   {
    "name": "t03_c0",
    "plate": "t03",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -794,8 +797,8 @@
   {
    "name": "t03_c1",
    "plate": "t03",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -807,7 +810,7 @@
   {
    "name": "t04_c0",
    "plate": "t04",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -820,8 +823,8 @@
   {
    "name": "t04_c1",
    "plate": "t04",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -833,7 +836,7 @@
   {
    "name": "t05_c0",
    "plate": "t05",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -846,8 +849,8 @@
   {
    "name": "t05_c1",
    "plate": "t05",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -859,7 +862,7 @@
   {
    "name": "t06_c0",
    "plate": "t06",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -872,8 +875,8 @@
   {
    "name": "t06_c1",
    "plate": "t06",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -885,7 +888,7 @@
   {
    "name": "t07_c0",
    "plate": "t07",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -898,8 +901,8 @@
   {
    "name": "t07_c1",
    "plate": "t07",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -911,7 +914,7 @@
   {
    "name": "t08_c0",
    "plate": "t08",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -924,8 +927,8 @@
   {
    "name": "t08_c1",
    "plate": "t08",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -937,7 +940,7 @@
   {
    "name": "t09_c0",
    "plate": "t09",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -950,8 +953,8 @@
   {
    "name": "t09_c1",
    "plate": "t09",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -963,7 +966,7 @@
   {
    "name": "t10_c0",
    "plate": "t10",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -976,8 +979,8 @@
   {
    "name": "t10_c1",
    "plate": "t10",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -989,7 +992,7 @@
   {
    "name": "t11_c0",
    "plate": "t11",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -1002,8 +1005,8 @@
   {
    "name": "t11_c1",
    "plate": "t11",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -1015,7 +1018,7 @@
   {
    "name": "t12_c0",
    "plate": "t12",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -1028,8 +1031,8 @@
   {
    "name": "t12_c1",
    "plate": "t12",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -1041,7 +1044,7 @@
   {
    "name": "t13_c0",
    "plate": "t13",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -1054,8 +1057,8 @@
   {
    "name": "t13_c1",
    "plate": "t13",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -1067,7 +1070,7 @@
   {
    "name": "t14_c0",
    "plate": "t14",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -1080,8 +1083,8 @@
   {
    "name": "t14_c1",
    "plate": "t14",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [
@@ -1093,7 +1096,7 @@
   {
    "name": "t15_c0",
    "plate": "t15",
-   "color": "#151515",
+   "color": "#16181D",
    "finish": "matte",
    "filament": "PLA Matte Black",
    "ams": 1,
@@ -1106,8 +1109,8 @@
   {
    "name": "t15_c1",
    "plate": "t15",
-   "color": "#C9A24A",
-   "finish": "silk",
+   "color": "#E0AE4C",
+   "finish": "metal",
    "filament": "PLA Silk Gold",
    "ams": 2,
    "defines": [

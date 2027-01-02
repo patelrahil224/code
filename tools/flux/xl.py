@@ -334,7 +334,12 @@ class XL:
             done = {}
             inner = tile.buffer(-0.02, join_style=2)          # a hair inside the slab outline
             for li, L in enumerate(self.layers):
-                g = L["geom"].intersection(inner)
+                # each supported terrace stops 0.01 mm further from the seam than the one below it,
+                # so vertex rounding can never leave its edge hanging over
+                depth, sup = 0, L["support"]
+                while sup is not None:
+                    depth, sup = depth + 1, self.layers[sup]["support"]
+                g = L["geom"].intersection(tile.buffer(-0.02 - 0.01 * depth, join_style=2) if depth else inner)
                 raw = g
                 if L["support"] is not None:
                     g = g.intersection(done.get(L["support"], Polygon()))

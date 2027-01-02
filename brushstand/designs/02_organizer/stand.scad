@@ -3,6 +3,8 @@
 //  Charger station(s) plus a block of three bays that step up from
 //  front to back: floss (low), interdentals (middle), toothpaste (tall).
 //  Two brushes flank the block; one brush sits to its left.
+//  The block is reeded all round: half-round staves added OUTSIDE the
+//  walls, so no wall gets thinner and the steps read as fluted columns.
 //
 //  openscad -D 'BRAND="sonicare"' -D BRUSHES=2 -o stand.stl stand.scad
 // =====================================================================
@@ -17,6 +19,9 @@ GAP     = 7;           // material between a pocket and the bay block
 TOP_R   = 1.5;         // crisp, architectural edge
 BLOCK_R = 5;           // outer corner radius of the bay block
 NOTCH_R = 12;          // finger notch in front of the floss bay
+REED_P  = 4.4;         // reed pitch
+REED_R  = 2.2;         // reed radius (centres sit on the wall face)
+FLUTE_D = 1.0;         // groove depth on the step faces
 
 // bay rows, front to back: [inner w, inner d, wall height]
 ROWS    = [BAY_FLOSS, BAY_INTER, BAY_PASTE];
@@ -47,14 +52,35 @@ module outline() {
     }
 }
 
+// closed rounded-rectangle path of the block, sampled for even reeds
+function block_path(n = 12) = let(x = BW/2 - BLOCK_R, y0 = BY0 + BLOCK_R, y1 = BACK - BLOCK_R)
+    concat([for (i = [0:n]) [ x + BLOCK_R*sin(90*i/n), y1 + BLOCK_R*cos(90*i/n)]],
+           [for (i = [0:n]) [ x + BLOCK_R*cos(90*i/n), y0 - BLOCK_R*sin(90*i/n)]],
+           [for (i = [0:n]) [-x - BLOCK_R*sin(90*i/n), y0 - BLOCK_R*cos(90*i/n)]],
+           [for (i = [0:n]) [-x - BLOCK_R*cos(90*i/n), y1 + BLOCK_R*sin(90*i/n)]]);
+// reeds on the front and the two sides; the back stays flat against the wall
+module reeds2d() {
+    path = block_path();
+    n = round(_cum(path)[len(path)] / REED_P);
+    for (p = even_points(path, n)) if (p[1] < BACK - BLOCK_R) translate(p) circle(r = REED_R, $fn = 28);
+}
+// one stepped row with its reeds: soft top, chamfered foot
+module reeded(h) {
+    linear_extrude(FOOT_CHAMF + 0.01) offset(delta = -FOOT_CHAMF) { block_outline(); reeds2d(); }
+    translate([0, 0, FOOT_CHAMF]) linear_extrude(h - FOOT_CHAMF - TOP_R) { block_outline(); reeds2d(); }
+    for (k = [1:4]) let(a = 90*k/4)
+        translate([0, 0, h - TOP_R - 0.02]) linear_extrude(TOP_R*sin(a) + 0.02)
+            offset(delta = -TOP_R*(1 - cos(a))*0.8) { block_outline(); reeds2d(); }
+}
+
 // three stepped rows, each one a slice of the block outline
 module block() {
     for (k = [0:2]) {
         y0 = k == 0 ? BY0 - 1 : row_y(k) - WALL;
         y1 = k == 2 ? BACK + 1 : row_y(k) + ROWS[k][1] + WALL;
         intersection() {
-            plinth(ROWS[k][2], TOP_R) block_outline();
-            translate([-BW, y0, -1]) cube([2*BW, y1 - y0, 200]);
+            reeded(ROWS[k][2]);
+            translate([-BW, k == 0 ? y0 - REED_R : y0, -1]) cube([2*BW, y1 - y0 + (k == 0 ? REED_R : 0), 200]);
         }
     }
 }
@@ -68,8 +94,17 @@ module bay_cuts() {
         translate([0, row_y(k) + r[1]/2, -1]) cylinder(d = DRAIN_D, h = FLOOR + 2);
     }
     // finger notch through the front wall of the floss bay
-    translate([0, BY0 - 1, ROWS[0][2]]) rotate([-90, 0, 0])
-        cylinder(r = NOTCH_R, h = WALL + 2);
+    translate([0, BY0 - REED_R - 1, ROWS[0][2]]) rotate([-90, 0, 0])
+        cylinder(r = NOTCH_R, h = WALL + REED_R + 2);
+}
+
+// the step faces above the lower rows carry the same rhythm as shallow grooves
+// (reeds there would hang over the bay in front): 1.0 mm into a 2.4 mm wall
+module step_flutes() {
+    n = floor((BW/2 - BLOCK_R - 1) / REED_P);
+    for (k = [1, 2], i = [-n:n])
+        translate([i*REED_P, row_y(k) - WALL - (REED_R - FLUTE_D), ROWS[k-1][2] + 1.2])
+            cylinder(r = REED_R, h = 100, $fn = 28);
 }
 
 module stand() {
@@ -81,6 +116,7 @@ module stand() {
         }
         for (x = XS) station_cut(BRAND, x);
         bay_cuts();
+        step_flutes();
     }
 }
 

@@ -2,9 +2,12 @@
  "id": "11",
  "name": "DIFFUSER",
  "frame": "The panel as an instrument for the room",
- "read": "a skyline of blocks, an acoustic panel",
+ "read": "a skyline of blocks at dusk, an acoustic panel",
  "generator": "tools/flux/gen_xl_diffuser.py",
- "wall": "#cfccc6",
+ "wall": "#D8CBB8",
+ "studio": {
+  "furniture": "walnut"
+ },
  "print": {
   "orientation": "face up, one tile per plate (same 4 AMS slots)",
   "layer_height": 0.2,
@@ -523,9 +526,9 @@
   {
    "name": "t00_c0",
    "plate": "t00",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -536,9 +539,9 @@
   {
    "name": "t00_c1",
    "plate": "t00",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -549,9 +552,9 @@
   {
    "name": "t00_c2",
    "plate": "t00",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -562,9 +565,9 @@
   {
    "name": "t00_c3",
    "plate": "t00",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -575,9 +578,9 @@
   {
    "name": "t01_c0",
    "plate": "t01",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -588,9 +591,9 @@
   {
    "name": "t01_c1",
    "plate": "t01",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -601,9 +604,9 @@
   {
    "name": "t01_c2",
    "plate": "t01",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -614,9 +617,9 @@
   {
    "name": "t01_c3",
    "plate": "t01",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -627,9 +630,9 @@
   {
    "name": "t02_c0",
    "plate": "t02",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -640,9 +643,9 @@
   {
    "name": "t02_c1",
    "plate": "t02",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -653,9 +656,9 @@
   {
    "name": "t02_c2",
    "plate": "t02",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -666,9 +669,9 @@
   {
    "name": "t02_c3",
    "plate": "t02",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -679,9 +682,9 @@
   {
    "name": "t03_c0",
    "plate": "t03",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -692,9 +695,9 @@
   {
    "name": "t03_c1",
    "plate": "t03",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -705,9 +708,9 @@
   {
    "name": "t03_c2",
    "plate": "t03",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -718,9 +721,9 @@
   {
    "name": "t03_c3",
    "plate": "t03",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -731,9 +734,9 @@
   {
    "name": "t04_c0",
    "plate": "t04",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -744,9 +747,9 @@
   {
    "name": "t04_c1",
    "plate": "t04",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -757,9 +760,9 @@
   {
    "name": "t04_c2",
    "plate": "t04",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -770,9 +773,9 @@
   {
    "name": "t04_c3",
    "plate": "t04",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -783,9 +786,9 @@
   {
    "name": "t05_c0",
    "plate": "t05",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -796,9 +799,9 @@
   {
    "name": "t05_c1",
    "plate": "t05",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -809,9 +812,9 @@
   {
    "name": "t05_c2",
    "plate": "t05",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -822,9 +825,9 @@
   {
    "name": "t05_c3",
    "plate": "t05",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -835,9 +838,9 @@
   {
    "name": "t06_c0",
    "plate": "t06",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -848,9 +851,9 @@
   {
    "name": "t06_c1",
    "plate": "t06",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -861,9 +864,9 @@
   {
    "name": "t06_c2",
    "plate": "t06",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -874,9 +877,9 @@
   {
    "name": "t06_c3",
    "plate": "t06",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -887,9 +890,9 @@
   {
    "name": "t07_c0",
    "plate": "t07",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -900,9 +903,9 @@
   {
    "name": "t07_c1",
    "plate": "t07",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -913,9 +916,9 @@
   {
    "name": "t07_c2",
    "plate": "t07",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -926,9 +929,9 @@
   {
    "name": "t07_c3",
    "plate": "t07",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -939,9 +942,9 @@
   {
    "name": "t08_c0",
    "plate": "t08",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -952,9 +955,9 @@
   {
    "name": "t08_c1",
    "plate": "t08",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -965,9 +968,9 @@
   {
    "name": "t08_c2",
    "plate": "t08",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -978,9 +981,9 @@
   {
    "name": "t08_c3",
    "plate": "t08",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -991,9 +994,9 @@
   {
    "name": "t09_c0",
    "plate": "t09",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -1004,9 +1007,9 @@
   {
    "name": "t09_c1",
    "plate": "t09",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -1017,9 +1020,9 @@
   {
    "name": "t09_c2",
    "plate": "t09",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1030,9 +1033,9 @@
   {
    "name": "t09_c3",
    "plate": "t09",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -1043,9 +1046,9 @@
   {
    "name": "t10_c0",
    "plate": "t10",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -1056,9 +1059,9 @@
   {
    "name": "t10_c1",
    "plate": "t10",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -1069,9 +1072,9 @@
   {
    "name": "t10_c2",
    "plate": "t10",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1082,9 +1085,9 @@
   {
    "name": "t10_c3",
    "plate": "t10",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",
@@ -1095,9 +1098,9 @@
   {
    "name": "t11_c0",
    "plate": "t11",
-   "color": "#2D2E30",
+   "color": "#2B1F33",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Plum / Dark Purple",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -1108,9 +1111,9 @@
   {
    "name": "t11_c1",
    "plate": "t11",
-   "color": "#6E6F70",
+   "color": "#A63F34",
    "finish": "matte",
-   "filament": "PLA Matte Concrete / Grey",
+   "filament": "PLA Matte Terracotta / Oxide",
    "ams": 2,
    "defines": [
     "PART=\"tile\"",
@@ -1121,9 +1124,9 @@
   {
    "name": "t11_c2",
    "plate": "t11",
-   "color": "#A9A8A3",
+   "color": "#E98B3F",
    "finish": "matte",
-   "filament": "PLA Matte Ash Grey",
+   "filament": "PLA Matte Mandarin Orange",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1134,9 +1137,9 @@
   {
    "name": "t11_c3",
    "plate": "t11",
-   "color": "#E2DED4",
+   "color": "#F8E3BA",
    "finish": "matte",
-   "filament": "PLA Matte Bone White",
+   "filament": "PLA Matte Ivory / Sand",
    "ams": 4,
    "defines": [
     "PART=\"tile\"",

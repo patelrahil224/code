@@ -3,13 +3,13 @@
 floss and interdentals loaded) -> renders/bathroom-<variant>.jpg
 
 Needs a Blender with OpenImageDenoise. The Ubuntu blender package has none;
-the official build does, e.g. as the pip package `bpy` 4.2 (Python 3.11):
-  uv venv -p 3.11 bpyenv && uv pip install -p bpyenv/bin/python "bpy==4.2.*"
-  BPY_PYTHON=bpyenv/bin/python python3 brushstand/tools/render_bathroom.py minimal-sonicare-2
+the official build does, e.g. as the pip package `bpy` (4.2 or newer):
+  pip install bpy && python3 brushstand/tools/render_bathroom.py minimal-sonicare-2
 
-usage: render_bathroom.py VARIANT [...] [--samples 192] [--res 1600 1200]
+usage: render_bathroom.py VARIANT [...] [--samples 48] [--res 1600 1200]
 """
 import argparse
+import importlib.util
 import json
 import os
 import subprocess
@@ -25,13 +25,13 @@ from render import TMP, body_parts, props  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("variants", nargs="+")
-    ap.add_argument("--samples", type=int, default=192)
+    ap.add_argument("--samples", type=int, default=48)
     ap.add_argument("--res", type=int, nargs=2, default=[1600, 1200])
     ap.add_argument("--suffix", default="")
     ap.add_argument("--style", default="oak", choices=["oak", "luxe"])
     a = ap.parse_args()
     TMP.mkdir(parents=True, exist_ok=True)
-    py = os.environ.get("BPY_PYTHON")
+    py = os.environ.get("BPY_PYTHON") or (sys.executable if importlib.util.find_spec("bpy") else None)
     for v in a.variants:
         stl = next(COLL.glob(f"designs/*/stl/{v}.stl"))
         meta = json.loads(stl.with_suffix(".iface.json").read_text())
@@ -47,7 +47,7 @@ def main():
         out = COLL / "renders" / f"bathroom-{v}{a.suffix}.jpg"
         width = max(meta["bbox"][0], meta["bbox"][2] * 1.1) / 1000
         scene = {"parts": parts, "out": str(out), "samples": a.samples, "res": a.res, "style": a.style,
-                 "dist": max(0.66, width * 3.1)}
+                 "dist": max(0.66, width * 3.1), "tiles": dmeta.get("photo", {}).get("tiles", "#EFEBE4")}
         sf = TMP / f"{v}-bath.json"
         sf.write_text(json.dumps(scene))
         script = str(HERE / "render_bathroom_scene.py")

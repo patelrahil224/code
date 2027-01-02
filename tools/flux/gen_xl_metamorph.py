@@ -17,10 +17,10 @@ SEED = 18
 PITCH, HALF = 40, 16          # grid pitch; shape half-size (gap >= 8 mm)
 Z_MIN, Z_MAX = 2.0, 8.0       # tile height range
 BASE_T = 9.0
-COLOURS = [("#E9E4D8", "PLA Matte Bone White", "matte"),
-           ("#1F3355", "PLA Matte Navy", "matte"),
-           ("#227C7A", "PLA Matte Teal", "matte"),
-           ("#8CCDB6", "PLA Matte Mint", "matte")]
+COLOURS = [("#F3ECDD", "PLA Matte Bone White", "matte"),
+           ("#1C3263", "PLA Matte Navy", "matte"),
+           ("#16868A", "PLA Matte Teal", "matte"),
+           ("#84D6BC", "PLA Matte Mint", "matte")]
 
 
 def exponent(u):
@@ -41,7 +41,7 @@ def main():
     outline = box(-W / 2, -H / 2, W / 2, H / 2).buffer(-CORNER, join_style=2).buffer(CORNER)
     meta = {"id": "18", "name": "METAMORPH", "frame": "The panel as evolution in one glance",
             "read": "squares turning into circles turning into stars", "generator": "tools/flux/gen_xl_metamorph.py",
-            "wall": "#cbc8c1",
+            "wall": "#D2C3AE", "studio": {"furniture": "walnut"},
             "print": {"orientation": "face up, one tile per plate (same 4 AMS slots)", "layer_height": 0.2, "walls": 3,
                       "top_bottom": "4 / 4", "infill": "12% gyroid", "supports": "none",
                       "colour_changes": "colour by column band: ≤ 3 changes per layer over ≤ 40 layers"}}

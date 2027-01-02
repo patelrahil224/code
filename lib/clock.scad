@@ -22,6 +22,7 @@ MIN_FLAT      = 2.60;      // distance across the two flats
 SEC_BORE      = 1.00;
 HAND_T        = 1.2;       // printed hand blade thickness
 COLLAR_H      = 1.0;       // extra collar height around the bore
+SEC_CAP_D     = 8.4;       // closed cap on the second hand
 
 // ---------- hand stack above the face datum (for previews) -----------
 HOUR_Z        = 3.5;
@@ -149,8 +150,8 @@ module hand_profile(style, kind, len, w) {
     union() {
         circle(d=cd + 2.4);
         if (style == "baton") {
-            translate([-w/2, 0]) square([w, len]);
-            translate([-w/2, -len*0.16]) square([w, len*0.16]);
+            hull() { translate([0, len - w*0.35]) circle(d = w*0.7); circle(d = w); }
+            hull() { circle(d = w); translate([0, -len*0.17]) circle(d = w*1.15); }
         } else if (style == "needle") {
             taper2d(len, w, w*0.25, len*0.22, w*0.9);
         } else if (style == "leaf") {
@@ -191,14 +192,40 @@ module hand_profile(style, kind, len, w) {
     }
 }
 
+// faceted hands: a kite with a raised ridge, so each half catches the light
+// differently. WB = widest point as a fraction of the length.
+module faceted_blade(kind, len, w, t, wb) {
+    tail = len * 0.20;
+    module half(y0, y1, yw, wy, ridge) hull() {
+        linear_extrude(t * 0.5) polygon([[0, y0], [-wy/2, yw], [0, y1], [wy/2, yw]]);
+        translate([-0.15, y0 + 1.2, 0]) cube([0.3, max(y1 - y0 - 3.2, 1), t + ridge]);
+    }
+    half(-tail * 0.3, len, len * wb, w, 0.5);
+    half(-tail, len * 0.25, -tail * 0.45, w * 0.8, 0.3);
+}
+// softened edge on every flat hand: the top 0.3 mm steps in by 0.3 mm
+module soft_blade(style, kind, len, w, t) {
+    linear_extrude(t - 0.3) hand_profile(style, kind, len, w);
+    linear_extrude(t) offset(delta = -0.3) hand_profile(style, kind, len, w);
+}
+
 module hand(style="baton", kind="minute", len=100, w=5, t=HAND_T) {
     cd = collar_d(kind);
     difference() {
         union() {
-            linear_extrude(t) hand_profile(style, kind, len, w);
-            cylinder(d=cd, h=t + COLLAR_H);
+            if (style == "dauphine")    faceted_blade(kind, len, w, t, 0.22);
+            else if (style == "sword")  faceted_blade(kind, len, w, t, 0.72);
+            else                        soft_blade(style, kind, len, w, t);
+            if (kind == "second") {     // capped hub: hides the shaft and the minute collar
+                cylinder(d = SEC_CAP_D, h = t + COLLAR_H);
+                translate([0, 0, t + COLLAR_H - 0.01]) cylinder(d1 = SEC_CAP_D, d2 = SEC_CAP_D - 2, h = 0.6);
+            } else {
+                linear_extrude(t) circle(d = cd + 2.4);
+                cylinder(d = cd, h = t + COLLAR_H);
+            }
         }
-        translate([0,0,-1]) linear_extrude(t + COLLAR_H + 2) bore2d(kind);
+        // the second-hand bore is blind (same 1.8 mm grip on the pin as before)
+        translate([0,0,-1]) linear_extrude(kind == "second" ? t + COLLAR_H + 1 : t + COLLAR_H + 3) bore2d(kind);
     }
 }
 

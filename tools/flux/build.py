@@ -6,7 +6,7 @@ For every design folder designs/flux/NN-name (with meta.json):
   2. exports every part to stl/<part>.stl (OpenSCAD -> CSG -> Manifold),
   3. runs tools/flux/check.py rules,
   4. writes one 3MF per plate (parts as one multi-part object),
-  5. renders render.png with Blender.
+  5. renders a hero shot, a close-up and a room shot (tools/studio.py).
 
 usage:
   build.py                 everything
@@ -22,6 +22,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -35,6 +36,7 @@ sys.path.insert(0, str(HERE))
 import fastscad  # noqa: E402
 from check import check_design, run as run_checks  # noqa: E402
 from lib import DESIGNS, ROOT  # noqa: E402
+from studio_run import run_scene  # noqa: E402
 
 
 def export(d: Path, meta: dict) -> bool:
@@ -44,6 +46,7 @@ def export(d: Path, meta: dict) -> bool:
         if r.returncode:
             print(f"[{d.name}] generator failed:\n{r.stderr[-2000:]}")
             return False
+        meta = json.loads((d / "meta.json").read_text())         # tile and part lists may have changed
     scad = d / "art.scad"
     (d / "stl").mkdir(exist_ok=True)
 
@@ -116,61 +119,53 @@ def export_3mf(d: Path, meta: dict):
         write_3mf(out_dir / f"{d.name}{suffix}.3mf", objs)
 
 
-def render(d: Path, meta: dict, samples: int) -> bool:
-    parts = []
+def render(d: Path, meta: dict, samples: int, kinds=("hero", "detail", "room"), scale=1.0) -> bool:
+    """render.png (hero), detail.jpg / XL detail.png (on a seam crossing), room.jpg; tools/studio.py."""
+    parts, x0, y0, x1, y1 = [], 1e9, 1e9, -1e9, -1e9
     for p in meta["parts"]:
         if meta["plates"][p["plate"]].get("hardware"):
             continue
         pl = meta["plates"][p["plate"]].get("place", [0, 0, 0])
-        parts.append({"file": str(d / "stl" / f"{p['name']}.stl"), "color": p["color"],
-                      "finish": p.get("finish", "matte"), "place": pl})
-    scene = {"parts": parts, "wall": meta.get("wall", "#d8d4cc"), "samples": samples, "res": int(os.environ.get("FLUX_RES", 1200)),
-             "out": str(d / "render.png"), "light": meta.get("light", {})}
-    views = meta.get("views")          # e.g. [-32, 32]: render each yaw, composite side by side
-    outs = []
-    for i, yaw in enumerate(views or [None]):
-        sc = dict(scene)
-        if yaw is not None:
-            sc["yaw"] = yaw
-            sc["out"] = str(d / "stl" / f"_view{i}.png")
-        sj = d / "stl" / "_scene.json"
-        sj.write_text(json.dumps(sc))
-        r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(HERE / "render_blender.py"), "--", str(sj)],
-                           capture_output=True, text=True)
-        sj.unlink(missing_ok=True)
-        if r.returncode != 0 or not Path(sc["out"]).exists():
-            print(r.stdout[-3000:], r.stderr[-3000:])
+        f = d / "stl" / f"{p['name']}.stl"
+        b = trimesh.load(f, force="mesh").bounds
+        x0, y0 = min(x0, b[0][0] + pl[0]), min(y0, b[0][1] + pl[1])
+        x1, y1 = max(x1, b[1][0] + pl[0]), max(y1, b[1][1] + pl[1])
+        parts.append({"file": str(f), "color": p["color"], "finish": p.get("finish", "matte"), "loc": pl})
+    st = meta.get("studio", {})
+    px = lambda *v: [int(q * scale) for q in v]  # noqa: E731
+    shots, halves = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        if "hero" in kinds and meta.get("views"):      # two-faced piece: one half picture per side
+            for i, yaw in enumerate(meta["views"]):
+                halves.append(Path(tmp) / f"view{i}.png")
+                shots.append({"kind": "hero", "yaw": yaw, "fill": 0.84, "out": str(halves[-1]), "res": px(600, 1200), "samples": samples})
+        elif "hero" in kinds:
+            shots.append({"kind": "hero", "out": str(d / "render.png"), "res": px(1200, 1200), "samples": samples,
+                          "fill": 0.78, **st.get("hero", {})})
+        seam = meta.get("xl", {}).get("detail")        # do the tiles read as one piece?
+        if "detail" in kinds:
+            s = {"kind": "detail", "out": str(d / "detail.jpg"), "res": px(1200, 1200), "samples": samples}
+            if seam:
+                s.update(out=str(d / "detail.png"), yaw=-24, pitch=-20, fstop=11, span=min(0.9, seam[2] / 500),
+                         at=[(seam[0] - (x0 + x1) / 2) / (x1 - x0), (seam[1] - (y0 + y1) / 2) / (y1 - y0)])
+            shots.append({**s, **st.get("detail", {})})
+        if "room" in kinds:
+            wide = (x1 - x0) > 420 and (x1 - x0) > 1.25 * (y1 - y0)
+            shots.append({"kind": "room", "out": str(d / "room.jpg"), "res": px(1500, 1200) if wide else px(1200, 1500),
+                          "samples": samples, **st.get("room", {})})
+        scene = {"parts": parts, "shots": shots, "wall": meta.get("wall", "#d8d4cc"), "standoff": 0,
+                 "seed": int(meta["id"]), "decor": st.get("decor", int(meta["id"]) % 4),
+                 **{k: v for k, v in st.items() if k in ("light", "furniture", "props")}}
+        if not run_scene(scene):
             return False
-        outs.append(Path(sc["out"]))
-    if views:
-        from PIL import Image, ImageDraw, ImageFont
-        ims = [Image.open(o).convert("RGB") for o in outs]
-        S = ims[0].width
-        canvas = Image.new("RGB", (S, S), (236, 234, 230))
-        dr = ImageDraw.Draw(canvas)
-        try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", S // 36)
-        except OSError:
-            font = ImageFont.load_default()
-        half = S // len(ims)
-        for i, (im, yaw) in enumerate(zip(ims, views)):
-            canvas.paste(im.resize((half, half), Image.LANCZOS), (i * half, (S - half) // 2))
-            dr.text((i * half + 20, (S - half) // 2 - S // 22), "seen from the left" if yaw < 0 else "seen from the right",
-                    fill=(60, 60, 60), font=font)
-        canvas.save(d / "render.png")
-        for o in outs:
-            o.unlink(missing_ok=True)
-    det = meta.get("xl", {}).get("detail")
-    if det:                            # close-up on a seam crossing: do the tiles read as one?
-        sc = dict(scene, detail=det, out=str(d / "detail.png"))
-        sj = d / "stl" / "_scene.json"
-        sj.write_text(json.dumps(sc))
-        r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(HERE / "render_blender.py"), "--", str(sj)],
-                           capture_output=True, text=True)
-        sj.unlink(missing_ok=True)
-        if r.returncode != 0 or not (d / "detail.png").exists():
-            print(r.stdout[-3000:], r.stderr[-3000:])
-            return False
+        if halves:
+            from PIL import Image
+            ims = [Image.open(h).convert("RGB") for h in halves]
+            w, h = ims[0].size
+            canvas = Image.new("RGB", (2 * w, h), "white")
+            for i, im in enumerate(ims):
+                canvas.paste(im, (i * w, 0))
+            canvas.save(d / "render.png")
     return True
 
 
@@ -181,6 +176,8 @@ def main():
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--render-only", action="store_true")
     ap.add_argument("--samples", type=int, default=96)
+    ap.add_argument("--shots", default="hero,detail,room", help="which images to render")
+    ap.add_argument("--scale", type=float, default=1.0, help="image size factor for quick previews")
     a = ap.parse_args()
     if a.check:
         sys.exit(run_checks(a.only))
@@ -194,6 +191,7 @@ def main():
             if not export(d, meta):
                 failed = True
                 continue
+            meta = json.loads((d / "meta.json").read_text())     # the generator may have rewritten it
         probs = check_design(d, meta)
         for pr in probs:
             print(pr)
@@ -201,7 +199,7 @@ def main():
         if not a.render_only and not probs:
             export_3mf(d, meta)
         if not a.no_render:
-            failed |= not render(d, meta, a.samples)
+            failed |= not render(d, meta, a.samples, a.shots.split(","), a.scale)
         print(f"[{d.name}] {'FAIL (' + str(len(probs)) + ' problems)' if probs else 'all checks pass'}"
               f"{'' if a.no_render else ', rendered'}")
     sys.exit(1 if failed else 0)

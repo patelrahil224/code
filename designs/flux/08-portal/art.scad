@@ -1,20 +1,21 @@
 // FLUX 08 · PORTAL — the panel as a doorway you could walk through.
-// Five nested arches, each the outline scaled by SHRINK^n toward a vanishing
+// Seven nested arches, each the outline scaled by SHRINK^n toward a vanishing
 // point V, each cut STEP deeper into an 18 mm slab (relief carved in, not
-// built up). Colour by height band: the deeper you look, the darker it gets.
+// built up). Colour by height band: the frame is night plum and every step in
+// gets warmer, until the last arch glows gold: there is light on the far side.
 include <../../../lib/wallart.scad>
 
 PART     = "assembly";        // "b0" | "b1" | "b2" | "b3" | "assembly"
 W        = 168;               // arch width
 H        = 240;               // arch height (rectangle + semicircle)
 SLAB_T   = 18;                // full thickness at the frame
-STEP     = 2.4;               // depth per arch
-N        = 4;                 // number of recessed arches (+ the frame)
-SHRINK   = 0.82;              // scale per arch
+STEP     = 1.6;               // depth per arch
+N        = 6;                 // number of recessed arches (+ the frame)
+SHRINK   = 0.855;              // scale per arch
 V        = [0, 10];           // vanishing point
-BANDS    = [0, 9.6, 12.0, 14.4, SLAB_T];  // colour bands (z), edges between floors
+BANDS    = [0, 9.2, 12.4, 15.6, SLAB_T];  // colour bands (z), edges between floors
 KEYHOLES = [[-40, 60], [40, 60]];
-COLOURS  = ["#4A2233", "#7A2E2E", "#A8432F", "#D2704A"];  // plum → terracotta
+COLOURS  = ["#FFBE4A", "#EE7440", "#A83446", "#3D1E3C"];  // light → plum frame
 $fn = 200;
 
 module arch() {

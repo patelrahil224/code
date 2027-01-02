@@ -4,7 +4,10 @@
  "frame": "The panel as frost growing up a window",
  "read": "frost, coral, a tree of ice",
  "generator": "tools/flux/gen_xl_frost.py",
- "wall": "#cfd0cc",
+ "wall": "#D3C8B8",
+ "studio": {
+  "furniture": "walnut"
+ },
  "print": {
   "orientation": "face up, one tile per plate (same 3 AMS slots)",
   "layer_height": 0.2,
@@ -518,7 +521,7 @@
   {
    "name": "t00_c0",
    "plate": "t00",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -531,7 +534,7 @@
   {
    "name": "t00_c1",
    "plate": "t00",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -544,7 +547,7 @@
   {
    "name": "t00_c2",
    "plate": "t00",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -557,7 +560,7 @@
   {
    "name": "t01_c0",
    "plate": "t01",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -570,7 +573,7 @@
   {
    "name": "t01_c1",
    "plate": "t01",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -583,7 +586,7 @@
   {
    "name": "t01_c2",
    "plate": "t01",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -596,7 +599,7 @@
   {
    "name": "t02_c0",
    "plate": "t02",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -609,7 +612,7 @@
   {
    "name": "t02_c1",
    "plate": "t02",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -622,7 +625,7 @@
   {
    "name": "t02_c2",
    "plate": "t02",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -635,7 +638,7 @@
   {
    "name": "t03_c0",
    "plate": "t03",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -648,7 +651,7 @@
   {
    "name": "t03_c1",
    "plate": "t03",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -661,7 +664,7 @@
   {
    "name": "t03_c2",
    "plate": "t03",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -674,7 +677,7 @@
   {
    "name": "t04_c0",
    "plate": "t04",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -687,7 +690,7 @@
   {
    "name": "t04_c1",
    "plate": "t04",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -700,7 +703,7 @@
   {
    "name": "t04_c2",
    "plate": "t04",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -713,7 +716,7 @@
   {
    "name": "t05_c0",
    "plate": "t05",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -726,7 +729,7 @@
   {
    "name": "t05_c1",
    "plate": "t05",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -739,7 +742,7 @@
   {
    "name": "t05_c2",
    "plate": "t05",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -752,7 +755,7 @@
   {
    "name": "t06_c0",
    "plate": "t06",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -765,7 +768,7 @@
   {
    "name": "t06_c1",
    "plate": "t06",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -778,7 +781,7 @@
   {
    "name": "t06_c2",
    "plate": "t06",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -791,7 +794,7 @@
   {
    "name": "t07_c0",
    "plate": "t07",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -804,7 +807,7 @@
   {
    "name": "t07_c1",
    "plate": "t07",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -817,7 +820,7 @@
   {
    "name": "t07_c2",
    "plate": "t07",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -830,7 +833,7 @@
   {
    "name": "t08_c0",
    "plate": "t08",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -843,7 +846,7 @@
   {
    "name": "t08_c1",
    "plate": "t08",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -856,7 +859,7 @@
   {
    "name": "t08_c2",
    "plate": "t08",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -869,7 +872,7 @@
   {
    "name": "t09_c0",
    "plate": "t09",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -882,7 +885,7 @@
   {
    "name": "t09_c1",
    "plate": "t09",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -895,7 +898,7 @@
   {
    "name": "t09_c2",
    "plate": "t09",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -908,7 +911,7 @@
   {
    "name": "t10_c0",
    "plate": "t10",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -921,7 +924,7 @@
   {
    "name": "t10_c1",
    "plate": "t10",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -934,7 +937,7 @@
   {
    "name": "t10_c2",
    "plate": "t10",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,
@@ -947,7 +950,7 @@
   {
    "name": "t11_c0",
    "plate": "t11",
-   "color": "#1F4153",
+   "color": "#123A52",
    "finish": "matte",
    "filament": "PLA Matte Deep Ice / Petrol",
    "ams": 1,
@@ -960,7 +963,7 @@
   {
    "name": "t11_c1",
    "plate": "t11",
-   "color": "#8FBFD3",
+   "color": "#7FC0DC",
    "finish": "matte",
    "filament": "PLA Matte Ice Blue",
    "ams": 2,
@@ -973,7 +976,7 @@
   {
    "name": "t11_c2",
    "plate": "t11",
-   "color": "#F3F4F1",
+   "color": "#F8F8F4",
    "finish": "matte",
    "filament": "PLA Matte White",
    "ams": 3,

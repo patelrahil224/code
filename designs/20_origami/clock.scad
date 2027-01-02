@@ -1,24 +1,30 @@
 // 20 · ORIGAMI — "the clock as a folded sheet"
-// A radial waterbomb / Yoshimura-style fold rendered as a faceted relief.
-// The hour lines are valley folds radiating from the centre; between them
-// each half-hour ridge zigzags up and down ring by ring, so every sector is
-// a strip of triangular facets. One colour — the light makes ~200 tones.
-// Each facet is an exact planar prism (polyhedron), so the slicer sees
-// crisp folds.
+// A radial waterbomb / Yoshimura fold as a faceted relief. The hour lines are
+// valley folds radiating from the centre; between them each half-hour ridge
+// zigzags up and down ring by ring, so every sector is a strip of triangles.
+// The face datum sits 9 mm up (the movement hides in a back pocket), so the
+// valleys can cut 6 mm deep under the hands and the paper gets real shadows.
+// The edge is left as the fold makes it: a 24-point star that lifts off the
+// wall. One colour; the light makes the tones.
 include <../../lib/clock.scad>
 
 PART   = "assembly";    // sheet | hour | minute | second | foot | foot_key
-K      = 9;             // rings
+K      = 8;             // rings
 J      = 24;            // angular divisions (hours + half hours)
-R0     = 14;  R1 = 118;
-FACE_Z = HUB_T;
-LOW    = 1.4;           // valley height: folds go DOWN below the datum (free)
+R0     = 15;  R1 = 119;
+FACE_Z = 9;
 SWEEP  = 90;
+RIDGE  = FACE_Z + 1.9;  // highest fold inside the sweep
+ROOF   = FACE_Z - HUB_T + 1.5;   // over the movement pocket: pocket top + 1.5 mm
 function rr(k) = R0 + (R1 - R0) * k / K;
-// ridge amplitude: <= FACE_Z + 2 - LOW inside the sweep, rising at the rim
-function amp(k) = rr(k) < SWEEP ? 3.55 * (0.55 + 0.45 * k / K) : 3.55 + 8 * (rr(k) - SWEEP) / (R1 - SWEEP);
-function zv(k, j) = j % 2 == 0 ? LOW : LOW + amp(k) * (k % 2 == 1 ? 1 : 0.2);
-function V(k, j) = let(a = ca(j * 360 / J)) [rr(k) * cos(a), rr(k) * sin(a), zv(k, j % J)];
+function lift(r) = r < SWEEP ? 0 : 11 * pow((r - SWEEP) / (R1 - SWEEP), 1.3);   // the edge curls up
+function low(r) = r < 44 ? ROOF : 3.2;                                        // valley depth
+function zv(k, j) = k == 0 ? FACE_Z
+    : j % 2 == 0 ? low(rr(k)) + lift(rr(k)) * 0.45
+    : k % 2 == 1 ? RIDGE + lift(rr(k))
+    : low(rr(k)) + 0.42 * (RIDGE - low(rr(k))) + lift(rr(k)) * 0.8;
+function rj(k, j) = j % 2 == 0 ? rr(k) - 7 * pow(k / K, 3) : rr(k);            // star outline
+function V(k, j) = let(a = ca(j * 360 / J), r = rj(k, j % J)) [r * cos(a), r * sin(a), zv(k, j % J)];
 
 // prism under the planar triangle p,q,s down to z = 0 (winding auto-fixed:
 // OpenSCAD wants faces clockwise seen from outside, i.e. a CCW base)
@@ -38,15 +44,15 @@ module facets() {
 }
 module sheet() {
     difference() {
-        union() { facets(); cylinder(r = R0 + 0.5, h = FACE_Z, $fn = 48); }
-        movement_cut(FACE_Z, pocket = false);
-        feet_sockets(74, 3, 15);
+        union() { facets(); cylinder(r = R0 + 0.3, h = FACE_Z, $fn = 72); }
+        movement_cut(FACE_Z, pocket = true);
+        feet_sockets(78, 3, 0);
     }
 }
 
-module hour_hand()   { hand("baton",  "hour",   58, 5.5); }
-module minute_hand() { hand("baton",  "minute", 86, 3.8); }
-module second_hand() { hand("needle", "second", 90, 1.2, t = 0.8); }
+module hour_hand()   { hand("sword",  "hour",   56, 7.5); }
+module minute_hand() { hand("sword",  "minute", 85, 6); }
+module second_hand() { hand("needle", "second", 86, 1.8, t = 0.8); }
 
 if (PART == "sheet")    sheet();
 if (PART == "hour")     hour_hand();
@@ -56,7 +62,7 @@ if (PART == "foot")     foot(false);
 if (PART == "foot_key") foot(true);
 if (PART == "assembly") {
     color("#F4F1EC") sheet();
-    color("#2F3136") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
-    color("#2F3136") place_hand(57, FACE_Z + MIN_Z) minute_hand();
-    color("#C8553D") place_hand(180, FACE_Z + SEC_Z) second_hand();
+    color("#D9532C") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
+    color("#D9532C") place_hand(57, FACE_Z + MIN_Z) minute_hand();
+    color("#2B3440") place_hand(180, FACE_Z + SEC_Z) second_hand();
 }

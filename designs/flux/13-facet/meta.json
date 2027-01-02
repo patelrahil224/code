@@ -2,9 +2,16 @@
  "id": "13",
  "name": "FACET",
  "frame": "The panel as a moon whose phase is set by the light in your room",
- "read": "a white moon that appears in the light",
+ "read": "a cratered moon over a night sky",
  "generator": "tools/flux/gen_xl_facet.py",
- "wall": "#bdbab3",
+ "wall": "#C9BBA6",
+ "studio": {
+  "furniture": "walnut",
+  "light": {
+   "rake": 0.42,
+   "sky": 0.7
+  }
+ },
  "print": {
   "orientation": "face up, one tile per plate",
   "layer_height": 0.12,
@@ -12,8 +19,8 @@
   "top_bottom": "5 / 4",
   "infill": "10% gyroid",
   "supports": "none",
-  "note": "fine layers make the facet slopes smooth; single colour, no AMS changes",
-  "colour_changes": "none (one colour)"
+  "note": "fine layers make the facet slopes smooth; two colours side by side above the slab",
+  "colour_changes": "1 per layer over the facet layers, on tiles that hold both moon and sky"
  },
  "size_mm": [
   960,
@@ -704,9 +711,9 @@
   {
    "name": "t00_c0",
    "plate": "t00",
-   "color": "#EFEBE2",
+   "color": "#18233F",
    "finish": "matte",
-   "filament": "PLA Matte Ivory White",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -716,11 +723,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t01_c0",
-   "plate": "t01",
-   "color": "#EFEBE2",
+   "name": "t00_c1",
+   "plate": "t00",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=0",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t01_c0",
+   "plate": "t01",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -730,11 +751,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t02_c0",
-   "plate": "t02",
-   "color": "#EFEBE2",
+   "name": "t01_c1",
+   "plate": "t01",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=1",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t02_c0",
+   "plate": "t02",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -744,11 +779,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t03_c0",
-   "plate": "t03",
-   "color": "#EFEBE2",
+   "name": "t02_c1",
+   "plate": "t02",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=2",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t03_c0",
+   "plate": "t03",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -758,11 +807,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t04_c0",
-   "plate": "t04",
-   "color": "#EFEBE2",
+   "name": "t03_c1",
+   "plate": "t03",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=3",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t04_c0",
+   "plate": "t04",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -772,11 +835,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t05_c0",
-   "plate": "t05",
-   "color": "#EFEBE2",
+   "name": "t04_c1",
+   "plate": "t04",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=4",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t05_c0",
+   "plate": "t05",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -786,11 +863,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t06_c0",
-   "plate": "t06",
-   "color": "#EFEBE2",
+   "name": "t05_c1",
+   "plate": "t05",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=5",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t06_c0",
+   "plate": "t06",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -800,11 +891,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t07_c0",
-   "plate": "t07",
-   "color": "#EFEBE2",
+   "name": "t06_c1",
+   "plate": "t06",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=6",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t07_c0",
+   "plate": "t07",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -814,11 +919,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t08_c0",
-   "plate": "t08",
-   "color": "#EFEBE2",
+   "name": "t07_c1",
+   "plate": "t07",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=7",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t08_c0",
+   "plate": "t08",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -828,11 +947,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t09_c0",
-   "plate": "t09",
-   "color": "#EFEBE2",
+   "name": "t08_c1",
+   "plate": "t08",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=8",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t09_c0",
+   "plate": "t09",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -842,11 +975,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t10_c0",
-   "plate": "t10",
-   "color": "#EFEBE2",
+   "name": "t09_c1",
+   "plate": "t09",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=9",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t10_c0",
+   "plate": "t10",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -856,11 +1003,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t11_c0",
-   "plate": "t11",
-   "color": "#EFEBE2",
+   "name": "t10_c1",
+   "plate": "t10",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=10",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t11_c0",
+   "plate": "t11",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -870,11 +1031,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t12_c0",
-   "plate": "t12",
-   "color": "#EFEBE2",
+   "name": "t11_c1",
+   "plate": "t11",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=11",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t12_c0",
+   "plate": "t12",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -884,11 +1059,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t13_c0",
-   "plate": "t13",
-   "color": "#EFEBE2",
+   "name": "t12_c1",
+   "plate": "t12",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=12",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t13_c0",
+   "plate": "t13",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -898,11 +1087,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t14_c0",
-   "plate": "t14",
-   "color": "#EFEBE2",
+   "name": "t13_c1",
+   "plate": "t13",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=13",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t14_c0",
+   "plate": "t14",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -912,11 +1115,25 @@
    "taper_ok": 0.5
   },
   {
-   "name": "t15_c0",
-   "plate": "t15",
-   "color": "#EFEBE2",
+   "name": "t14_c1",
+   "plate": "t14",
+   "color": "#F6EEDD",
    "finish": "matte",
    "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=14",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
+  },
+  {
+   "name": "t15_c0",
+   "plate": "t15",
+   "color": "#18233F",
+   "finish": "matte",
+   "filament": "PLA Matte Dark Blue",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -924,6 +1141,20 @@
     "COL=0"
    ],
    "taper_ok": 0.5
+  },
+  {
+   "name": "t15_c1",
+   "plate": "t15",
+   "color": "#F6EEDD",
+   "finish": "matte",
+   "filament": "PLA Matte Ivory White",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=15",
+    "COL=1"
+   ],
+   "taper_ok": 0.06
   },
   {
    "name": "pins",

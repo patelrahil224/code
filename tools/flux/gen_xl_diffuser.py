@@ -15,18 +15,18 @@ N = 7                     # prime of the quadratic-residue sequence
 CELL, GROOVE = 25, 2      # grid pitch / groove between blocks (seams run inside it)
 H0, DH = 1.2, 1.8         # block height = H0 + DH * s  (max 12 mm)
 BASE_T = 9.0
-BAND = {0: 1, 1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3}       # s -> colour
-COLOURS = [("#2D2E30", "PLA Matte Charcoal", "matte"),
-           ("#6E6F70", "PLA Matte Concrete / Grey", "matte"),
-           ("#A9A8A3", "PLA Matte Ash Grey", "matte"),
-           ("#E2DED4", "PLA Matte Bone White", "matte")]
+BAND = {0: 0, 1: 0, 2: 1, 3: 1, 4: 2, 5: 2, 6: 3}       # s -> colour
+COLOURS = [("#2B1F33", "PLA Matte Plum / Dark Purple", "matte"),      # dusk skyline: deep wells stay dark,
+           ("#A63F34", "PLA Matte Terracotta / Oxide", "matte"),       # the tallest blocks catch the last light
+           ("#E98B3F", "PLA Matte Mandarin Orange", "matte"),
+           ("#F8E3BA", "PLA Matte Ivory / Sand", "matte")]
 
 
 def main():
     outline = box(-W / 2, -H / 2, W / 2, H / 2).buffer(-CORNER, join_style=2).buffer(CORNER)
     meta = {"id": "11", "name": "DIFFUSER", "frame": "The panel as an instrument for the room",
-            "read": "a skyline of blocks, an acoustic panel", "generator": "tools/flux/gen_xl_diffuser.py",
-            "wall": "#cfccc6",
+            "read": "a skyline of blocks at dusk, an acoustic panel", "generator": "tools/flux/gen_xl_diffuser.py",
+            "wall": "#D8CBB8", "studio": {"furniture": "walnut"},
             "print": {"orientation": "face up, one tile per plate (same 4 AMS slots)", "layer_height": 0.2, "walls": 3,
                       "top_bottom": "4 / 4", "infill": "10% gyroid", "supports": "none",
                       "colour_changes": "colour by block height band: up to 3 changes per layer, fewer above 6 mm"}}

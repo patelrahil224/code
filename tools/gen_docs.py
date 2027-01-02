@@ -46,6 +46,10 @@ for d in sorted(p for p in (ROOT / "designs").iterdir() if (p / "design.json").e
 
 ![{meta['name']} render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![{meta['name']} close-up](detail.jpg) | ![{meta['name']} in a room](room.jpg) |
+
 ## Concept
 {brief_for(num)}
 

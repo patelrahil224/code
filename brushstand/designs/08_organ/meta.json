@@ -4,10 +4,34 @@
  "frame": "The stand as a pipe organ",
  "one_second_read": "a little pipe organ in ivory with brass mouths, playing behind the brushes",
  "material": "matte PETG or PLA with silk-brass mouths (AMS)",
- "colour": {"name": "warm ivory", "hex": "#E8DFCC"},
- "accents": [{"part": "mouths", "colour": {"name": "brass", "hex": "#B8925A"}, "material": "silk PLA",
-              "finish": "metal", "note": "same print, second AMS colour: load body and mouths together as one object"}],
- "process": {"layer_height": 0.16, "walls": 4, "top_bottom_layers": 6, "infill": "15 % gyroid",
-             "supports": "none", "orientation": "as modelled, flat side down", "brim": "none"},
- "supported_overhangs": []
+ "colour": {
+  "name": "warm ivory",
+  "hex": "#E8DFCC"
+ },
+ "accents": [
+  {
+   "part": "mouths",
+   "colour": {
+    "name": "brass",
+    "hex": "#B8925A"
+   },
+   "material": "silk PLA",
+   "finish": "metal",
+   "note": "same print, second AMS colour: load body and mouths together as one object"
+  }
+ ],
+ "process": {
+  "layer_height": 0.16,
+  "walls": 4,
+  "top_bottom_layers": 6,
+  "infill": "15 % gyroid",
+  "supports": "none",
+  "orientation": "as modelled, flat side down",
+  "brim": "none"
+ },
+ "supported_overhangs": [],
+ "photo": {
+  "backdrop": "#5E7A78",
+  "tiles": "#2F5468"
+ }
 }

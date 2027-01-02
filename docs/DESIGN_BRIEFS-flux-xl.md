@@ -12,7 +12,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Rule:** 2D quadratic-residue sequence s(i, j) = (i² + j²) mod 7 on a 25 mm grid (40 × 24 blocks); height 1.5 + 2.4·s mm.
   At ≤ 25 mm depth it really diffuses only high frequencies (≳ 5 kHz): decorative first, acoustic second.
 - **Discipline:** Brutalism, concrete greys. **TRIZ 6 Universality:** the artwork is also a working diffuser.
-- **Palette:** four greys by height (Charcoal → Concrete → Ash → Bone).
+- **Palette:** dusk by height: Plum wells → Oxide → Mandarin → Ivory on the tallest blocks.
 - **Seams:** every 250 mm, inside the 2 mm grooves between blocks: invisible.
 - **Size:** 1000 × 600 mm, 4 × 3 tiles.
 - **One-second read:** "a skyline of blocks / an acoustic panel."
@@ -22,7 +22,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Analogy:** Islamic geometric art. The infinite plane → the pattern; the window → the octagonal frame; the craftsman's compass → Hankin's construction.
 - **Rule:** Hankin "polygons in contact" on the 4.8.8 (octagon-square) tiling, contact angle 67.5° → 8-pointed stars; strapwork 7 mm wide raised 4 mm.
 - **Discipline:** Islamic geometric tradition (public domain), restrained to four colours. **SCAMPER Put to other use:** tilework as printed relief.
-- **Palette:** Ivory strapwork, Lapis ground (stars), Turquoise and Ochre fields.
+- **Palette:** Ivory strapwork, Lapis ground (stars), Turquoise and Saffron fields.
 - **Seams:** straight, through the busy pattern (hairline).
 - **Size:** octagon 920 mm across flats, 4 × 4 tiles.
 - **One-second read:** "Moroccan / Islamic star pattern."
@@ -33,7 +33,8 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Rule:** 8 mm square facets (round 1: 12 mm read as pixelated); each facet's slope copies the (compressed) normal of a cratered sphere; sky facets are flat.
   Under raking light the sphere reads, and its "phase" moves with the light direction.
 - **Discipline:** white relief (all one white). **TRIZ 2 Taking out:** no colour at all, only light.
-- **Palette:** one colour, Matte Ivory White.
+- **Palette:** Ivory moon on a Midnight Blue sky.
+- **Second edition:** the moon now has its own colour, eleven craters instead of five, and 110 single-facet stars.
 - **Seams:** on facet boundaries, where every facet already steps: invisible.
 - **Size:** 960 × 960 mm, 4 × 4 tiles (30 × 30 facets each).
 - **One-second read:** "a white moon that appears in the light."
@@ -43,7 +44,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Analogy:** calligraphy / paper cut. Gesture → four spline ribbons; ink layers → stacked sheets; paper → no background at all.
 - **Rule:** four ribbons along smooth cubic splines (widths 70–110 mm), stacked 3 mm per layer in drawing order; the outline is the union of the ribbons (a shaped piece).
 - **Discipline:** gestural, but cut-paper flat. **SCAMPER Eliminate:** no rectangle, no ground.
-- **Palette:** Sand, Clay, Terracotta, Rust (bottom → top).
+- **Palette:** Cream, Apricot, Coral, Plum (bottom → top).
 - **Seams:** straight, across ribbons (hairline).
 - **Size:** 1000 × ≈560 mm, free-form.
 - **One-second read:** "flowing ribbons / a brushstroke."
@@ -53,7 +54,8 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Analogy:** a sunrise/sunset chart. Days → 365 bars; day length → bar length about a noon line; seasons → colours.
 - **Rule:** astronomical day length at 52° N (sunrise–sunset), 1 bar per day on a 2.5 mm pitch; the first day of each month reaches 6 mm beyond the outline (calendar notches). (Round 0: taller month bars cast lines that looked like tile seams, so the marks moved to the edge.)
 - **Discipline:** data visualisation, Swiss restraint. **SCAMPER Adapt:** a scientific chart becomes a wall piece.
-- **Palette:** Charcoal ground, winter Blue, equinox Sand, summer Orange.
+- **Palette:** Midnight ground; Night Blue → Sand → Midsummer Orange.
+- **Second edition:** colour follows the measured day length and is blended bar by bar (error diffusion) instead of switching at month ends.
 - **Seams:** vertical seams fall exactly in the gaps between bars; the horizontal seam crosses the bars at noon as a hairline (round 2: a noon groove read as a dark split, removed).
 - **Size:** 1000 × 420 mm, 4 × 2 tiles.
 - **One-second read:** "a chart of the seasons / an eye-shaped data piece."
@@ -64,6 +66,7 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Rule:** nodal lines for the symmetric form cos(nπx)cos(mπy) + cos(mπx)cos(nπy), (n, m) = (13, 9) (round 1: (7, 3) too sparse; round 2: the difference form's diagonal read as a scratch), engraved 3.2 mm wide, 2.2 mm deep with gold at the bottom.
 - **Discipline:** scientific illustration. **SCAMPER Reverse:** lines engraved into the plate instead of piled on it.
 - **Palette:** Matte Black, Silk Gold.
+- **Second edition:** gold ridges instead of engraved grooves, with three finer contour echoes around every nodal line.
 - **Seams:** straight, through matte black (hairline).
 - **Size:** 960 × 960 mm, 4 × 4 tiles.
 - **One-second read:** "a symmetrical gold pattern / sound waves."
@@ -103,7 +106,8 @@ Fifteen briefs drafted, ten kept (spares at the end). Diversity is checked acros
 - **Analogy:** astronomy. Spiral arms → a logarithmic spiral wave; inclination → an elliptical outline; star density → terraces.
 - **Rule:** f = cos(2θ − ln(r)/tan 13°)·e^(−r/0.7) + core, on an ellipse 1000 × 640, quantised into 3 terraces + core; 90 gold stars on the dark sky (round 1: 18° read as a logo).
 - **Discipline:** space-age. **TRIZ 4 Asymmetry:** the circular galaxy is squashed into an ellipse (inclination).
-- **Palette:** Midnight ground, Deep Violet, Dusty Plum, Pale Gold core and stars.
+- **Palette:** Midnight ground, Violet, Magenta, Gold core and 190 stars.
+- **Second edition:** six terraces instead of three, with noise sheared along the spiral, so the arms fray like a nebula.
 - **Seams:** straight (hairline).
 - **Size:** 1000 × 640 mm ellipse, 4 × 3 tiles.
 - **One-second read:** "a spiral galaxy."

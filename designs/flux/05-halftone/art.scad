@@ -43,4 +43,4 @@ module ground() with_keyholes([KEYHOLE]) linear_extrude(BASE_T) outline();
 
 if (PART == "ground") ground();
 else if (PART == "dots") dots();
-else { color("#1F2A44") ground(); color("#F08A24") dots(); }
+else { color("#141E3C") ground(); color("#FF9430") dots(); }

@@ -2,10 +2,11 @@
 // A single spiral land (27 turns, 2.6 mm pitch) whose WIDTH is modulated by a
 // synthetic waveform — a variable-area soundtrack. Each turn carries a
 // transient at every hour angle, so twelve radial rays emerge from the
-// spiral by themselves. Cream label at the centre, tonearm minute hand.
+// spiral by themselves. Vermilion label with flush cream print, tonearm
+// minute hand in copper.
 include <../../lib/clock.scad>
 
-PART   = "assembly";    // disc | label | hour | minute | second | foot | foot_key
+PART   = "assembly";    // disc | label | print | hour | minute | second | foot | foot_key
 R      = 120;
 PLATE  = 2.6;
 LABEL_T= 0.4;
@@ -48,17 +49,29 @@ module disc() {
         feet_sockets(70, 3, 0);
     }
 }
+// flush cream print in the label, like a pressed centre label
+module print2d() {
+    difference() {
+        union() {
+            ring2d(39.0, 37.6); ring2d(36.4, 35.6);
+            translate([0, 25]) text("TWELVE HOURS", size = 4.3, font = "Liberation Sans:style=Bold",
+                                    halign = "center", valign = "center");
+            translate([0, 18.4]) text("LONG PLAY", size = 2.9, font = "Liberation Sans:style=Bold",
+                                      halign = "center", valign = "center");
+            translate([-24, 0]) text("A", size = 8, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
+            translate([24, 0]) text("33", size = 7, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
+            for (y = [-17, -20, -23]) translate([0, y]) square([2 * sqrt(33*33 - y*y) * 0.86, 1.1], center = true);
+        }
+        circle(r = 12);
+    }
+}
+module print() {
+    translate([0, 0, FACE_Z - 0.3]) linear_extrude(0.3) print2d();
+}
 module label() {
     difference() {
         translate([0, 0, PLATE]) linear_extrude(LABEL_T) circle(r = 40, $fn = 180);
-        // engraved ring and "12" marker into the label face
-        translate([0, 0, FACE_Z - 0.25]) linear_extrude(1) {
-            ring2d(34, 33.4);
-            translate([0, 24]) text("12", size = 6, font = "Liberation Sans:style=Bold",
-                                    halign = "center", valign = "center");
-            translate([0, -24]) text("33⅓", size = 3.6, font = "Liberation Sans",
-                                     halign = "center", valign = "center");
-        }
+        translate([0, 0, FACE_Z - 0.3]) linear_extrude(1) print2d();
         movement_cut(FACE_Z, pocket = false);
     }
 }
@@ -69,6 +82,7 @@ module second_hand() { hand("needle", "second", 96, 1.4, t = 0.8); }
 
 if (PART == "disc")     disc();
 if (PART == "label")    label();
+if (PART == "print")    print();
 if (PART == "hour")     hour_hand();
 if (PART == "minute")   minute_hand();
 if (PART == "second")   second_hand();
@@ -76,8 +90,9 @@ if (PART == "foot")     foot(false);
 if (PART == "foot_key") foot(true);
 if (PART == "assembly") {
     color("#151515") disc();
-    color("#EADFC8") label();
-    color("#EADFC8") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
+    color("#D8412B") label();
+    color("#F2E8D3") print();
+    color("#F2E8D3") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
     color("#B87333") place_hand(57, FACE_Z + MIN_Z) minute_hand();
-    color("#C0392B") place_hand(180, FACE_Z + SEC_Z) second_hand();
+    color("#F2E8D3") place_hand(180, FACE_Z + SEC_Z) second_hand();
 }

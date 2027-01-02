@@ -37,14 +37,17 @@ module gold() {
 }
 module tiles(list, t) {
     difference() {
-        translate([0, 0, BASE]) linear_extrude(t) for (p = list) polygon(p[0], p[1]);
+        translate([0, 0, BASE]) for (p = list) {          // pillowed like glazed tile
+            linear_extrude(t - 0.35) polygon(p[0], p[1]);
+            linear_extrude(t) offset(delta = -0.45) polygon(p[0], p[1]);
+        }
         // clear the long index teeth at 12 and 6
         for (h = [0, 6]) rotate(hour_ang(h)) translate([85.4, -2.2, 0]) cube([20, 4.4, 10]);
     }
 }
 
-module hour_hand()   { hand("leaf",   "hour",   58, 6.5); }
-module minute_hand() { hand("leaf",   "minute", 88, 5.0); }
+module hour_hand()   { hand("sword",  "hour",   58, 7.5); }
+module minute_hand() { hand("sword",  "minute", 88, 6); }
 module second_hand() { hand("needle", "second", 92, 1.2, t = 0.8); }
 
 if (PART == "gold")      gold();
@@ -56,10 +59,10 @@ if (PART == "second")    second_hand();
 if (PART == "foot")      foot(false);
 if (PART == "foot_key")  foot(true);
 if (PART == "assembly") {
-    color("#C59B3A") gold();
+    color("#D9A441") gold();
     color("#1D3C8C") tiles(THICK, THICK_T);
     color("#2BA3A0") tiles(THIN, THIN_T);
-    color("#F2E6C9") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
-    color("#F2E6C9") place_hand(57, FACE_Z + MIN_Z) minute_hand();
-    color("#C59B3A") place_hand(180, FACE_Z + SEC_Z) second_hand();
+    color("#FBF3E0") place_hand(304.75, FACE_Z + HOUR_Z) hour_hand();
+    color("#FBF3E0") place_hand(57, FACE_Z + MIN_Z) minute_hand();
+    color("#D9A441") place_hand(180, FACE_Z + SEC_Z) second_hand();
 }

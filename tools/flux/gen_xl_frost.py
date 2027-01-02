@@ -23,9 +23,9 @@ THICK = 2.8                   # limbs at least this wide are the tall white laye
 THIN_H, THICK_H = 1.8, 4.0
 MARGIN = 14
 BASE_T = 9.0
-COLOURS = [("#1F4153", "PLA Matte Deep Ice / Petrol", "matte"),
-           ("#8FBFD3", "PLA Matte Ice Blue", "matte"),
-           ("#F3F4F1", "PLA Matte White", "matte")]
+COLOURS = [("#123A52", "PLA Matte Deep Ice / Petrol", "matte"),
+           ("#7FC0DC", "PLA Matte Ice Blue", "matte"),
+           ("#F8F8F4", "PLA Matte White", "matte")]
 
 
 def grow(rng):
@@ -81,7 +81,7 @@ def main():
     allb = unary_union(thin + thick).buffer(0.45).buffer(-0.45).intersection(field)   # close tiny gaps between twigs
     thin_g = allb.difference(thick_g)
     meta = {"id": "17", "name": "FROST", "frame": "The panel as frost growing up a window",
-            "read": "frost, coral, a tree of ice", "generator": "tools/flux/gen_xl_frost.py", "wall": "#cfd0cc",
+            "read": "frost, coral, a tree of ice", "generator": "tools/flux/gen_xl_frost.py", "wall": "#D3C8B8", "studio": {"furniture": "walnut"},
             "print": {"orientation": "face up, one tile per plate (same 3 AMS slots)", "layer_height": 0.2, "walls": 3,
                       "top_bottom": "4 / 4", "infill": "10% gyroid", "supports": "none",
                       "colour_changes": "twigs and limbs share 9 layers (≤ 2 changes each), then white only"}}

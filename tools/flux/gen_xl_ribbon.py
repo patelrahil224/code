@@ -21,10 +21,10 @@ RIBBONS = [
 LAYER_H = 3.0
 END_TAPER = 0.55             # width at the ends relative to the middle
 BASE_T = 9.0
-COLOURS = [("#E4D2B0", "PLA Matte Sand / Latte", "matte"),
-           ("#C98B5E", "PLA Matte Clay / Caramel", "matte"),
-           ("#B4512E", "PLA Matte Terracotta", "matte"),
-           ("#7C2E22", "PLA Matte Rust / Burgundy", "matte")]
+COLOURS = [("#F6DCA8", "PLA Matte Sand / Cream", "matte"),
+           ("#F0A057", "PLA Matte Mandarin / Apricot", "matte"),
+           ("#D24A3A", "PLA Matte Scarlet / Coral", "matte"),
+           ("#54203F", "PLA Matte Plum", "matte")]
 
 
 def ribbon(ctrl, width):
@@ -67,7 +67,7 @@ def main():
             k = max(bodies, key=lambda j: bodies[j].buffer(0.05).intersection(piece.buffer(0.05)).area)
             bodies[k] = unary_union([bodies[k], piece])
     meta = {"id": "14", "name": "RIBBON", "frame": "The panel as one brushstroke of wind",
-            "read": "flowing ribbons, a brushstroke", "generator": "tools/flux/gen_xl_ribbon.py", "wall": "#d7d5d0",
+            "read": "flowing ribbons, a brushstroke", "generator": "tools/flux/gen_xl_ribbon.py", "wall": "#BFC9C1", "studio": {"furniture": "oak"},
             "print": {"orientation": "face up, one tile per plate (same 4 AMS slots)", "layer_height": 0.2, "walls": 3,
                       "top_bottom": "4 / 4", "infill": "10% gyroid", "supports": "none",
                       "colour_changes": "colour by ribbon: ≤ 3 changes per layer while two ribbons overlap a tile"}}

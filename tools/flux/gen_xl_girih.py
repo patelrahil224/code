@@ -21,10 +21,10 @@ STRAP_W, STRAP_H = 7.0, 3.5   # strapwork width / height
 RIM_W = 12.0                  # strap rim around the window
 FIELD_H = 1.2                 # coloured fields
 BASE_T = 9.0
-COLOURS = [("#1F3A6E", "PLA Matte Lapis / Navy Blue", "matte"),
-           ("#2FA19B", "PLA Matte Turquoise", "matte"),
-           ("#D3992E", "PLA Matte Ochre", "matte"),
-           ("#EEE7D6", "PLA Matte Ivory White", "matte")]
+COLOURS = [("#1B3A86", "PLA Matte Lapis / Navy Blue", "matte"),
+           ("#1FA9A2", "PLA Matte Turquoise", "matte"),
+           ("#EBA32B", "PLA Matte Ochre", "matte"),
+           ("#F6EFDD", "PLA Matte Ivory White", "matte")]
 
 
 def reg_poly(c, n, side, rot):
@@ -85,7 +85,7 @@ def main():
             continue                      # stars show the lapis ground
         (och if in_sq else tur).append(f)
     meta = {"id": "12", "name": "GIRIH", "frame": "The panel as a window onto an infinite pattern",
-            "read": "an Islamic star pattern", "generator": "tools/flux/gen_xl_girih.py", "wall": "#d9d3c8",
+            "read": "an Islamic star pattern", "generator": "tools/flux/gen_xl_girih.py", "wall": "#C4B49C", "studio": {"furniture": "walnut"},
             "print": {"orientation": "face up, one tile per plate (same 4 AMS slots)", "layer_height": 0.2, "walls": 3,
                       "top_bottom": "4 / 4", "infill": "10% gyroid", "supports": "none",
                       "colour_changes": "fields (1.2 mm) then strapwork: ≤ 3 changes per layer over 6 layers, then ivory only"}}

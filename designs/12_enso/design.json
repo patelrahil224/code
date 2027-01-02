@@ -2,28 +2,96 @@
   "id": "12",
   "name": "ENSŌ",
   "frame": "The clock as a single breath",
-  "methods": ["Japanese aesthetics: ensō, ma, wabi-sabi", "Rams: as little design as possible (no indices)", "The gap is the marker (TRIZ 2 Taking out)", "Brush dynamics modelled as width/height functions"],
-  "size_mm": [232, 238],
+  "methods": [
+    "Zen ensō (one breath, one stroke)",
+    "Bristle-by-bristle dry-brush simulation",
+    "Ma: the gap is twelve o'clock",
+    "TRIZ 2 Taking out (no markers)"
+  ],
+  "size_mm": [
+    238,
+    238
+  ],
   "face_z": 3,
-  "wall": "#ECE8E0",
+  "wall": "#7D8A80",
   "parts": [
-    {"name": "ink",    "role": "body", "color": "#141414", "finish": "matte", "filament": "PLA Matte Charcoal / Ink Black", "ams": 1, "above_hands": true},
-    {"name": "spokes", "role": "body", "color": "#ECE8E0", "finish": "matte", "filament": "PLA in your WALL colour (they vanish)", "ams": 2},
-    {"name": "seal",   "role": "body", "color": "#D2381F", "finish": "matte", "filament": "PLA Matte Vermilion / Scarlet", "ams": 3, "above_hands": true},
-    {"name": "hour",   "role": "hand", "kind": "hour",   "length": 54, "color": "#141414", "finish": "matte", "filament": "PLA Matte Black"},
-    {"name": "minute", "role": "hand", "kind": "minute", "length": 80, "color": "#141414", "finish": "matte", "filament": "PLA Matte Black"},
-    {"name": "second", "role": "hand", "kind": "second", "length": 84, "color": "#D2381F", "finish": "matte", "filament": "PLA Vermilion (optional)"},
-    {"name": "foot",     "role": "foot", "count": 2, "color": "#888888"},
-    {"name": "foot_key", "role": "foot", "count": 1, "color": "#888888"}
+    {
+      "name": "paper",
+      "role": "body",
+      "color": "#F3ECDD",
+      "finish": "matte",
+      "filament": "PLA Matte Ivory White",
+      "ams": 1,
+      "one_piece": true
+    },
+    {
+      "name": "ink",
+      "role": "body",
+      "color": "#16130F",
+      "finish": "satin",
+      "filament": "PLA Basic Black",
+      "ams": 2
+    },
+    {
+      "name": "seal",
+      "role": "body",
+      "color": "#CF3520",
+      "finish": "matte",
+      "filament": "PLA Matte Scarlet Red",
+      "ams": 3,
+      "above_hands": true
+    },
+    {
+      "name": "hour",
+      "role": "hand",
+      "kind": "hour",
+      "length": 46,
+      "color": "#16130F",
+      "finish": "satin",
+      "filament": "PLA Basic Black"
+    },
+    {
+      "name": "minute",
+      "role": "hand",
+      "kind": "minute",
+      "length": 74,
+      "color": "#16130F",
+      "finish": "satin",
+      "filament": "PLA Basic Black"
+    },
+    {
+      "name": "second",
+      "role": "hand",
+      "kind": "second",
+      "length": 78,
+      "color": "#CF3520",
+      "finish": "satin",
+      "filament": "PLA Matte Scarlet Red"
+    },
+    {
+      "name": "foot",
+      "role": "foot",
+      "count": 2,
+      "color": "#888888"
+    },
+    {
+      "name": "foot_key",
+      "role": "foot",
+      "count": 1,
+      "color": "#888888"
+    }
   ],
   "print": {
-    "orientation": "Face up. ink + spokes + seal as one object, 3 parts. The spokes join the stroke's underside; the seal nests into a cut-out in the stroke.",
+    "orientation": "Face up. paper + ink + seal are one object.",
     "layer_height": "0.2 (try 0.28 for a visible 'brush grain')",
     "walls": 3,
     "top_bottom": "4 / 4",
     "infill": "15% gyroid",
     "supports": "none",
     "hands": "0.12 mm, 100%",
-    "time_estimate": "~5 h"
+    "time_estimate": "~7 h"
+  },
+  "studio": {
+    "furniture": "walnut"
   }
 }

@@ -1,178 +1,152 @@
-"""Blender studio scene for one brushstand variant.
+"""Product photo of one brushstand variant (Cycles + OIDN).
 
-blender -b --factory-startup -P render_blender.py -- scene.json
-scene.json: {parts:[{file,color,finish}], samples, out, view, res}
-STL millimetres are imported at 0.001 (metres).
+Runs with the `bpy` pip module or inside Blender 4.2+; started by render.py.
+scene.json: {parts:[{file,color,finish,texture,role}], out, view, res:[w,h],
+             samples, backdrop, plinth: false to leave the round plinth out}
+STL millimetres are imported at 0.001 (metres). z is up, the front is -y.
+Materials, light and colour handling come from tools/studio.py.
 """
 import json
 import math
 import sys
+from pathlib import Path
 
 import bpy
 from mathutils import Matrix, Vector
 
-S = json.load(open(sys.argv[sys.argv.index("--") + 1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+import studio as st  # noqa: E402
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+S = json.load(open(argv[0]))
 MM = 0.001
-
-FINISH = {"matte": (0.62, 0.0), "satin": (0.42, 0.1), "gloss": (0.18, 0.4), "metal": (0.26, 0.0)}
-
-
-def hex_rgba(h):
-    h = h.lstrip("#")
-    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
-    return (*c, 1.0)
-
-
-def material(name, color, finish):
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    rough, coat = FINISH.get(finish, FINISH["matte"])
-    b.inputs["Base Color"].default_value = hex_rgba(color)
-    b.inputs["Roughness"].default_value = rough
-    b.inputs["Metallic"].default_value = 1.0 if finish == "metal" else 0.0
-    for key in ("Coat Weight", "Clearcoat"):
-        if key in b.inputs:
-            b.inputs[key].default_value = coat
-            break
-    return m
-
-def add_stone(m):
-    """Speckle like stone-fill filament: dark and light flecks, soft clouding.
-    Object coordinates are STL millimetres."""
-    nt, lk = m.node_tree.nodes, m.node_tree.links
-    b = nt["Principled BSDF"]
-    base = tuple(b.inputs["Base Color"].default_value)
-    co = nt.new("ShaderNodeTexCoord").outputs["Object"]
-    vor = nt.new("ShaderNodeTexVoronoi")
-    vor.inputs["Scale"].default_value = 1.6
-    lk.new(co, vor.inputs["Vector"])
-    flecks = nt.new("ShaderNodeValToRGB")
-    flecks.color_ramp.elements[0].position = 0.0
-    flecks.color_ramp.elements[0].color = (0.32, 0.29, 0.26, 1)
-    flecks.color_ramp.elements[1].position = 0.07
-    flecks.color_ramp.elements[1].color = base
-    lk.new(vor.outputs["Distance"], flecks.inputs["Fac"])
-    cloud = nt.new("ShaderNodeTexNoise")
-    cloud.inputs["Scale"].default_value = 0.035
-    cloud.inputs["Detail"].default_value = 6
-    lk.new(co, cloud.inputs["Vector"])
-    mix = nt.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.blend_type = "MULTIPLY"
-    mix.inputs["Factor"].default_value = 0.12
-    lk.new(flecks.outputs["Color"], mix.inputs["A"])
-    lk.new(cloud.outputs["Color"], mix.inputs["B"])
-    lk.new(mix.outputs["Result"], b.inputs["Base Color"])
-
-
-def import_stl(path):
-    before = set(bpy.data.objects)
-    try:
-        bpy.ops.wm.stl_import(filepath=path)
-    except Exception:
-        bpy.ops.import_mesh.stl(filepath=path)
-    return [o for o in bpy.data.objects if o not in before][0]
-
-
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-lo, hi = Vector((1e9, 1e9, 1e9)), Vector((-1e9, -1e9, -1e9))
+
+
+def stone(m, color):
+    """Stone-fill filament: fine dark flecks and soft clouding (object space is STL mm)."""
+    nt, lk = m.node_tree.nodes, m.node_tree.links
+    co = nt.new("ShaderNodeTexCoord").outputs["Object"]
+    vor = nt.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 1.5
+    lk.new(co, vor.inputs["Vector"])
+    r = nt.new("ShaderNodeValToRGB")
+    c = st.srgb(color)
+    r.color_ramp.elements[0].position, r.color_ramp.elements[0].color = 0.0, (*[x * 0.42 for x in c[:3]], 1)
+    r.color_ramp.elements[1].position, r.color_ramp.elements[1].color = 0.10, c
+    lk.new(vor.outputs["Distance"], r.inputs["Fac"])
+    lk.new(r.outputs["Color"], nt["Principled BSDF"].inputs["Base Color"])
+
+
+lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
+slo, shi = lo.copy(), hi.copy()
 for i, p in enumerate(S["parts"]):
-    o = import_stl(p["file"])
+    before = set(bpy.data.objects)
+    bpy.ops.wm.stl_import(filepath=p["file"])
+    o = next(x for x in bpy.data.objects if x not in before)
     o.scale = (MM, MM, MM)
-    o.data.materials.clear()
-    mat = material(f"m{i}", p["color"], p["finish"])
+    st.smooth(o, 32)
+    m = st.filament(f"m{i}", p["color"], p["finish"], 0.3)
     if p.get("texture") == "stone":
-        add_stone(mat)
-    o.data.materials.append(mat)
-    if hasattr(o.data, "use_auto_smooth"):
-        o.data.use_auto_smooth = True
-        o.data.auto_smooth_angle = math.radians(32)
-    for poly in o.data.polygons:
-        poly.use_smooth = True
-    for v in o.data.vertices:
-        w = v.co * MM
-        lo = Vector(map(min, lo, w))
-        hi = Vector(map(max, hi, w))
+        stone(m, p["color"])
+    o.data.materials.clear()
+    o.data.materials.append(m)
+    a, b = st.bounds([o])
+    lo, hi = Vector(map(min, lo, a)), Vector(map(max, hi, b))
+    if p.get("role") == "stand":
+        slo, shi = Vector(map(min, slo, a)), Vector(map(max, shi, b))
 
-centre = (lo + hi) / 2
-size = max(hi.x - lo.x, hi.z - lo.z, 0.2)
+empty = S.get("view") == "empty"
+c = (slo + shi) / 2
+w_st = max(shi.x - slo.x, shi.y - slo.y)
 
-# seamless floor + backdrop: plane bent upward behind the object
+# set: a round stone plinth on a seamless painted sweep
+tone = S.get("backdrop", "#D8CDBD")
 bpy.ops.mesh.primitive_plane_add(size=1)
 bd = bpy.context.active_object
-bd.scale = (4, 4, 1)
 bpy.ops.object.mode_set(mode="EDIT")
-bpy.ops.mesh.subdivide(number_cuts=40)
+bpy.ops.mesh.subdivide(number_cuts=60)
 bpy.ops.object.mode_set(mode="OBJECT")
+ROUND = S.get("plinth", True) is not False   # a wide row of stands goes without the plinth
+T = 0.022 if ROUND else 0.0                  # plinth thickness
 for v in bd.data.vertices:
-    y = v.co.y * 4
-    if y > 0.25:
-        d = y - 0.25
-        v.co.z = (d * d) * 1.6 if d < 0.4 else 0.256 + (d - 0.4) * 1.28
-for poly in bd.data.polygons:
-    poly.use_smooth = True
-bd.data.materials.append(material("backdrop", "#E9E6E1", "matte"))
+    x, y = v.co.x * 5, v.co.y * 5
+    d = y - (c.y + 0.26)
+    v.co = (x, y, -T + (0 if d < 0 else d * d * 1.9 if d < 0.34 else 0.2196 + (d - 0.34) * 1.292))
+st.smooth(bd, 180)
+bd.data.materials.append(st.paint(tone, 0.6))
+r_pl = w_st * 0.5 + 0.030
+m_pl, b_pl = st.principled("plinth", "#EFE8DC", 0.5)
+bpy.ops.mesh.primitive_cylinder_add(radius=r_pl, depth=max(T, 0.001), location=(c.x, c.y, -T / 2 - 0.0002), vertices=192)
+pl = bpy.context.active_object
+pl.hide_render = not ROUND
+mod = pl.modifiers.new("b", "BEVEL")
+mod.width, mod.segments, mod.limit_method = 0.003, 4, "ANGLE"
+st.smooth(pl, 40)
+pl.data.materials.append(m_pl)
 
-cam_d = bpy.data.cameras.new("cam")
-cam_d.lens = 70
-cam = bpy.data.objects.new("cam", cam_d)
+# camera
+res = S["res"]
+lens = 85
+az, el = math.radians(S.get("az", -28)), math.radians(S.get("el", 30 if empty else 15))
+right = Vector((math.cos(az), math.sin(az), 0))
+fwd = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))      # subject -> camera
+up = Vector((-math.sin(az) * math.sin(el), math.cos(az) * math.sin(el), math.cos(el)))
+pts = [Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+pts += [Vector((c.x, c.y, 0)) + Vector((math.cos(a), math.sin(a), 0)) * r_pl for a in [k * math.pi / 8 for k in range(16)]] if ROUND else []
+# perspective fit: move and centre the camera until every point fills FILL of the frame
+FILL = 0.86
+tx, ty = lens / 36, lens / 36 * res[0] / res[1]          # focal length in frame widths / heights
+cu = cv = 0.0
+dist = 1.0
+for _ in range(40):
+    q = [(p.dot(right) - cu, p.dot(up) - cv, dist - p.dot(fwd)) for p in pts]
+    u0, u1 = min(a / d for a, _, d in q) * tx, max(a / d for a, _, d in q) * tx
+    v0, v1 = min(b / d for _, b, d in q) * ty, max(b / d for _, b, d in q) * ty
+    cu += (u0 + u1) / 2 * dist / tx
+    cv += (v0 + v1) / 2 * dist / ty
+    dist *= max(u1 - u0, v1 - v0) / FILL
+mid = right * cu + up * cv
+cd = bpy.data.cameras.new("cam")
+cd.lens, cd.sensor_width, cd.sensor_fit, cd.clip_start = lens, 36, "HORIZONTAL", 0.01
+cam = bpy.data.objects.new("cam", cd)
 sc.collection.objects.link(cam)
-dist = size * S.get("dist_k", 2.75)
-az, el = math.radians(S.get("az", -32)), math.radians(S.get("el", 22))
-target = Vector((centre.x, centre.y, centre.z * 0.92))
-cam.location = target + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))) * dist
-
-
-def look_at(obj, tgt):
-    f = (tgt - obj.location).normalized()
-    r = f.cross(Vector((0, 0, 1))).normalized()
-    u = r.cross(f)
-    obj.rotation_euler = Matrix((r, u, -f)).transposed().to_euler()
-
-
-look_at(cam, target)
+cam.location = mid + fwd * dist
+cam.rotation_euler = Matrix((right, up, fwd)).transposed().to_euler()
+cd.dof.use_dof = True
+cd.dof.aperture_fstop = 8
+cd.dof.focus_distance = (cam.location - Vector((c.x, slo.y, c.z))).dot(fwd)
 sc.camera = cam
 
+# light: low window sun from the left, sky dome, soft front fill
+w = bpy.data.worlds.new("w")
+if w.node_tree is None:
+    w.use_nodes = True
+nt, lk = w.node_tree.nodes, w.node_tree.links
+sep = nt.new("ShaderNodeSeparateXYZ")
+lk.new(nt.new("ShaderNodeTexCoord").outputs["Generated"], sep.inputs[0])
+ramp = nt.new("ShaderNodeValToRGB")
+ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.0, (0.30, 0.30, 0.33, 1)
+ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.8, (0.95, 0.97, 1.0, 1)
+lk.new(sep.outputs["Z"], ramp.inputs["Fac"])
+lk.new(ramp.outputs["Color"], nt["Background"].inputs["Color"])
+nt["Background"].inputs["Strength"].default_value = 0.42
+sc.world = w
+st.sun(Vector((0.86, 0.52, -0.62)), 4.0, 2.6)
 
-def area(name, energy, sz, loc):
-    d = bpy.data.lights.new(name, "AREA")
-    d.energy = energy
-    d.size = sz
-    o = bpy.data.objects.new(name, d)
+
+def area(energy, size, loc, color=(1, 1, 1)):
+    d = bpy.data.lights.new("a", "AREA")
+    d.energy, d.size, d.color = energy, size, color
+    o = bpy.data.objects.new("a", d)
     sc.collection.objects.link(o)
-    o.location = loc
-    o.rotation_euler = (centre - o.location).to_track_quat("-Z", "Y").to_euler()
+    o.location = Vector(loc) + c
+    o.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 
 
-area("key", 32, 0.9, centre + Vector((-0.75, -0.55, 0.95)))
-area("fill", 9, 1.6, centre + Vector((0.95, -0.85, 0.35)))
-area("rim", 14, 0.6, centre + Vector((0.35, 0.75, 0.8)))
+area(3.0, 0.7, (-0.55, -0.75, 0.75))
+area(1.6, 0.9, (0.95, -0.55, 0.45), (0.88, 0.93, 1.0))
 
-world = bpy.data.worlds.new("w")
-world.use_nodes = True
-world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.8, 0.8, 0.8, 1)
-world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.12
-sc.world = world
-
-sc.render.engine = "CYCLES"
-sc.cycles.device = "CPU"
-sc.cycles.samples = S["samples"]
-sc.cycles.use_denoising = False
-try:
-    sc.cycles.use_denoising = True
-    sc.cycles.denoiser = "OPENIMAGEDENOISE"
-except Exception:
-    sc.cycles.use_denoising = False
-sc.cycles.use_adaptive_sampling = True
-sc.cycles.sample_clamp_indirect = 3.0
-sc.cycles.max_bounces = 4
-sc.view_settings.view_transform = "AgX" if "AgX" in [
-    t.identifier for t in type(sc.view_settings).bl_rna.properties["view_transform"].enum_items] else "Filmic"
-sc.render.resolution_x = S["res"]
-sc.render.resolution_y = S["res"]
-sc.render.filepath = S["out"]
-sc.render.image_settings.file_format = "PNG"
+st.render_settings({"kind": "product", "samples": S["samples"], "res": res, "out": S["out"], "exposure": S.get("exposure", -0.45)})
 bpy.ops.render.render(write_still=True)

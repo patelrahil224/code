@@ -2,9 +2,12 @@
  "id": "15",
  "name": "DAYLIGHT",
  "frame": "The panel as a year of daylight",
- "read": "a chart of the seasons, an eye-shaped data piece",
+ "read": "a glowing band of light that swells and fades, a chart of the year",
  "generator": "tools/flux/gen_xl_daylight.py",
- "wall": "#d3cfc7",
+ "wall": "#D5C7B3",
+ "studio": {
+  "furniture": "oak"
+ },
  "print": {
   "orientation": "face up, one tile per plate (same 4 AMS slots for all)",
   "layer_height": 0.2,
@@ -343,9 +346,9 @@
   {
    "name": "t00_c0",
    "plate": "t00",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -356,7 +359,7 @@
   {
    "name": "t00_c1",
    "plate": "t00",
-   "color": "#3D6FA6",
+   "color": "#3A6EA8",
    "finish": "matte",
    "filament": "PLA Matte Marine Blue",
    "ams": 2,
@@ -369,7 +372,7 @@
   {
    "name": "t00_c2",
    "plate": "t00",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,
@@ -382,9 +385,9 @@
   {
    "name": "t01_c0",
    "plate": "t01",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -395,7 +398,7 @@
   {
    "name": "t01_c2",
    "plate": "t01",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,
@@ -408,7 +411,7 @@
   {
    "name": "t01_c3",
    "plate": "t01",
-   "color": "#E8792B",
+   "color": "#F07A2A",
    "finish": "matte",
    "filament": "PLA Matte Mandarin Orange",
    "ams": 4,
@@ -421,9 +424,9 @@
   {
    "name": "t02_c0",
    "plate": "t02",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -432,9 +435,22 @@
    ]
   },
   {
+   "name": "t02_c1",
+   "plate": "t02",
+   "color": "#3A6EA8",
+   "finish": "matte",
+   "filament": "PLA Matte Marine Blue",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=2",
+    "COL=1"
+   ]
+  },
+  {
    "name": "t02_c2",
    "plate": "t02",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,
@@ -447,7 +463,7 @@
   {
    "name": "t02_c3",
    "plate": "t02",
-   "color": "#E8792B",
+   "color": "#F07A2A",
    "finish": "matte",
    "filament": "PLA Matte Mandarin Orange",
    "ams": 4,
@@ -460,9 +476,9 @@
   {
    "name": "t03_c0",
    "plate": "t03",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -473,7 +489,7 @@
   {
    "name": "t03_c1",
    "plate": "t03",
-   "color": "#3D6FA6",
+   "color": "#3A6EA8",
    "finish": "matte",
    "filament": "PLA Matte Marine Blue",
    "ams": 2,
@@ -486,7 +502,7 @@
   {
    "name": "t03_c2",
    "plate": "t03",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,
@@ -499,9 +515,9 @@
   {
    "name": "t04_c0",
    "plate": "t04",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -512,7 +528,7 @@
   {
    "name": "t04_c1",
    "plate": "t04",
-   "color": "#3D6FA6",
+   "color": "#3A6EA8",
    "finish": "matte",
    "filament": "PLA Matte Marine Blue",
    "ams": 2,
@@ -525,7 +541,7 @@
   {
    "name": "t04_c2",
    "plate": "t04",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,
@@ -538,9 +554,9 @@
   {
    "name": "t05_c0",
    "plate": "t05",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -551,7 +567,7 @@
   {
    "name": "t05_c2",
    "plate": "t05",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,
@@ -564,7 +580,7 @@
   {
    "name": "t05_c3",
    "plate": "t05",
-   "color": "#E8792B",
+   "color": "#F07A2A",
    "finish": "matte",
    "filament": "PLA Matte Mandarin Orange",
    "ams": 4,
@@ -577,9 +593,9 @@
   {
    "name": "t06_c0",
    "plate": "t06",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -588,9 +604,22 @@
    ]
   },
   {
+   "name": "t06_c1",
+   "plate": "t06",
+   "color": "#3A6EA8",
+   "finish": "matte",
+   "filament": "PLA Matte Marine Blue",
+   "ams": 2,
+   "defines": [
+    "PART=\"tile\"",
+    "TILE=6",
+    "COL=1"
+   ]
+  },
+  {
    "name": "t06_c2",
    "plate": "t06",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,
@@ -603,7 +632,7 @@
   {
    "name": "t06_c3",
    "plate": "t06",
-   "color": "#E8792B",
+   "color": "#F07A2A",
    "finish": "matte",
    "filament": "PLA Matte Mandarin Orange",
    "ams": 4,
@@ -616,9 +645,9 @@
   {
    "name": "t07_c0",
    "plate": "t07",
-   "color": "#26282B",
+   "color": "#1A1E2E",
    "finish": "matte",
-   "filament": "PLA Matte Charcoal",
+   "filament": "PLA Matte Midnight",
    "ams": 1,
    "defines": [
     "PART=\"tile\"",
@@ -629,7 +658,7 @@
   {
    "name": "t07_c1",
    "plate": "t07",
-   "color": "#3D6FA6",
+   "color": "#3A6EA8",
    "finish": "matte",
    "filament": "PLA Matte Marine Blue",
    "ams": 2,
@@ -642,7 +671,7 @@
   {
    "name": "t07_c2",
    "plate": "t07",
-   "color": "#E6D3AE",
+   "color": "#F4DDB0",
    "finish": "matte",
    "filament": "PLA Matte Latte / Sand",
    "ams": 3,

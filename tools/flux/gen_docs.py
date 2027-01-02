@@ -143,6 +143,10 @@ def design_readme(d: Path, meta: dict) -> str:
 
 ![{meta['name']}](render.png)
 
+| {'On a seam crossing' if 'xl' in meta else 'Up close'} | In a room |
+|---|---|
+| ![{meta['name']} close-up]({'detail.png' if 'xl' in meta else 'detail.jpg'}) | ![{meta['name']} in a room](room.jpg) |
+
 **{meta['frame']}.** One-second read: *"{meta['read']}"*. {w:g} × {h:g} mm on the wall.
 
 ## Concept

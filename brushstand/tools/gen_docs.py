@@ -12,7 +12,8 @@ BRIEF = {
                 "out with a short lift and tilt. Nothing else: the charger becomes the exhibit."),
     "organizer": ("The charger station(s) plus a block of three bays that step up from front to back: "
                   "floss (34 mm walls, with a finger notch), interdental brushes (48 mm) and toothpaste "
-                  "standing cap-down (76 mm). Each bay has a 4 mm drain hole. One brush sits to the "
+                  "standing cap-down (76 mm). Each bay has a 4 mm drain hole. The block is reeded: half-round staves on the outside "
+                  "and shallow grooves on the step faces, so no wall is thinner than 1.4 mm. One brush sits to the "
                   "left of the block; two brushes flank it."),
     "flute": ("The charger disappears into a fluted drum that rises to 2 mm below the charger's own top, "
               "so only the seat shows, ringed by a flush silk-gold inlay (a separate press-fit part). "
