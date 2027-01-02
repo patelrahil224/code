@@ -2,6 +2,10 @@
 
 ![RIPPLE](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![RIPPLE close-up](detail.jpg) | ![RIPPLE in a room](room.jpg) |
+
 **The panel as two stones dropped into a still pond.** One-second read: *"ripples in water"*. 246 × 196 mm on the wall.
 
 ## Concept
@@ -9,16 +13,16 @@
 - **Analogy:** wave physics. Stones → two point sources; rings → iso-bands of the summed wave; calm water → the pebble-shaped outline with no frame.
 - **Rule:** h = cos(k·r₁)·e^(−r₁/λ) + 0.8·cos(k·r₂)·e^(−r₂/λ), quantised into 4 terraces of 1.6 mm (marching squares).
 - **Discipline:** Japanese/Scandinavian calm; generous empty water. **SCAMPER Combine:** two sources, so the rings interfere instead of repeating.
-- **Palette:** four cool tones, deep ink → ice: #23405E, #4C7A9E, #9DBFD6, #E9F1F5.
+- **Palette:** four cool tones, deep ink → ice: #10304F, #2F77A6, #8FCBDD, #F4F8F6.
 - **One-second read:** "ripples in water."
 
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/base.stl` | panel | AMS 1 | `#23405E` | PLA Matte Dark Blue | 246 × 196 × 8.0 | 324.6 |
-| `stl/t1.stl` | panel | AMS 2 | `#4C7A9E` | PLA Matte Marine / Steel Blue | 242 × 192 × 1.6 | 36.2 |
-| `stl/t2.stl` | panel | AMS 3 | `#9DBFD6` | PLA Matte Sky / Ice Blue | 240 × 192 × 1.6 | 22.1 |
-| `stl/t3.stl` | panel | AMS 4 | `#E9F1F5` | PLA Matte Ivory / Bone White | 234 × 192 × 1.6 | 10.1 |
+| `stl/base.stl` | panel | AMS 1 | `#10304F` | PLA Matte Dark Blue | 246 × 196 × 8.0 | 324.6 |
+| `stl/t1.stl` | panel | AMS 2 | `#2F77A6` | PLA Matte Marine / Steel Blue | 242 × 192 × 1.6 | 36.2 |
+| `stl/t2.stl` | panel | AMS 3 | `#8FCBDD` | PLA Matte Sky / Ice Blue | 240 × 192 × 1.6 | 22.1 |
+| `stl/t3.stl` | panel | AMS 4 | `#F4F8F6` | PLA Matte Ivory / Bone White | 234 × 192 × 1.6 | 10.1 |
 
 3MF (one multi-part object per plate, colours pre-assigned): `03-ripple.3mf`
 

@@ -2,6 +2,10 @@
 
 ![HALFTONE](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![HALFTONE close-up](detail.jpg) | ![HALFTONE in a room](room.jpg) |
+
 **The panel as a printed image seen through a magnifier.** One-second read: *"a sunset made of dots"*. 160 × 240 mm on the wall.
 
 ## Concept
@@ -9,14 +13,14 @@
 - **Analogy:** offset printing. Ink → orange pins; paper → navy ground; screen angle → 45° grid; tone → pin diameter *and* height.
 - **Rule:** AM halftone, 45° grid, pitch 7.5 mm; tone image = a low sun (soft disc) over a horizon with a vertical tonal gradient; Ø = 1.2–6.6 mm, height 1–6 mm.
 - **Discipline:** Swiss poster. **SCAMPER Substitute:** dots for tone.
-- **Palette:** Matte Dark Blue ground, Matte Mandarin Orange pins.
+- **Palette:** Midnight Blue ground, Mandarin Orange pins.
 - **One-second read:** "a sunset made of dots."
 
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/ground.stl` | panel | AMS 1 | `#1F2A44` | PLA Matte Dark Blue | 160 × 240 × 8.0 | 306.4 |
-| `stl/dots.stl` | panel | AMS 2 | `#F08A24` | PLA Matte Mandarin Orange | 151 × 222 × 6.0 | 25.0 |
+| `stl/ground.stl` | panel | AMS 1 | `#141E3C` | PLA Matte Dark Blue | 160 × 240 × 8.0 | 306.4 |
+| `stl/dots.stl` | panel | AMS 2 | `#FF9430` | PLA Matte Mandarin Orange | 151 × 222 × 6.0 | 25.0 |
 
 3MF (one multi-part object per plate, colours pre-assigned): `05-halftone.3mf`
 

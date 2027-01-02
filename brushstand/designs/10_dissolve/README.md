@@ -20,7 +20,7 @@ The body is **stone-effect PLA or matte PETG; liner in silk gold**, rendered in 
 | `dissolve-oralb-2.stl` / `.3mf` | Oral-B / Braun 3757 | 2 | 176 × 75 × 114 | 358 cm³ |
 | `dissolve-sonicare-1.stl` / `.3mf` | Philips Sonicare HX6100 | 1 | 120 × 68 × 120 | 224 cm³ |
 | `dissolve-sonicare-2.stl` / `.3mf` | Philips Sonicare HX6100 | 2 | 187 × 68 × 120 | 391 cm³ |
-| `accent/<variant>-liner.stl` | all | – | second colour: silk PLA, silk gold `#C9A45C` | |
+| `accent/<variant>-liner.stl` | all | – | second colour: silk PLA, silk gold `#DDAF55` | |
 
 \*Mesh volume, not filament use. Slice the file to get real filament use and print time (no slicer was run here).
 

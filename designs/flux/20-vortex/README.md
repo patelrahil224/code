@@ -2,6 +2,10 @@
 
 ![VORTEX](render.png)
 
+| On a seam crossing | In a room |
+|---|---|
+| ![VORTEX close-up](detail.png) | ![VORTEX in a room](room.jpg) |
+
 **The panel as a galaxy seen at an angle.** One-second read: *"a spiral galaxy"*. 1000 × 640 mm on the wall.
 
 ## Concept
@@ -10,14 +14,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#0E1328` | PLA Matte Midnight Blue | 250 × 213 × 9.0 | 445.3 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#3B3170` | PLA Matte Deep Violet | 250 × 144 × 2.4 | 83.6 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#8E3B6A` | PLA Matte Dusty Plum | 250 × 99 × 2.4 | 48.3 |
-| `stl/t00_c3.stl` | t00 | AMS 4 | `#E2BE6A` | PLA Silk Pale Gold | 213 × 59 × 1.2 | 0.1 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#0E1328` | PLA Matte Midnight Blue | 250 × 213 × 9.0 | 445.3 |
-| `stl/t01_c1.stl` | t01 | AMS 2 | `#3B3170` | PLA Matte Deep Violet | 196 × 127 × 2.4 | 39.0 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#8E3B6A` | PLA Matte Dusty Plum | 159 × 89 × 2.4 | 21.8 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#E2BE6A` | PLA Silk Pale Gold | 215 × 169 × 1.2 | 0.2 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#0B1028` | PLA Matte Midnight Blue | 250 × 216 × 9.0 | 451.3 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#3B2C7E` | PLA Matte Deep Violet | 250 × 169 × 3.0 | 103.5 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#C23B6E` | PLA Matte Magenta / Raspberry | 250 × 124 × 3.0 | 38.4 |
+| `stl/t00_c3.stl` | t00 | AMS 4 | `#FFC75E` | PLA Silk Gold | 211 × 151 × 7.5 | 0.6 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#0B1028` | PLA Matte Midnight Blue | 250 × 216 × 9.0 | 451.3 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#3B2C7E` | PLA Matte Deep Violet | 217 × 133 × 3.0 | 48.0 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#C23B6E` | PLA Matte Magenta / Raspberry | 153 × 83 × 3.0 | 21.0 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#FFC75E` | PLA Silk Gold | 245 × 196 × 7.5 | 2.9 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 28 × 20.0 | 9.4 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 52 × 2.6 | 13.3 |
 
@@ -32,14 +36,14 @@
 | top bottom | 4 / 4 |
 | infill | 10% gyroid |
 | supports | none |
-| colour changes | colour by height: 3 changes per tile |
+| colour changes | colour by height (z = 9, 12 and 15 mm); the gold stars add a few on sky tiles: 2–9 changes per tile |
 
 **Print time / filament:** Not given: no slicer was run for this repository. Slice the 3MF in Bambu Studio for time and grams.
 
 ## Tiles and assembly
 ![tile map](tiles.png)
 
-12 tiles, 3634 mm of seams, **38 pins** and **17 bowtie keys**
+12 tiles, 3631 mm of seams, **38 pins** and **17 bowtie keys**
 (print `stl/pins.stl` and `stl/keys.stl`, or `3mf/20-vortex-pins.3mf` and `-keys.3mf`). One 3MF per tile in `3mf/`.
 
 1. Print `calibration/joint_test.scad` first and check the pin and key fit (dry).
@@ -50,8 +54,8 @@
 5. Hang only after full cure (CA: 1 h; epoxy: 24 h).
 
 ## Hanging
-Estimated weight **1.9 kg** printed (shell + 12% infill model; 6.8 kg if printed solid) on
-4 screws = 0.48 kg per screw.
+Estimated weight **2.0 kg** printed (shell + 12% infill model; 7.0 kg if printed solid) on
+4 screws = 0.50 kg per screw.
 
 Screws measured from the piece's **top-left corner** (x right, y down), all on one level line:
 

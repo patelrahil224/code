@@ -2,7 +2,11 @@
 
 ![DAYLIGHT](render.png)
 
-**The panel as a year of daylight.** One-second read: *"a chart of the seasons, an eye-shaped data piece"*. 1000 × 420 mm on the wall.
+| On a seam crossing | In a room |
+|---|---|
+| ![DAYLIGHT close-up](detail.png) | ![DAYLIGHT in a room](room.jpg) |
+
+**The panel as a year of daylight.** One-second read: *"a glowing band of light that swells and fades, a chart of the year"*. 1000 × 420 mm on the wall.
 
 ## Concept
 
@@ -10,14 +14,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#26282B` | PLA Matte Charcoal | 250 × 210 × 9.0 | 469.9 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#3D6FA6` | PLA Matte Marine Blue | 147 × 115 × 3.0 | 30.1 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 57 × 133 × 3.0 | 15.0 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#26282B` | PLA Matte Charcoal | 250 × 210 × 9.0 | 469.1 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 94 × 161 × 3.0 | 29.4 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#E8792B` | PLA Matte Mandarin Orange | 154 × 187 × 3.0 | 57.1 |
-| `stl/t02_c0.stl` | t02 | AMS 1 | `#26282B` | PLA Matte Charcoal | 250 × 210 × 9.0 | 469.1 |
-| `stl/t02_c2.stl` | t02 | AMS 3 | `#E6D3AE` | PLA Matte Latte / Sand | 97 × 153 × 3.0 | 27.1 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#1A1E2E` | PLA Matte Midnight | 250 × 210 × 9.0 | 469.9 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#3A6EA8` | PLA Matte Marine Blue | 179 × 125 × 3.0 | 22.8 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#F4DDB0` | PLA Matte Latte / Sand | 179 × 133 × 3.0 | 22.4 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#1A1E2E` | PLA Matte Midnight | 250 × 210 × 9.0 | 469.1 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#F4DDB0` | PLA Matte Latte / Sand | 172 × 177 × 3.0 | 26.9 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#F07A2A` | PLA Matte Mandarin Orange | 232 × 187 × 3.0 | 59.6 |
+| `stl/t02_c0.stl` | t02 | AMS 1 | `#1A1E2E` | PLA Matte Midnight | 250 × 210 × 9.0 | 469.1 |
+| `stl/t02_c1.stl` | t02 | AMS 2 | `#3A6EA8` | PLA Matte Marine Blue | 14 × 123 × 3.0 | 1.3 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 12 × 20.0 | 6.0 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 24 × 2.6 | 7.8 |
 

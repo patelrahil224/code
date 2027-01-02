@@ -2,6 +2,10 @@
 
 ![GIRIH](render.png)
 
+| On a seam crossing | In a room |
+|---|---|
+| ![GIRIH close-up](detail.png) | ![GIRIH in a room](room.jpg) |
+
 **The panel as a window onto an infinite pattern.** One-second read: *"an Islamic star pattern"*. 920 × 920 mm on the wall.
 
 ## Concept
@@ -10,14 +14,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#1F3A6E` | PLA Matte Lapis / Navy Blue | 230 × 230 × 10.2 | 485.9 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#2FA19B` | PLA Matte Turquoise | 226 × 218 × 1.2 | 22.4 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#D3992E` | PLA Matte Ochre | 170 × 35 × 1.2 | 1.0 |
-| `stl/t00_c3.stl` | t00 | AMS 4 | `#EEE7D6` | PLA Matte Ivory White | 230 × 230 × 3.5 | 54.5 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#1F3A6E` | PLA Matte Lapis / Navy Blue | 231 × 230 × 10.2 | 485.9 |
-| `stl/t01_c1.stl` | t01 | AMS 2 | `#2FA19B` | PLA Matte Turquoise | 226 × 218 × 1.2 | 22.4 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#D3992E` | PLA Matte Ochre | 170 × 35 × 1.2 | 1.0 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#EEE7D6` | PLA Matte Ivory White | 230 × 230 × 3.5 | 54.5 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#1B3A86` | PLA Matte Lapis / Navy Blue | 230 × 230 × 10.2 | 485.9 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#1FA9A2` | PLA Matte Turquoise | 226 × 218 × 1.2 | 22.4 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#EBA32B` | PLA Matte Ochre | 170 × 35 × 1.2 | 1.0 |
+| `stl/t00_c3.stl` | t00 | AMS 4 | `#F6EFDD` | PLA Matte Ivory White | 230 × 230 × 3.5 | 54.5 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#1B3A86` | PLA Matte Lapis / Navy Blue | 231 × 230 × 10.2 | 485.9 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#1FA9A2` | PLA Matte Turquoise | 226 × 218 × 1.2 | 22.4 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#EBA32B` | PLA Matte Ochre | 170 × 35 × 1.2 | 1.0 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#F6EFDD` | PLA Matte Ivory White | 230 × 230 × 3.5 | 54.5 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 44 × 20.0 | 15.9 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 66 × 2.6 | 18.7 |
 

@@ -41,7 +41,7 @@ object with multiple parts?"* answer **Yes**, then give each part its AMS slot.
 ## Print settings (Bambu Studio / OrcaSlicer, 0.4 mm nozzle)
 | Setting | Value |
 |---|---|
-| orientation | Face up. Four parts, one object. The panes are the first 1 mm, so the colour changes end after 5 layers. |
+| orientation | Face up. Four parts, one object. The panes are the first 1 mm, so the colour changes end after about 6 layers. |
 | layer height | 0.16 |
 | walls | 3 |
 | top bottom | 4 / 4 |

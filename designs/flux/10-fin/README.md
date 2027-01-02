@@ -2,6 +2,10 @@
 
 ![FIN](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![FIN close-up](detail.jpg) | ![FIN in a room](room.jpg) |
+
 **The panel as a parametric façade.** One-second read: *"a wave hidden in lines"*. 240 × 150 mm on the wall.
 
 ## Concept
@@ -15,8 +19,8 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/ground.stl` | panel | AMS 1 | `#24423A` | PLA Matte Dark Green / Forest | 240 × 150 × 8.0 | 286.4 |
-| `stl/fins.stl` | panel | AMS 2 | `#E8DCC4` | PLA Matte Latte / Sand | 230 × 136 × 16.0 | 51.8 |
+| `stl/ground.stl` | panel | AMS 1 | `#153B34` | PLA Matte Dark Green / Forest | 240 × 150 × 8.0 | 286.4 |
+| `stl/fins.stl` | panel | AMS 2 | `#F3E6CB` | PLA Matte Latte / Sand | 230 × 136 × 16.0 | 51.8 |
 
 3MF (one multi-part object per plate, colours pre-assigned): `10-fin.3mf`
 

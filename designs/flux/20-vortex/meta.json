@@ -15,7 +15,7 @@
   "top_bottom": "4 / 4",
   "infill": "10% gyroid",
   "supports": "none",
-  "colour_changes": "colour by height: 3 changes per tile"
+  "colour_changes": "colour by height (z = 9, 12 and 15 mm); the gold stars add a few on sky tiles: 2–9 changes per tile"
  },
  "size_mm": [
   1000,
@@ -554,7 +554,7 @@
    "plate": "t00",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -606,7 +606,7 @@
    "plate": "t01",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -658,7 +658,7 @@
    "plate": "t02",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -736,7 +736,7 @@
    "plate": "t04",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -788,7 +788,7 @@
    "plate": "t05",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -840,7 +840,7 @@
    "plate": "t06",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -892,7 +892,7 @@
    "plate": "t07",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -983,7 +983,7 @@
    "plate": "t09",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1022,7 +1022,7 @@
    "plate": "t10",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",
@@ -1074,7 +1074,7 @@
    "plate": "t11",
    "color": "#C23B6E",
    "finish": "matte",
-   "filament": "PLA Matte Dusty Plum",
+   "filament": "PLA Matte Magenta / Raspberry",
    "ams": 3,
    "defines": [
     "PART=\"tile\"",

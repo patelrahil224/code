@@ -2,6 +2,10 @@
 
 ![FROST](render.png)
 
+| On a seam crossing | In a room |
+|---|---|
+| ![FROST close-up](detail.png) | ![FROST in a room](room.jpg) |
+
 **The panel as frost growing up a window.** One-second read: *"frost, coral, a tree of ice"*. 720 × 960 mm on the wall.
 
 ## Concept
@@ -10,14 +14,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#1F4153` | PLA Matte Deep Ice / Petrol | 240 × 240 × 9.0 | 515.6 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#8FBFD3` | PLA Matte Ice Blue | 225 × 224 × 1.8 | 3.3 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#F3F4F1` | PLA Matte White | 225 × 221 × 4.0 | 36.2 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#1F4153` | PLA Matte Deep Ice / Petrol | 240 × 240 × 9.0 | 514.6 |
-| `stl/t01_c1.stl` | t01 | AMS 2 | `#8FBFD3` | PLA Matte Ice Blue | 240 × 224 × 1.8 | 3.9 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#F3F4F1` | PLA Matte White | 240 × 212 × 4.0 | 33.5 |
-| `stl/t02_c0.stl` | t02 | AMS 1 | `#1F4153` | PLA Matte Deep Ice / Petrol | 240 × 240 × 9.0 | 515.6 |
-| `stl/t02_c1.stl` | t02 | AMS 2 | `#8FBFD3` | PLA Matte Ice Blue | 225 × 223 × 1.8 | 3.3 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#123A52` | PLA Matte Deep Ice / Petrol | 240 × 240 × 9.0 | 515.6 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#7FC0DC` | PLA Matte Ice Blue | 225 × 224 × 1.8 | 3.3 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#F8F8F4` | PLA Matte White | 225 × 221 × 4.0 | 36.2 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#123A52` | PLA Matte Deep Ice / Petrol | 240 × 240 × 9.0 | 514.6 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#7FC0DC` | PLA Matte Ice Blue | 240 × 224 × 1.8 | 3.9 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#F8F8F4` | PLA Matte White | 240 × 212 × 4.0 | 33.5 |
+| `stl/t02_c0.stl` | t02 | AMS 1 | `#123A52` | PLA Matte Deep Ice / Petrol | 240 × 240 × 9.0 | 515.6 |
+| `stl/t02_c1.stl` | t02 | AMS 2 | `#7FC0DC` | PLA Matte Ice Blue | 225 × 223 × 1.8 | 3.3 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 36 × 20.0 | 12.7 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 52 × 2.6 | 13.3 |
 

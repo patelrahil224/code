@@ -20,7 +20,7 @@ The body is **PETG (matte) or matte PLA**, rendered in matte charcoal `#2E2D2B`,
 | `flute-oralb-2.stl` / `.3mf` | Oral-B / Braun 3757 | 2 | 156 × 93 × 32 | 139 cm³ |
 | `flute-sonicare-1.stl` / `.3mf` | Philips Sonicare HX6100 | 1 | 86 × 86 × 44 | 78 cm³ |
 | `flute-sonicare-2.stl` / `.3mf` | Philips Sonicare HX6100 | 2 | 167 × 86 × 44 | 165 cm³ |
-| `accent/<variant>-bezel.stl` | all | – | second colour: silk PLA, silk gold `#C9A45C` | |
+| `accent/<variant>-bezel.stl` | all | – | second colour: silk PLA, silk gold `#DDAF55` | |
 
 \*Mesh volume, not filament use. Slice the file to get real filament use and print time (no slicer was run here).
 

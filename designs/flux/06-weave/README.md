@@ -2,6 +2,10 @@
 
 ![WEAVE](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![WEAVE close-up](detail.jpg) | ![WEAVE in a room](room.jpg) |
+
 **The panel as a piece of cloth.** One-second read: *"woven basket / fabric"*. 248 × 215 mm on the wall.
 
 ## Concept
@@ -9,16 +13,16 @@
 - **Analogy:** textile weaving. Threads → three families of strands at 0°, 60°, 120°; over/under → height; selvedge → hexagon edge.
 - **Rule:** triaxial (kagome) weave; each strand's height follows a piecewise-linear over/under wave across crossings; the under strand is cut away where it passes beneath.
 - **Discipline:** Bauhaus textile. **TRIZ 17 Another dimension:** interlacing as real depth.
-- **Palette:** Charcoal ground; strands in Linen, Rust, Ochre.
+- **Palette:** Ink-green ground; strands in Linen, Rust, Ochre.
 - **One-second read:** "woven basket / fabric."
 
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/ground.stl` | panel | AMS 1 | `#2E2B29` | PLA Matte Charcoal | 248 × 215 × 8.0 | 318.0 |
-| `stl/a.stl` | panel | AMS 2 | `#E6DCC8` | PLA Matte Ivory / Latte | 168 × 128 × 5.6 | 16.7 |
-| `stl/b.stl` | panel | AMS 3 | `#9E4426` | PLA Matte Terracotta / Rust | 178 × 172 × 5.6 | 21.1 |
-| `stl/c.stl` | panel | AMS 4 | `#C48A2C` | PLA Matte Ochre / Mustard | 191 × 150 × 5.6 | 21.1 |
+| `stl/ground.stl` | panel | AMS 1 | `#1F2E33` | PLA Matte Charcoal | 248 × 215 × 8.0 | 318.0 |
+| `stl/a.stl` | panel | AMS 2 | `#F0E5CF` | PLA Matte Ivory / Latte | 168 × 128 × 5.6 | 16.7 |
+| `stl/b.stl` | panel | AMS 3 | `#C04A2B` | PLA Matte Terracotta / Rust | 178 × 172 × 5.6 | 21.1 |
+| `stl/c.stl` | panel | AMS 4 | `#E2A23A` | PLA Matte Ochre / Mustard | 191 × 150 × 5.6 | 21.1 |
 
 3MF (one multi-part object per plate, colours pre-assigned): `06-weave.3mf`
 

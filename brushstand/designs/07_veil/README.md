@@ -12,7 +12,7 @@ A low drum swallows the charger. Two families of straight rods lean opposite way
 
 ## Parts
 
-The body is **matte PETG or PLA drum, silk gold above (one AMS colour change)**, rendered in matte charcoal `#2B2A28`, changing to silk gold `#C9A45C` partway up (AMS filament change by height).
+The body is **matte PETG or PLA drum, silk gold above (one AMS colour change)**, rendered in matte charcoal `#2B2A28`, changing to silk gold `#DDAF55` partway up (AMS filament change by height).
 
 | File (in `stl/`) | Charger | Brushes | W × D × H mm | Solid volume* |
 |---|---|---|---|---|

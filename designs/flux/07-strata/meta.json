@@ -181,7 +181,7 @@
   "top_bottom": "4 / 4",
   "infill": "12% gyroid",
   "supports": "none",
-  "colour_changes": "colour by terrace: at most 3 changes per layer, only where beds overlap in height",
+  "colour_changes": "colour by height: 7 changes per panel, one every 1.8 mm from z = 8.0 mm",
   "hanging": "four screws on one level line: x = −187, −57, +57, +187 mm (panels 14 mm apart)"
  },
  "studio": {

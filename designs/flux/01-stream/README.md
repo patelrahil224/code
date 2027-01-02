@@ -2,6 +2,10 @@
 
 ![STREAM](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![STREAM close-up](detail.jpg) | ![STREAM in a room](room.jpg) |
+
 **The panel as a riverbed seen from above.** One-second read: *"flowing lines, like wind or water"*. 240 × 240 mm on the wall.
 
 ## Concept
@@ -15,8 +19,8 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/base.stl` | panel | AMS 1 | `#EDE7DA` | PLA Matte Ivory White | 240 × 240 × 10.2 | 487.4 |
-| `stl/accent.stl` | panel | AMS 2 | `#B4563B` | PLA Matte Terracotta | 227 × 146 × 2.2 | 4.2 |
+| `stl/base.stl` | panel | AMS 1 | `#F2EBDD` | PLA Matte Ivory White | 240 × 240 × 10.2 | 487.4 |
+| `stl/accent.stl` | panel | AMS 2 | `#C4512F` | PLA Matte Terracotta | 227 × 146 × 2.2 | 4.2 |
 
 3MF (one multi-part object per plate, colours pre-assigned): `01-stream.3mf`
 

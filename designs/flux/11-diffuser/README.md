@@ -2,7 +2,11 @@
 
 ![DIFFUSER](render.png)
 
-**The panel as an instrument for the room.** One-second read: *"a skyline of blocks, an acoustic panel"*. 1000 × 600 mm on the wall.
+| On a seam crossing | In a room |
+|---|---|
+| ![DIFFUSER close-up](detail.png) | ![DIFFUSER in a room](room.jpg) |
+
+**The panel as an instrument for the room.** One-second read: *"a skyline of blocks at dusk, an acoustic panel"*. 1000 × 600 mm on the wall.
 
 ## Concept
 
@@ -10,14 +14,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#2D2E30` | PLA Matte Charcoal | 250 × 200 × 9.0 | 447.4 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#6E6F70` | PLA Matte Concrete / Grey | 248 × 198 × 4.8 | 57.1 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#A9A8A3` | PLA Matte Ash Grey | 248 × 198 × 8.4 | 92.6 |
-| `stl/t00_c3.stl` | t00 | AMS 4 | `#E2DED4` | PLA Matte Bone White | 223 × 198 × 12.0 | 157.1 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#2D2E30` | PLA Matte Charcoal | 250 × 200 × 9.0 | 446.6 |
-| `stl/t01_c1.stl` | t01 | AMS 2 | `#6E6F70` | PLA Matte Concrete / Grey | 248 × 198 × 4.8 | 46.6 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#A9A8A3` | PLA Matte Ash Grey | 248 × 198 × 8.4 | 104.1 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#E2DED4` | PLA Matte Bone White | 248 × 198 × 12.0 | 178.9 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#2B1F33` | PLA Matte Plum / Dark Purple | 250 × 200 × 12.0 | 474.0 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#A63F34` | PLA Matte Terracotta / Oxide | 223 × 148 × 6.6 | 65.4 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#E98B3F` | PLA Matte Mandarin Orange | 248 × 198 × 10.2 | 138.7 |
+| `stl/t00_c3.stl` | t00 | AMS 4 | `#F8E3BA` | PLA Matte Ivory / Sand | 198 × 198 × 12.0 | 76.1 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#2B1F33` | PLA Matte Plum / Dark Purple | 250 × 200 × 12.0 | 467.8 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#A63F34` | PLA Matte Terracotta / Oxide | 223 × 148 × 6.6 | 67.3 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#E98B3F` | PLA Matte Mandarin Orange | 248 × 198 × 10.2 | 126.9 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#F8E3BA` | PLA Matte Ivory / Sand | 248 × 198 × 12.0 | 114.2 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 28 × 20.0 | 10.4 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 52 × 2.6 | 13.3 |
 
@@ -50,8 +54,8 @@
 5. Hang only after full cure (CA: 1 h; epoxy: 24 h).
 
 ## Hanging
-Estimated weight **3.0 kg** printed (shell + 12% infill model; 11.2 kg if printed solid) on
-4 screws = 0.74 kg per screw.
+Estimated weight **2.9 kg** printed (shell + 12% infill model; 11.2 kg if printed solid) on
+4 screws = 0.71 kg per screw.
 
 Screws measured from the piece's **top-left corner** (x right, y down), all on one level line:
 

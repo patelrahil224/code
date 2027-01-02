@@ -2,7 +2,11 @@
 
 ![FACET](render.png)
 
-**The panel as a moon whose phase is set by the light in your room.** One-second read: *"a white moon that appears in the light"*. 960 × 960 mm on the wall.
+| On a seam crossing | In a room |
+|---|---|
+| ![FACET close-up](detail.png) | ![FACET in a room](room.jpg) |
+
+**The panel as a moon whose phase is set by the light in your room.** One-second read: *"a cratered moon over a night sky"*. 960 × 960 mm on the wall.
 
 ## Concept
 
@@ -10,14 +14,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.1 | 563.9 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.0 | 625.8 |
-| `stl/t02_c0.stl` | t02 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.1 | 610.7 |
-| `stl/t03_c0.stl` | t03 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 9.8 | 556.4 |
-| `stl/t04_c0.stl` | t04 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.1 | 627.5 |
-| `stl/t05_c0.stl` | t05 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.0 | 641.2 |
-| `stl/t06_c0.stl` | t06 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 17.0 | 668.2 |
-| `stl/t07_c0.stl` | t07 | AMS 1 | `#EFEBE2` | PLA Matte Ivory White | 240 × 240 × 16.8 | 578.1 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#18233F` | PLA Matte Dark Blue | 240 × 240 × 9.8 | 553.5 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#F6EEDD` | PLA Matte Ivory White | 216 × 224 × 8.1 | 9.6 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#18233F` | PLA Matte Dark Blue | 240 × 240 × 9.8 | 536.1 |
+| `stl/t01_c1.stl` | t01 | AMS 2 | `#F6EEDD` | PLA Matte Ivory White | 240 × 216 × 8.1 | 90.7 |
+| `stl/t02_c0.stl` | t02 | AMS 1 | `#18233F` | PLA Matte Dark Blue | 240 × 240 × 9.8 | 541.2 |
+| `stl/t02_c1.stl` | t02 | AMS 2 | `#F6EEDD` | PLA Matte Ivory White | 240 × 224 × 8.1 | 69.0 |
+| `stl/t03_c0.stl` | t03 | AMS 1 | `#18233F` | PLA Matte Dark Blue | 240 × 240 × 9.8 | 555.3 |
+| `stl/t03_c1.stl` | t03 | AMS 2 | `#F6EEDD` | PLA Matte Ivory White | 224 × 200 × 0.8 | 0.5 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 44 × 20.0 | 17.9 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 66 × 2.6 | 18.7 |
 
@@ -32,8 +36,8 @@
 | top bottom | 5 / 4 |
 | infill | 10% gyroid |
 | supports | none |
-| note | fine layers make the facet slopes smooth; single colour, no AMS changes |
-| colour changes | none (one colour) |
+| note | fine layers make the facet slopes smooth; two colours side by side above the slab |
+| colour changes | 1 per layer over the facet layers, on tiles that hold both moon and sky |
 
 **Print time / filament:** Not given: no slicer was run for this repository. Slice the 3MF in Bambu Studio for time and grams.
 
@@ -51,8 +55,8 @@
 5. Hang only after full cure (CA: 1 h; epoxy: 24 h).
 
 ## Hanging
-Estimated weight **2.7 kg** printed (shell + 12% infill model; 12.0 kg if printed solid) on
-4 screws = 0.67 kg per screw.
+Estimated weight **3.1 kg** printed (shell + 12% infill model; 12.0 kg if printed solid) on
+4 screws = 0.77 kg per screw.
 
 Screws measured from the piece's **top-left corner** (x right, y down), all on one level line:
 

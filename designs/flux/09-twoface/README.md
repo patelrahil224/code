@@ -2,6 +2,10 @@
 
 ![TWOFACE](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![TWOFACE close-up](detail.jpg) | ![TWOFACE in a room](room.jpg) |
+
 **The panel as two pictures at once.** One-second read: *"a circle from the left, a diamond from the right"*. 216 × 216 mm on the wall.
 
 ## Concept
@@ -15,9 +19,9 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/field.stl` | panel | AMS 1 | `#F2EEE6` | PLA Matte Ivory White | 216 × 216 × 11.4 | 426.5 |
-| `stl/a.stl` | panel | AMS 2 | `#E8664A` | PLA Matte Coral / Scarlet | 134 × 136 × 3.4 | 12.3 |
-| `stl/b.stl` | panel | AMS 3 | `#1F8A8A` | PLA Matte Teal / Turquoise | 162 × 166 × 3.4 | 12.0 |
+| `stl/field.stl` | panel | AMS 1 | `#F6F1E6` | PLA Matte Ivory White | 216 × 216 × 11.4 | 426.5 |
+| `stl/a.stl` | panel | AMS 2 | `#EC5A3C` | PLA Matte Coral / Scarlet | 134 × 136 × 3.4 | 12.3 |
+| `stl/b.stl` | panel | AMS 3 | `#12807F` | PLA Matte Teal / Turquoise | 162 × 166 × 3.4 | 12.0 |
 
 3MF (one multi-part object per plate, colours pre-assigned): `09-twoface.3mf`
 

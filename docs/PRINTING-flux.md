@@ -26,7 +26,8 @@
 
 ## Colour strategy and purge
 Most panels change colour **by height**: the AMS changes filament only a few times per print
-(RIPPLE 3, PORTAL 3, SUNRISE 3 per panel, STREAM/HALFTONE/FIN/MOIRÉ: a few layers).
+(RIPPLE 3, PORTAL 3, STRATA 7 per panel, STREAM/HALFTONE/FIN/MOIRÉ: a few layers). SUNRISE needs 17–19 per
+panel, because its water reflections share layers with the sky, and each panel has its own four filaments.
 Two panels mix colours inside the same layers because that *is* the concept:
 - **WEAVE**: three strand colours share ≈ 28 layers (≈ 80 changes).
 - **TWOFACE**: two picture colours on every prism layer (≈ 62 changes).

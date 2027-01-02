@@ -28,7 +28,7 @@ GRID = 0.8                    # sampling (mm)
 BASE_T = 9.0
 COLOURS = [("#0B1028", "PLA Matte Midnight Blue", "matte"),
            ("#3B2C7E", "PLA Matte Deep Violet", "matte"),
-           ("#C23B6E", "PLA Matte Dusty Plum", "matte"),
+           ("#C23B6E", "PLA Matte Magenta / Raspberry", "matte"),
            ("#FFC75E", "PLA Silk Gold", "silk")]
 
 
@@ -54,7 +54,7 @@ def main():
             "read": "a spiral galaxy", "generator": "tools/flux/gen_xl_vortex.py", "wall": "#CBBFAE", "studio": {"furniture": "ebony"},
             "print": {"orientation": "face up, one tile per plate (same 4 AMS slots)", "layer_height": 0.2, "walls": 3,
                       "top_bottom": "4 / 4", "infill": "10% gyroid", "supports": "none",
-                      "colour_changes": "colour by height: 3 changes per tile"}}
+                      "colour_changes": "colour by height (z = 9, 12 and 15 mm); the gold stars add a few on sky tiles: 2–9 changes per tile"}}
     g = xl.XL("20-vortex", meta, outline, COLOURS,
               grid=([-500, -250, 0, 250, 500], [-320, -112, 104, 320]))
     prev = None

@@ -160,13 +160,13 @@
   }
  ],
  "print": {
-  "orientation": "face up, one panel per plate (same 4 AMS slots for all three)",
+  "orientation": "face up, one panel per plate (each panel has its own 4 filaments: reload the AMS between plates)",
   "layer_height": 0.2,
   "walls": 3,
   "top_bottom": "4 / 4",
   "infill": "12% gyroid",
   "supports": "none",
-  "colour_changes": "colour by height plus the water bars; each panel has its own set of 4 filaments",
+  "colour_changes": "17–19 changes per panel: colour by height, and the water bars share a few layers with the sky",
   "hanging": "six screws on one level line, 110 mm apart per panel; panels 22 mm apart (centres 222 mm)"
  },
  "studio": {

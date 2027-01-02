@@ -12,7 +12,7 @@ The brush set like a gemstone: an emerald-cut plinth with a hobnail band holds t
 
 ## Parts
 
-The body is **silk or matte PLA/PETG; gold tips as one AMS colour change**, rendered in midnight navy `#1F2A44`, changing to silk gold `#C9A45C` partway up (AMS filament change by height).
+The body is **silk or matte PLA/PETG; gold tips as one AMS colour change**, rendered in midnight navy `#1F2A44`, changing to silk gold `#DDAF55` partway up (AMS filament change by height).
 
 | File (in `stl/`) | Charger | Brushes | W × D × H mm | Solid volume* |
 |---|---|---|---|---|

@@ -12,7 +12,7 @@ A soft PETG plinth that the charger drops into, and a spine that rises into a sl
 
 ## Parts
 
-All variants are one body in one colour: **PETG**, rendered in warm sand `#D8CAB2`.
+All variants are one body in one colour: **PETG**, rendered in warm sand `#E9DCC3`.
 
 | File (in `stl/`) | Charger | Brushes | W × D × H mm | Solid volume* |
 |---|---|---|---|---|

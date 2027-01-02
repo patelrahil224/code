@@ -20,7 +20,7 @@ The body is **matte PETG or matte PLA**, rendered in deep forest `#2F4A3C`, plus
 | `nautilus-oralb-2.stl` / `.3mf` | Oral-B / Braun 3757 | 2 | 212 × 164 × 131 | 648 cm³ |
 | `nautilus-sonicare-1.stl` / `.3mf` | Philips Sonicare HX6100 | 1 | 175 × 136 × 131 | 518 cm³ |
 | `nautilus-sonicare-2.stl` / `.3mf` | Philips Sonicare HX6100 | 2 | 212 × 164 × 131 | 798 cm³ |
-| `accent/<variant>-edge.stl` | all | – | second colour: silk PLA, silk gold `#C9A45C` | |
+| `accent/<variant>-edge.stl` | all | – | second colour: silk PLA, silk gold `#DDAF55` | |
 
 \*Mesh volume, not filament use. Slice the file to get real filament use and print time (no slicer was run here).
 

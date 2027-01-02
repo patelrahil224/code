@@ -2,6 +2,10 @@
 
 ![RIBBON](render.png)
 
+| On a seam crossing | In a room |
+|---|---|
+| ![RIBBON close-up](detail.png) | ![RIBBON in a room](room.jpg) |
+
 **The panel as one brushstroke of wind.** One-second read: *"flowing ribbons, a brushstroke"*. 997 × 492 mm on the wall.
 
 ## Concept
@@ -10,14 +14,14 @@
 ## Parts
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| `stl/t00_c0.stl` | t00 | AMS 1 | `#E4D2B0` | PLA Matte Sand / Latte | 233 × 127 × 9.0 | 148.5 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#C98B5E` | PLA Matte Clay / Caramel | 233 × 126 × 6.0 | 99.9 |
-| `stl/t01_c0.stl` | t01 | AMS 1 | `#E4D2B0` | PLA Matte Sand / Latte | 245 × 140 × 9.0 | 147.6 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#B4512E` | PLA Matte Terracotta | 188 × 99 × 9.0 | 42.9 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#7C2E22` | PLA Matte Rust / Burgundy | 206 × 140 × 12.0 | 142.5 |
-| `stl/t02_c0.stl` | t02 | AMS 1 | `#E4D2B0` | PLA Matte Sand / Latte | 250 × 146 × 9.0 | 196.4 |
-| `stl/t02_c2.stl` | t02 | AMS 3 | `#B4512E` | PLA Matte Terracotta | 212 × 73 × 9.0 | 33.0 |
-| `stl/t02_c3.stl` | t02 | AMS 4 | `#7C2E22` | PLA Matte Rust / Burgundy | 250 × 146 × 12.0 | 221.5 |
+| `stl/t00_c0.stl` | t00 | AMS 1 | `#F6DCA8` | PLA Matte Sand / Cream | 233 × 127 × 9.0 | 148.5 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#F0A057` | PLA Matte Mandarin / Apricot | 233 × 126 × 6.0 | 99.9 |
+| `stl/t01_c0.stl` | t01 | AMS 1 | `#F6DCA8` | PLA Matte Sand / Cream | 245 × 140 × 9.0 | 147.6 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#D24A3A` | PLA Matte Scarlet / Coral | 188 × 99 × 9.0 | 42.9 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#54203F` | PLA Matte Plum | 206 × 140 × 12.0 | 142.5 |
+| `stl/t02_c0.stl` | t02 | AMS 1 | `#F6DCA8` | PLA Matte Sand / Cream | 250 × 146 × 9.0 | 196.4 |
+| `stl/t02_c2.stl` | t02 | AMS 3 | `#D24A3A` | PLA Matte Scarlet / Coral | 212 × 73 × 9.0 | 33.0 |
+| `stl/t02_c3.stl` | t02 | AMS 4 | `#54203F` | PLA Matte Plum | 250 × 146 × 12.0 | 221.5 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 20 × 20.0 | 6.7 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 52 × 2.6 | 13.3 |
 

@@ -2,6 +2,10 @@
 
 ![CELLS](render.png)
 
+| On a seam crossing | In a room |
+|---|---|
+| ![CELLS close-up](detail.png) | ![CELLS in a room](room.jpg) |
+
 **The panel as living tissue under a microscope.** One-second read: *"cells, pebbles, a honeycomb of domes"*. 960 × 960 mm on the wall.
 
 ## Concept
@@ -11,13 +15,13 @@
 | File | Plate | Slot | Colour | Filament | Size mm (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
 | `stl/t00_c0.stl` | t00 | AMS 1 | `#2B2A28` | PLA Matte Charcoal | 188 × 156 × 9.0 | 181.9 |
-| `stl/t00_c1.stl` | t00 | AMS 2 | `#2E7D7A` | PLA Matte Teal | 63 × 73 × 5.3 | 10.8 |
-| `stl/t00_c2.stl` | t00 | AMS 3 | `#9DB08C` | PLA Matte Sage | 174 × 153 × 5.6 | 56.8 |
+| `stl/t00_c1.stl` | t00 | AMS 2 | `#1C7C7D` | PLA Matte Teal | 63 × 73 × 5.3 | 10.8 |
+| `stl/t00_c2.stl` | t00 | AMS 3 | `#9CC08F` | PLA Matte Sage | 174 × 153 × 5.6 | 56.8 |
 | `stl/t01_c0.stl` | t01 | AMS 1 | `#2B2A28` | PLA Matte Charcoal | 226 × 171 × 9.0 | 219.5 |
-| `stl/t01_c2.stl` | t01 | AMS 3 | `#9DB08C` | PLA Matte Sage | 223 × 159 × 5.3 | 67.6 |
-| `stl/t01_c3.stl` | t01 | AMS 4 | `#E3CFA6` | PLA Matte Sand | 65 × 66 × 5.2 | 10.5 |
+| `stl/t01_c2.stl` | t01 | AMS 3 | `#9CC08F` | PLA Matte Sage | 223 × 159 × 5.3 | 67.6 |
+| `stl/t01_c3.stl` | t01 | AMS 4 | `#F6D9A0` | PLA Matte Sand | 65 × 66 × 5.2 | 10.5 |
 | `stl/t02_c0.stl` | t02 | AMS 1 | `#2B2A28` | PLA Matte Charcoal | 208 × 164 × 9.0 | 135.0 |
-| `stl/t02_c1.stl` | t02 | AMS 2 | `#2E7D7A` | PLA Matte Teal | 177 × 159 × 5.4 | 36.4 |
+| `stl/t02_c1.stl` | t02 | AMS 2 | `#1C7C7D` | PLA Matte Teal | 177 × 159 × 5.4 | 36.4 |
 | `stl/pins.stl` | pins | AMS 1 | `#B8B4AC` | any PLA (pins) | 92 × 76 × 20.0 | 29.1 |
 | `stl/keys.stl` | keys | AMS 1 | `#B8B4AC` | any PLA (keys) | 224 × 192 × 2.6 | 53.1 |
 

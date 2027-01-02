@@ -68,7 +68,7 @@
   "top_bottom": "4 / 4",
   "infill": "10% gyroid",
   "supports": "none",
-  "colour_changes": "colour by height: 3 changes in total (z = 9.6, 12.0, 14.4 mm)"
+  "colour_changes": "colour by height: 3 changes in total (z = 9.2, 12.4, 15.6 mm)"
  },
  "studio": {
   "furniture": "walnut"

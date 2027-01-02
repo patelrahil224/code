@@ -2,6 +2,10 @@
 
 ![MOIRÉ](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![MOIRÉ close-up](detail.jpg) | ![MOIRÉ in a room](room.jpg) |
+
 **The panel as two radio stations slightly out of tune.** One-second read: *"it shimmers and moves when I walk past"*. 240 × 240 mm on the wall.
 
 ## Concept
