@@ -1,0 +1,402 @@
+{
+ "KEY": {
+  "size": [
+   29.9,
+   62.9,
+   26.9
+  ],
+  "grams": 16,
+  "volume_cm3": 21.7,
+  "doc": ""
+ },
+ "KEY-S": {
+  "size": [
+   26.8,
+   45.9,
+   24.2
+  ],
+  "grams": 11,
+  "volume_cm3": 14.1,
+  "doc": ""
+ },
+ "KNOT-R": {
+  "size": [
+   96.5,
+   87.4,
+   63.6
+  ],
+  "grams": 93,
+  "volume_cm3": 84.6,
+  "doc": ""
+ },
+ "KNOT-L": {
+  "size": [
+   96.5,
+   87.4,
+   63.6
+  ],
+  "grams": 93,
+  "volume_cm3": 84.6,
+  "doc": ""
+ },
+ "LINK-R": {
+  "size": [
+   96.5,
+   85.1,
+   63.6
+  ],
+  "grams": 76,
+  "volume_cm3": 74.7,
+  "doc": "Two crossing rods (y and z in the base hand); x is a closed stub."
+ },
+ "LINK-L": {
+  "size": [
+   96.5,
+   85.1,
+   63.6
+  ],
+  "grams": 76,
+  "volume_cm3": 74.7,
+  "doc": ""
+ },
+ "PERCH": {
+  "size": [
+   106.4,
+   56.0,
+   38.6
+  ],
+  "grams": 77,
+  "volume_cm3": 104.6,
+  "doc": ""
+ },
+ "PERCH-XL": {
+  "size": [
+   206.4,
+   56.0,
+   38.6
+  ],
+  "grams": 133,
+  "volume_cm3": 210.1,
+  "doc": ""
+ },
+ "ANCHOR": {
+  "size": [
+   63.9,
+   92.0,
+   38.6
+  ],
+  "grams": 63,
+  "volume_cm3": 72.9,
+  "doc": "Holds a rod parallel to a wall (wall at y = +45)."
+ },
+ "SPLICE": {
+  "size": [
+   56.2,
+   128.0,
+   38.6
+  ],
+  "grams": 109,
+  "volume_cm3": 125.8,
+  "doc": "Joins two rods end to end."
+ },
+ "LEG": {
+  "size": [
+   115.3,
+   67.9,
+   38.6
+  ],
+  "grams": 83,
+  "volume_cm3": 99.9,
+  "doc": "Screws under a board and holds one leg, splayed 8 degrees (foot to -y)."
+ },
+ "SADDLE": {
+  "size": [
+   58.0,
+   32.9,
+   24.0
+  ],
+  "grams": 17,
+  "volume_cm3": 16.1,
+  "doc": "Board rest on a rod along x. Board underside at z = 14 + SADDLE_H."
+ },
+ "RUNNER": {
+  "size": [
+   34.9,
+   41.3,
+   105.0
+  ],
+  "grams": 58,
+  "volume_cm3": 49.5,
+  "doc": "Drawer rail on a rod along x; the channel opens towards -y."
+ },
+ "HOOK": {
+  "size": [
+   42.3,
+   83.7,
+   22.0
+  ],
+  "grams": 25,
+  "volume_cm3": 24.9,
+  "doc": "Coat hook on a rod along x; the front is +y."
+ },
+ "CUP": {
+  "size": [
+   68.0,
+   95.7,
+   62.0
+  ],
+  "grams": 73,
+  "volume_cm3": 57.5,
+  "doc": "Cup on a post along z (pens, a 60 mm plant pot, cutlery); front +y."
+ },
+ "FOOT": {
+  "size": [
+   38.6,
+   38.6,
+   46.0
+  ],
+  "grams": 30,
+  "volume_cm3": 29.8,
+  "doc": "Post end, rod bottom at z = 0. The PAD screws in from below."
+ },
+ "PAD": {
+  "size": [
+   40.0,
+   40.0,
+   20.5
+  ],
+  "grams": 12,
+  "volume_cm3": 12.3,
+  "doc": "Levelling pad, 0 to 8 mm. Top of the disc at z = 0. Flat underside for felt."
+ },
+ "CAP": {
+  "size": [
+   32.6,
+   32.6,
+   15.5
+  ],
+  "grams": 7,
+  "volume_cm3": 5.6,
+  "doc": "Bevelled end cap: hides the saw cut. In TPU it is a non-slip foot that also works on slanted legs. The rod end is at z = 0, the rod below."
+ },
+ "CORNER": {
+  "size": [
+   22.0,
+   22.0,
+   96.0
+  ],
+  "grams": 32,
+  "volume_cm3": 30.0,
+  "doc": "Drawer corner for 6 mm plywood; stands at the origin corner, panels run along +x and +y. Same part on all four corners."
+ },
+ "PULL": {
+  "size": [
+   25.7,
+   23.1,
+   90.0
+  ],
+  "grams": 24,
+  "volume_cm3": 19.1,
+  "doc": "Handle that clips over the top edge of a 6 mm panel. The panel's top edge is at z = 0, its front face at y = -PLY/2, front = -y; runs along x."
+ },
+ "BIN": {
+  "size": [
+   230.5,
+   236.0,
+   84.0
+  ],
+  "grams": 366,
+  "volume_cm3": 288.5,
+  "doc": "Printed drawer for the RUNNER: no wood, no screws. Floor at z = 0, front at y = 0, centred on x."
+ },
+ "TEE": {
+  "size": [
+   98.4,
+   99.3,
+   38.6
+  ],
+  "grams": 127,
+  "volume_cm3": 149.3,
+  "doc": ""
+ },
+ "ELBOW": {
+  "size": [
+   98.4,
+   99.3,
+   38.6
+  ],
+  "grams": 131,
+  "volume_cm3": 173.5,
+  "doc": ""
+ },
+ "BRACE": {
+  "size": [
+   105.6,
+   131.3,
+   38.6
+  ],
+  "grams": 135,
+  "volume_cm3": 174.9,
+  "doc": "Diagonal at 45 degrees on a through rod: stops a tall frame swaying."
+ },
+ "FLANGE": {
+  "size": [
+   115.3,
+   62.0,
+   38.6
+  ],
+  "grams": 78,
+  "volume_cm3": 92.6,
+  "doc": "Rod square to a wall, a ceiling or under a board (mounting face z = 0)."
+ },
+ "SWIVEL": {
+  "size": [
+   88.4,
+   52.0,
+   39.7
+  ],
+  "grams": 68,
+  "volume_cm3": 88.9,
+  "doc": "Half of an any-angle joint (15 degree steps). Two halves + one M8 x 90 bolt with a wing nut. Mating face at x = HALF_W."
+ },
+ "BOX-L": {
+  "size": [
+   68.6,
+   68.6,
+   30.0
+  ],
+  "grams": 44,
+  "volume_cm3": 34.6,
+  "doc": "Corner of a box made of 18 mm boards. A rod runs along every edge (here along x, axis at 0,0); the boards leave it along +y and +z. The closed face is at x = -BX_FACE, the boards start at x = 0."
+ },
+ "BOX-T": {
+  "size": [
+   37.4,
+   57.2,
+   30.0
+  ],
+  "grams": 16,
+  "volume_cm3": 12.9,
+  "doc": "Shelf or divider meets a continuous 18 mm side (the side runs along z)."
+ },
+ "BOOKEND": {
+  "size": [
+   153.6,
+   152.0,
+   26.0
+  ],
+  "grams": 64,
+  "volume_cm3": 50.7,
+  "doc": "Grips the front edge of an 18 mm shelf board (top of the board at z = 0, its front edge at y = 0); stands anywhere along the shelf."
+ },
+ "PANEL": {
+  "size": [
+   43.5,
+   34.9,
+   24.0
+  ],
+  "grams": 11,
+  "volume_cm3": 8.7,
+  "doc": "Holds the edge of a 6 mm panel beside a rod (along x); panel towards +y."
+ },
+ "HINGE": {
+  "size": [
+   44.9,
+   36.9,
+   40.0
+  ],
+  "grams": 21,
+  "volume_cm3": 16.4,
+  "doc": "Turns freely on a post (along x here); carries a 6 mm door on a closed floor."
+ },
+ "LATCH": {
+  "size": [
+   44.9,
+   34.9,
+   20.0
+  ],
+  "grams": 9,
+  "volume_cm3": 7.1,
+  "doc": "Keeps a 6 mm door shut: stop behind it, spring nib in front (front = +z)."
+ },
+ "COLLAR": {
+  "size": [
+   36.5,
+   29.7,
+   12.0
+  ],
+  "grams": 5,
+  "volume_cm3": 3.7,
+  "doc": "Snap ring: a stop on any rod (under a HINGE, beside a hanger)."
+ },
+ "TWIN": {
+  "size": [
+   61.7,
+   34.9,
+   24.0
+  ],
+  "grams": 19,
+  "volume_cm3": 15.8,
+  "doc": "Clips two parallel rods together: joins finished units side by side."
+ },
+ "CORD": {
+  "size": [
+   37.4,
+   34.9,
+   12.0
+  ],
+  "grams": 5,
+  "volume_cm3": 3.6,
+  "doc": "Leads a cable along a rod, or hangs a pendant lamp from it."
+ },
+ "TRAY": {
+  "size": [
+   150.0,
+   176.1,
+   52.0
+  ],
+  "grams": 135,
+  "volume_cm3": 107.0,
+  "doc": "Round dish on a post: keys, a plant, a cup beside the sofa."
+ },
+ "LAMP": {
+  "size": [
+   58.0,
+   145.2,
+   58.0
+  ],
+  "grams": 50,
+  "volume_cm3": 45.7,
+  "doc": "Arm with a 40.6 mm ring for a standard E27 lamp holder (LED only)."
+ },
+ "CASTOR": {
+  "size": [
+   38.5,
+   38.5,
+   52.0
+  ],
+  "grams": 33,
+  "volume_cm3": 39.4,
+  "doc": "Post end for a standard castor with an 11 mm grip-ring stem."
+ },
+ "SAW-GUIDE": {
+  "size": [
+   56.3,
+   98.0,
+   38.6
+  ],
+  "grams": 81,
+  "volume_cm3": 88.7,
+  "doc": "Square cuts with any hand saw: lock the rod with a KEY-S and saw in the slot."
+ },
+ "FIT-TEST": {
+  "size": [
+   56.3,
+   38.0,
+   38.6
+  ],
+  "grams": 33,
+  "volume_cm3": 30.7,
+  "doc": "One grip, nothing else: checks rod, bore and KEY-S in 40 minutes."
+ }
+}

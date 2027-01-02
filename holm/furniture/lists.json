@@ -1,0 +1,876 @@
+{
+ "shelf": {
+  "title": "Shelf",
+  "note": "anchored to the wall with two screws",
+  "size": [
+   1024,
+   407,
+   1650
+  ],
+  "rods": {
+   "1612": 4,
+   "1000": 4,
+   "377": 4
+  },
+  "boards": [
+   {
+    "name": "shelf board",
+    "size": [
+     1000.0,
+     300.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 4
+   }
+  ],
+  "prints": {
+   "KEY-S": 10,
+   "KEY": 8,
+   "PERCH": 8,
+   "SADDLE": 8,
+   "CAP": 4,
+   "FOOT": 4,
+   "KNOT-L": 4,
+   "KNOT-R": 4,
+   "PAD": 4,
+   "ANCHOR": 2
+  },
+  "grams": 2056,
+  "screws": 8,
+  "hardware": {},
+  "bars_2m": [
+   [
+    1612,
+    377
+   ],
+   [
+    1612,
+    377
+   ],
+   [
+    1612,
+    377
+   ],
+   [
+    1612,
+    377
+   ],
+   [
+    1000
+   ],
+   [
+    1000
+   ],
+   [
+    1000
+   ],
+   [
+    1000
+   ]
+  ]
+ },
+ "desk": {
+  "title": "Desk",
+  "note": "posts touch the table top; saddles only hold it down",
+  "size": [
+   1200,
+   600,
+   740
+  ],
+  "rods": {
+   "1066": 3,
+   "691": 4,
+   "516": 4
+  },
+  "boards": [
+   {
+    "name": "table top",
+    "size": [
+     1200.0,
+     600.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "KEY": 8,
+   "SADDLE": 6,
+   "FOOT": 4,
+   "PAD": 4,
+   "CORD": 3,
+   "KNOT-L": 3,
+   "KNOT-R": 3,
+   "HOOK": 1,
+   "LINK-L": 1,
+   "LINK-R": 1
+  },
+  "grams": 1148,
+  "screws": 6,
+  "hardware": {},
+  "bars_2m": [
+   [
+    1066,
+    691
+   ],
+   [
+    1066,
+    691
+   ],
+   [
+    1066,
+    691
+   ],
+   [
+    691,
+    516,
+    516
+   ],
+   [
+    516,
+    516
+   ]
+  ]
+ },
+ "coffee_table": {
+  "title": "Coffee table",
+  "note": "one joint carries everything; light duty",
+  "size": [
+   600,
+   600,
+   403
+  ],
+  "rods": {
+   "620": 3
+  },
+  "boards": [
+   {
+    "name": "round top",
+    "size": [
+     600.0,
+     600.0,
+     18.0
+    ],
+    "shape": "round",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "CAP": 6,
+   "KEY": 1,
+   "KNOT-R": 1
+  },
+  "grams": 151,
+  "screws": 0,
+  "hardware": {},
+  "bars_2m": [
+   [
+    620,
+    620,
+    620
+   ]
+  ]
+ },
+ "side_table": {
+  "title": "Side table",
+  "note": "four screws per leg, no frame",
+  "size": [
+   420,
+   420,
+   480
+  ],
+  "rods": {
+   "449": 3
+  },
+  "boards": [
+   {
+    "name": "round top",
+    "size": [
+     420.0,
+     420.0,
+     18.0
+    ],
+    "shape": "round",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "CAP": 3,
+   "KEY-S": 3,
+   "LEG": 3
+  },
+  "grams": 303,
+  "screws": 12,
+  "hardware": {},
+  "bars_2m": [
+   [
+    449,
+    449,
+    449
+   ]
+  ]
+ },
+ "bench": {
+  "title": "Bench with shoe rack",
+  "note": "27 mm seat; load-test before sitting",
+  "size": [
+   1000,
+   303,
+   450
+  ],
+  "rods": {
+   "856": 5,
+   "392": 4,
+   "296": 4
+  },
+  "boards": [
+   {
+    "name": "seat",
+    "size": [
+     1000.0,
+     300.0,
+     27.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "KEY": 10,
+   "FOOT": 4,
+   "KNOT-L": 4,
+   "KNOT-R": 4,
+   "PAD": 4,
+   "SADDLE": 4,
+   "LINK-L": 1,
+   "LINK-R": 1
+  },
+  "grams": 1292,
+  "screws": 4,
+  "hardware": {},
+  "bars_2m": [
+   [
+    856,
+    856
+   ],
+   [
+    856,
+    856
+   ],
+   [
+    856,
+    392,
+    392,
+    296
+   ],
+   [
+    392,
+    392,
+    296,
+    296,
+    296
+   ]
+  ]
+ },
+ "coat_rack": {
+  "title": "Coat rack",
+  "note": "",
+  "size": [
+   1007,
+   484,
+   1623
+  ],
+  "rods": {
+   "1558": 2,
+   "1000": 2,
+   "480": 2,
+   "208": 2,
+   "122": 4
+  },
+  "boards": [
+   {
+    "name": "shoe board",
+    "size": [
+     923.0,
+     300.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "KEY": 8,
+   "FOOT": 4,
+   "PAD": 4,
+   "SADDLE": 4,
+   "CAP": 2,
+   "HOOK": 2,
+   "KNOT-L": 2,
+   "KNOT-R": 2,
+   "LINK-L": 2,
+   "LINK-R": 2
+  },
+  "grams": 1104,
+  "screws": 4,
+  "hardware": {},
+  "bars_2m": [
+   [
+    1558,
+    208,
+    208
+   ],
+   [
+    1558,
+    122,
+    122,
+    122
+   ],
+   [
+    1000,
+    480,
+    480
+   ],
+   [
+    1000,
+    122
+   ]
+  ]
+ },
+ "drawers": {
+  "title": "Drawer unit",
+  "note": "drawers run on the frame itself",
+  "size": [
+   440,
+   401,
+   683
+  ],
+  "rods": {
+   "634": 4,
+   "416": 4,
+   "377": 8
+  },
+  "boards": [
+   {
+    "name": "drawer floor",
+    "size": [
+     328.5,
+     276.0,
+     6.0
+    ],
+    "shape": "",
+    "n": 3
+   },
+   {
+    "name": "drawer front/back",
+    "size": [
+     262.5,
+     96.0,
+     6.0
+    ],
+    "shape": "",
+    "n": 6
+   },
+   {
+    "name": "drawer side",
+    "size": [
+     251.0,
+     96.0,
+     6.0
+    ],
+    "shape": "",
+    "n": 6
+   },
+   {
+    "name": "top",
+    "size": [
+     440.0,
+     400.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "KEY": 16,
+   "CORNER": 12,
+   "RUNNER": 12,
+   "SADDLE": 10,
+   "FOOT": 4,
+   "KNOT-L": 4,
+   "KNOT-R": 4,
+   "LINK-L": 4,
+   "LINK-R": 4,
+   "PAD": 4,
+   "PULL": 3
+  },
+  "grams": 3098,
+  "screws": 16,
+  "hardware": {},
+  "bars_2m": [
+   [
+    634,
+    634,
+    634
+   ],
+   [
+    634,
+    416,
+    416,
+    416
+   ],
+   [
+    416,
+    377,
+    377,
+    377,
+    377
+   ],
+   [
+    377,
+    377,
+    377,
+    377
+   ]
+  ]
+ },
+ "wall_shelf": {
+  "title": "Wall shelf",
+  "note": "eight wall screws",
+  "size": [
+   800,
+   265,
+   913
+  ],
+  "rods": {
+   "900": 2
+  },
+  "boards": [
+   {
+    "name": "shelf board",
+    "size": [
+     800.0,
+     200.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 3
+   }
+  ],
+  "prints": {
+   "KEY-S": 10,
+   "PERCH-XL": 6,
+   "ANCHOR": 4,
+   "CAP": 4
+  },
+  "grams": 1188,
+  "screws": 6,
+  "hardware": {
+   "wall screw 5 x 60 + plug": 8
+  },
+  "bars_2m": [
+   [
+    900,
+    900
+   ]
+  ]
+ },
+ "trolley": {
+  "title": "Kitchen trolley",
+  "note": "rolls on four standard castors",
+  "size": [
+   752,
+   514,
+   820
+  ],
+  "rods": {
+   "786": 4,
+   "686": 2,
+   "576": 2,
+   "477": 4,
+   "417": 1
+  },
+  "boards": [
+   {
+    "name": "shelf board",
+    "size": [
+     600.0,
+     400.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 3
+   }
+  ],
+  "prints": {
+   "KEY": 10,
+   "SADDLE": 8,
+   "CAP": 4,
+   "CASTOR": 4,
+   "KEY-S": 4,
+   "KNOT-L": 4,
+   "KNOT-R": 4,
+   "PERCH": 4,
+   "HOOK": 3,
+   "CUP": 1,
+   "LINK-L": 1,
+   "LINK-R": 1
+  },
+  "grams": 1852,
+  "screws": 8,
+  "hardware": {
+   "castor, 11 mm grip-ring stem": 4
+  },
+  "bars_2m": [
+   [
+    786,
+    786,
+    417
+   ],
+   [
+    786,
+    786
+   ],
+   [
+    686,
+    686,
+    576
+   ],
+   [
+    576,
+    477,
+    477
+   ],
+   [
+    477,
+    477
+   ]
+  ]
+ },
+ "cabinet": {
+  "title": "Cabinet with door",
+  "note": "6 mm plywood clipped between the posts",
+  "size": [
+   560,
+   391,
+   920
+  ],
+  "rods": {
+   "871": 4,
+   "516": 4,
+   "377": 6
+  },
+  "boards": [
+   {
+    "name": "lower shelf",
+    "size": [
+     500.0,
+     300.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   },
+   {
+    "name": "top",
+    "size": [
+     560.0,
+     391.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   },
+   {
+    "name": "cabinet floor",
+    "size": [
+     462.0,
+     300.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   },
+   {
+    "name": "back panel",
+    "size": [
+     438.9,
+     347.0,
+     6.0
+    ],
+    "shape": "",
+    "n": 1
+   },
+   {
+    "name": "side panel",
+    "size": [
+     347.0,
+     299.9,
+     6.0
+    ],
+    "shape": "",
+    "n": 2
+   },
+   {
+    "name": "door",
+    "size": [
+     437.9,
+     330.0,
+     6.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "KEY": 12,
+   "PANEL": 12,
+   "SADDLE": 12,
+   "FOOT": 4,
+   "KNOT-L": 4,
+   "KNOT-R": 4,
+   "PAD": 4,
+   "HINGE": 2,
+   "LINK-L": 2,
+   "LINK-R": 2,
+   "COLLAR": 1,
+   "LATCH": 1,
+   "PULL": 1
+  },
+  "grams": 1824,
+  "screws": 12,
+  "hardware": {},
+  "bars_2m": [
+   [
+    871,
+    871
+   ],
+   [
+    871,
+    871
+   ],
+   [
+    516,
+    516,
+    516,
+    377
+   ],
+   [
+    516,
+    377,
+    377,
+    377
+   ],
+   [
+    377,
+    377
+   ]
+  ]
+ },
+ "cube": {
+  "title": "Box unit",
+  "note": "rods in the edges, boards cut square",
+  "size": [
+   720,
+   306,
+   380
+  ],
+  "rods": {
+   "299": 4
+  },
+  "boards": [
+   {
+    "name": "side",
+    "size": [
+     309.8,
+     299.4,
+     18.0
+    ],
+    "shape": "",
+    "n": 2
+   },
+   {
+    "name": "bottom / top",
+    "size": [
+     649.8,
+     299.4,
+     18.0
+    ],
+    "shape": "",
+    "n": 2
+   },
+   {
+    "name": "divider",
+    "size": [
+     319.0,
+     299.4,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "BOX-L": 8,
+   "BOX-T": 4
+  },
+  "grams": 416,
+  "screws": 28,
+  "hardware": {},
+  "bars_2m": [
+   [
+    299,
+    299,
+    299,
+    299
+   ]
+  ]
+ },
+ "lamp": {
+  "title": "Boom lamp with tray",
+  "note": "any angle in 15 degree steps",
+  "size": [
+   764,
+   340,
+   1722
+  ],
+  "rods": {
+   "1467": 1,
+   "820": 1
+  },
+  "boards": [
+   {
+    "name": "base",
+    "size": [
+     340.0,
+     340.0,
+     27.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "CAP": 3,
+   "CORD": 3,
+   "KEY-S": 3,
+   "SWIVEL": 2,
+   "FLANGE": 1,
+   "TRAY": 1
+  },
+  "grams": 418,
+  "screws": 2,
+  "hardware": {
+   "M8 x 80 bolt + wing nut + 2 washers": 1,
+   "pendant lamp, E27, LED": 1
+  },
+  "bars_2m": [
+   [
+    1467
+   ],
+   [
+    820
+   ]
+  ]
+ },
+ "ladder": {
+  "title": "Towel ladder",
+  "note": "leans on the wall; TPU caps do not slip",
+  "size": [
+   518,
+   357,
+   1672
+  ],
+  "rods": {
+   "1654": 2,
+   "445": 4
+  },
+  "boards": [],
+  "prints": {
+   "KEY-S": 16,
+   "TEE": 6,
+   "CAP": 2,
+   "ELBOW": 2
+  },
+  "grams": 1214,
+  "screws": 0,
+  "hardware": {},
+  "bars_2m": [
+   [
+    1654
+   ],
+   [
+    1654
+   ],
+   [
+    445,
+    445,
+    445,
+    445
+   ]
+  ]
+ },
+ "mini_drawers": {
+  "title": "Desktop drawers",
+  "note": "one-piece printed drawers",
+  "size": [
+   350,
+   400,
+   421
+  ],
+  "rods": {
+   "396": 4,
+   "377": 6,
+   "318": 2
+  },
+  "boards": [
+   {
+    "name": "top",
+    "size": [
+     400.0,
+     350.0,
+     18.0
+    ],
+    "shape": "",
+    "n": 1
+   }
+  ],
+  "prints": {
+   "KEY": 12,
+   "RUNNER": 8,
+   "CAP": 4,
+   "LINK-L": 4,
+   "LINK-R": 4,
+   "SADDLE": 4,
+   "BIN": 2,
+   "KNOT-L": 2,
+   "KNOT-R": 2
+  },
+  "grams": 2464,
+  "screws": 4,
+  "hardware": {},
+  "bars_2m": [
+   [
+    396,
+    396,
+    396,
+    396,
+    377
+   ],
+   [
+    377,
+    377,
+    377,
+    377,
+    377
+   ],
+   [
+    318,
+    318
+   ]
+  ]
+ }
+}
