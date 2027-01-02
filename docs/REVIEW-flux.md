@@ -43,3 +43,9 @@ Rounds used: 3 of 4. No concept needed replacing with a spare (FIN was redesigne
   most conventional piece of the ten, by brief (mid-century).
 - **MOIRÉ**'s effect is strongest in person (parallax); a still render shows the beat bands but not their motion.
 - **STRATA** is calm rather than dramatic; it relies on raking light.
+
+## Second edition (January 2027)
+The scores above belong to the first edition. This pass redrew SUNRISE, STRATA and PORTAL, deepened the palettes of
+the others (MOIRÉ: new wall only) and gave every piece a new main shot, a close-up and a room view
+(`tools/studio.py`, "Khronos PBR Neutral" transform, so filament colours stay true). The details are in
+[DESIGN_BRIEFS-flux.md](DESIGN_BRIEFS-flux.md). It was judged by eye on the new photos; the blind read was not repeated.

@@ -52,3 +52,8 @@ Rounds used: 3 of 4 (round 1 changes, round 2 blind read, round 3 changes + fina
 - **Sub-millimetre notches** where a colour edge crosses a seam at a shallow angle (visible in the VORTEX and CHLADNI close-ups):
   the strip on one side is thinner than a nozzle line, so it is left out rather than printed as a ragged line.
 - **DIFFUSER** reads as "busy / QR-like" to a fresh eye: the quadratic-residue sequence is the concept; kept.
+
+## Second edition (January 2027)
+The scores above belong to the first edition. This pass redrew FACET, DAYLIGHT, CHLADNI and VORTEX, recoloured the other
+six and added a room view for each. The details are in [DESIGN_BRIEFS-flux-xl.md](DESIGN_BRIEFS-flux-xl.md). It was
+judged by eye on the new photos; the blind read was not repeated.
