@@ -4,14 +4,18 @@
 
 ![COFFER render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![COFFER close-up](detail.jpg) | ![COFFER in a room](room.jpg) |
+
 ## Concept
 - **Analogy:** a coffered concrete ceiling (Kahn, Breuer). *Hours* = 12 coffers
   with stepped pyramids, *centre* = the oculus.
-- **Form:** a square slab with a 5 × 5 grid of deep coffers (stepped walls in
-  three 2 mm risers). The central coffer is open for the movement hub. A
-  continuous perimeter coffer ring carries 12 deeper "hour" coffers.
-- **Palette:** concrete grey (matte PLA / marble PLA), signal orange minute
-  hand.
+- **Form:** a square slab with two rings of twelve stepped keystone coffers and
+  four corner coffers, each three 2.5 mm risers deep. The ribs fall on the hour
+  angles, so the structure is the index. The deepest panels are a flush inlay
+  in ember orange: each coffer looks like a lit room.
+- **Palette:** bone-white slab, ember-orange floors, charcoal hands.
 
 **Methods used:** Architecture: coffered slab (Pantheon plan, Kahn/Breuer) · Structure = index (ribs on the hour angles) · Monolithic material honesty (Brutalism) · One signal colour (Braun rule)
 
@@ -20,10 +24,11 @@ Outline ≈ 236 × 236 mm · face datum (clamp surface) at z = 12 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/slab.stl` | body | ![#A7A39C](https://placehold.co/14x14/A7A39C/A7A39C.png) `#A7A39C` | PLA Marble / Matte Ash Grey (concrete look) | 1 |
-| `stl/hour.stl` | hour hand (64 mm) | ![#2A2A2A](https://placehold.co/14x14/2A2A2A/2A2A2A.png) `#2A2A2A` | PLA Matte Charcoal | — |
-| `stl/minute.stl` | minute hand (100 mm) | ![#E8590C](https://placehold.co/14x14/E8590C/E8590C.png) `#E8590C` | PLA Matte Mandarin Orange | — |
-| `stl/second.stl` | second hand (104 mm) | ![#2A2A2A](https://placehold.co/14x14/2A2A2A/2A2A2A.png) `#2A2A2A` | PLA Charcoal (optional) | — |
+| `stl/slab.stl` | body | ![#D9D0C1](https://placehold.co/14x14/D9D0C1/D9D0C1.png) `#D9D0C1` | PLA Matte Bone White / Marble | 1 |
+| `stl/ember.stl` | body | ![#DB5A22](https://placehold.co/14x14/DB5A22/DB5A22.png) `#DB5A22` | PLA Matte Mandarin Orange | 2 |
+| `stl/hour.stl` | hour hand (62 mm) | ![#2B2522](https://placehold.co/14x14/2B2522/2B2522.png) `#2B2522` | PLA Matte Charcoal | — |
+| `stl/minute.stl` | minute hand (98 mm) | ![#2B2522](https://placehold.co/14x14/2B2522/2B2522.png) `#2B2522` | PLA Matte Charcoal | — |
+| `stl/second.stl` | second hand (104 mm) | ![#DB5A22](https://placehold.co/14x14/DB5A22/DB5A22.png) `#DB5A22` | PLA Matte Mandarin Orange | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 
@@ -34,7 +39,7 @@ object with multiple parts?"* answer **Yes**, then give each part its AMS slot.
 ## Print settings (Bambu Studio / OrcaSlicer, 0.4 mm nozzle)
 | Setting | Value |
 |---|---|
-| orientation | Face up. Single colour; Marble PLA gives a cast-concrete look. |
+| orientation | Face up. slab + ember are one object; the ember inlay needs the second colour for only 8 layers. |
 | layer height | 0.24 |
 | walls | 3 |
 | top bottom | 5 / 4 |

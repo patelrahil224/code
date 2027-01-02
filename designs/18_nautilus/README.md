@@ -4,26 +4,33 @@
 
 ![NAUTILUS render](render.png)
 
-## Concept
-- **Analogy:** a golden spiral and the chambered nautilus. *Centre* = the
-  spiral's eye (the shaft), *hours* = the septa.
-- **Form:** an outline built from golden-ratio quarter-circle chambers. Septum
-  walls are curved ridges, and each chamber is recessed to a different depth.
-  The shaft sits in the eye, so the hands sweep over an asymmetric silhouette.
-- **Palette:** pearl white chambers, tiger-stripe bronze septa.
+| Up close | In a room |
+|---|---|
+| ![NAUTILUS close-up](detail.jpg) | ![NAUTILUS in a room](room.jpg) |
 
-**Methods used:** Golden logarithmic spiral (×φ per quarter turn) · Biomimicry: chambered nautilus septa · Hours repeat at every scale (self-similarity) · Asymmetric silhouette around a true pole
+## Concept
+- **Analogy:** the chambered nautilus. *Centre* = the pole of the spiral (the shaft),
+  *hours* = the septa.
+- **Form:** the outline grows 1.33 per quarter turn, as measured shells do; the
+  golden-spiral nautilus is a myth. Bowed septa fall on the hour angles in every
+  whorl. Each chamber is a pillow of three steps set in a dark shell.
+- **Palette:** pearl → apricot → coral from the youngest chamber inward, in a
+  dark umber shell.
+
+**Methods used:** Measured nautilus growth (×1.33 per quarter turn) · Septa on the hour angles, self-similar · TRIZ 4 Asymmetry · Tonal gradient by age
 
 ## Parts
 Outline ≈ 206 × 150 mm · face datum (clamp surface) at z = 3 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/shell.stl` | body | ![#F2EAE0](https://placehold.co/14x14/F2EAE0/F2EAE0.png) `#F2EAE0` | PLA Silk/Satin Pearl White | 1 |
-| `stl/septa.stl` | body | ![#9A6B3F](https://placehold.co/14x14/9A6B3F/9A6B3F.png) `#9A6B3F` | PLA Silk Bronze / Copper | 2 |
-| `stl/hour.stl` | hour hand (56 mm) | ![#3B2A1E](https://placehold.co/14x14/3B2A1E/3B2A1E.png) `#3B2A1E` | PLA Dark Brown | — |
-| `stl/minute.stl` | minute hand (92 mm) | ![#3B2A1E](https://placehold.co/14x14/3B2A1E/3B2A1E.png) `#3B2A1E` | PLA Dark Brown | — |
-| `stl/second.stl` | second hand (96 mm) | ![#9A6B3F](https://placehold.co/14x14/9A6B3F/9A6B3F.png) `#9A6B3F` | PLA Silk Copper (optional) | — |
+| `stl/shell.stl` | body | ![#33201D](https://placehold.co/14x14/33201D/33201D.png) `#33201D` | PLA Matte Dark Chocolate | 1 |
+| `stl/pearl.stl` | body | ![#F5E7D0](https://placehold.co/14x14/F5E7D0/F5E7D0.png) `#F5E7D0` | PLA Matte Ivory White | 2 |
+| `stl/apricot.stl` | body | ![#EFA566](https://placehold.co/14x14/EFA566/EFA566.png) `#EFA566` | PLA Matte Apricot / Mandarin | 3 |
+| `stl/coral.stl` | body | ![#CC4F38](https://placehold.co/14x14/CC4F38/CC4F38.png) `#CC4F38` | PLA Matte Terracotta / Scarlet | 4 |
+| `stl/hour.stl` | hour hand (54 mm) | ![#33201D](https://placehold.co/14x14/33201D/33201D.png) `#33201D` | PLA Matte Dark Chocolate | — |
+| `stl/minute.stl` | minute hand (90 mm) | ![#33201D](https://placehold.co/14x14/33201D/33201D.png) `#33201D` | PLA Matte Dark Chocolate | — |
+| `stl/second.stl` | second hand (92 mm) | ![#EFA566](https://placehold.co/14x14/EFA566/EFA566.png) `#EFA566` | PLA Matte Apricot / Mandarin | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 
@@ -34,14 +41,14 @@ object with multiple parts?"* answer **Yes**, then give each part its AMS slot.
 ## Print settings (Bambu Studio / OrcaSlicer, 0.4 mm nozzle)
 | Setting | Value |
 |---|---|
-| orientation | Face up, shell + septa one object (AMS 1/2). |
+| orientation | Face up. Four parts, one object. |
 | layer height | 0.16 |
 | walls | 3 |
 | top bottom | 4 / 4 |
 | infill | 15% gyroid |
 | supports | none |
 | hands | 0.12 mm, 100% |
-| time estimate | ~4 h |
+| time estimate | ~8 h |
 | balance | The shell is asymmetric: hang it from the keyhole foot nearest the top of the silhouette, or add a 20 g coin in the large chamber back pocket to level it. |
 
 ## Edit it

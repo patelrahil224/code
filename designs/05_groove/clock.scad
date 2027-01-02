@@ -46,7 +46,7 @@ module disc() {
             }
         }
         movement_cut(FACE_Z, pocket = false);
-        feet_sockets(70, 3, 0);
+        feet_sockets(70, 3, 0, depth = 2.05);      // leaves 0.55 mm of the 2.6 mm disc above the pegs
     }
 }
 // flush cream print in the label, like a pressed centre label

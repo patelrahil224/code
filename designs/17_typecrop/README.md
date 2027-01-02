@@ -4,6 +4,10 @@
 
 ![TYPECROP render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![TYPECROP close-up](detail.jpg) | ![TYPECROP in a room](room.jpg) |
+
 ## Concept
 - **Analogy:** Swiss International-style posters. Numerals are cropped by the
   edge, so the *frame* does the composition.

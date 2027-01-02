@@ -510,7 +510,9 @@ def shoot(S, shot):
         pane = max(size * 0.78, frame_h * 0.30)
         window_gobo(d, (c.x + pane * 0.98, c.y - pane * 0.95, WALL), pane * 2, pane * 2, 3.2, (1, 1), pane * 0.13)
         fill = area("bounce", 20 * (frame_h / 0.8) ** 2, 1.6, ctr + Vector((0.8, 0.5, 2.4)), ctr, (0.92, 0.95, 1.0))
-        fill.visible_glossy = False         # no grey glare on gloss and satin pieces
+        fin = {p.get("finish") for p in S["parts"]}
+        # silk and metal filament needs this light to shine; on gloss and glass it is only grey glare
+        fill.visible_glossy = bool(fin & {"metal", "silk"}) and not fin & {"gloss", "glass"}
         tone = S.get("furniture", ("walnut", "oak", "ebony")[S.get("seed", 1) % 3])
         zc = sideboard(y_top, width, tone)
         lens = 60

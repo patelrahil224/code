@@ -92,6 +92,12 @@
     "time_estimate": "~7 h"
   },
   "studio": {
-    "furniture": "walnut"
+    "furniture": "walnut",
+    "detail": {
+      "at": [
+        -0.24,
+        0.12
+      ]
+    }
   }
 }

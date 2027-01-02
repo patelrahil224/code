@@ -30,6 +30,7 @@ module glaze(list) {       // the coloured skin of the dish inside the given sha
         translate([0, 0, -GLAZE]) dish(0);
         drops2();
         movement_cut(FACE_Z, pocket = false);
+        feet_sockets(78, 3, 0);       // the pegs reach 0.6 mm into the glaze skin
     }
 }
 module drops2() { at_hours(DROP_R) translate([0, 0, 0.6]) cylinder(d = DROP_D, h = 40, $fn = 32); }

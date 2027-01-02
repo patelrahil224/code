@@ -4,13 +4,17 @@
 
 ![HARMONOGRAPH render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![HARMONOGRAPH close-up](detail.jpg) | ![HARMONOGRAPH in a room](room.jpg) |
+
 ## Concept
 - **Analogy:** a decaying harmonograph trace. *Hours* = 12 nodes where the curve
   crosses itself on the outer orbit.
-- **Form:** a single continuous 1.6 mm wire-line (damped Lissajous, ratio 12:11
-  with slow decay) drawn as an openwork relief on a thin transparent backing
-  disc. Printed in one colour, so the line seems to float on the wall.
-- **Palette:** black line on clear PETG (or white backing), white hands.
+- **Form:** a single continuous 1.7 mm line (two-pendulum rotary harmonograph,
+  twelve beats per turn, slow decay) as openwork around a small medallion. It
+  starts where it first crosses itself, so there is no loose end.
+- **Palette:** silk copper, ivory hands; it wants a dark wall.
 
 **Methods used:** Physics / kinetic art: rotary harmonograph · Beat frequency = 12 lobes = hours · Detune → precession weave · Openwork single line (ma)
 
@@ -19,10 +23,10 @@ Outline ≈ 232 × 232 mm · face datum (clamp surface) at z = 3 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/line.stl` | body | ![#141414](https://placehold.co/14x14/141414/141414.png) `#141414` | PLA Matte Charcoal / Black | 1 |
-| `stl/hour.stl` | hour hand (58 mm) | ![#B48A4A](https://placehold.co/14x14/B48A4A/B48A4A.png) `#B48A4A` | PLA Silk Bronze | — |
-| `stl/minute.stl` | minute hand (92 mm) | ![#B48A4A](https://placehold.co/14x14/B48A4A/B48A4A.png) `#B48A4A` | PLA Silk Bronze | — |
-| `stl/second.stl` | second hand (96 mm) | ![#D2381F](https://placehold.co/14x14/D2381F/D2381F.png) `#D2381F` | PLA Red (optional) | — |
+| `stl/line.stl` | body | ![#CF8A52](https://placehold.co/14x14/CF8A52/CF8A52.png) `#CF8A52` | PLA Silk Copper | 1 |
+| `stl/hour.stl` | hour hand (58 mm) | ![#F6EEDC](https://placehold.co/14x14/F6EEDC/F6EEDC.png) `#F6EEDC` | PLA Matte Ivory White | — |
+| `stl/minute.stl` | minute hand (92 mm) | ![#F6EEDC](https://placehold.co/14x14/F6EEDC/F6EEDC.png) `#F6EEDC` | PLA Matte Ivory White | — |
+| `stl/second.stl` | second hand (96 mm) | ![#F6EEDC](https://placehold.co/14x14/F6EEDC/F6EEDC.png) `#F6EEDC` | PLA Matte Ivory White | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 

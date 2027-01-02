@@ -4,25 +4,31 @@
 
 ![GNOMON render](render.png)
 
-## Concept
-- **Analogy:** sundial and brise-soleil fins. *Hours* = 12 tall fins whose
-  shadows sweep the wall, *centre* = the noon point.
-- **Form:** 60 radial fins whose height follows a cosine (tallest at the 12
-  hour positions). They sit on a thin ring, so the raking light of the room
-  writes moving shadows (TRIZ 15, *Dynamics*, borrowed from the sun).
-- **Palette:** warm white, which shows shadows best. Brass hands.
+| Up close | In a room |
+|---|---|
+| ![GNOMON close-up](detail.jpg) | ![GNOMON in a room](room.jpg) |
 
-**Methods used:** Sundial / brise-soleil architecture · TRIZ 15 Dynamics (borrowed from the room's light) · Parametric height field: sharpened cosine over 60 fins · Mono warm white — shadow is the only colour
+## Concept
+- **Analogy:** sundial and brise-soleil fins. *Hours* = 12 tall blades whose
+  shadows sweep the wall, *centre* = the eye of the turbine.
+- **Form:** sixty blades sweep out of the hub like a turbine and rise into sails
+  at the rim; the twelve hour blades tower to 23 mm. They stand on an apricot
+  floor that is mostly seen as reflected light, so the white blades glow from
+  within (TRIZ 15, *Dynamics*, borrowed from the sun).
+- **Palette:** warm white blades, apricot floor, charcoal hands.
+
+**Methods used:** Sundial / brise-soleil · Colour by reflected light (hidden apricot floor) · TRIZ 15 Dynamics · Turbine sweep, cosine-sharpened heights
 
 ## Parts
 Outline ≈ 240 × 240 mm · face datum (clamp surface) at z = 3 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/disc.stl` | body | ![#F1ECE2](https://placehold.co/14x14/F1ECE2/F1ECE2.png) `#F1ECE2` | PLA Matte Ivory White | 1 |
-| `stl/hour.stl` | hour hand (56 mm) | ![#B08D57](https://placehold.co/14x14/B08D57/B08D57.png) `#B08D57` | PLA Silk Bronze | — |
-| `stl/minute.stl` | minute hand (82 mm) | ![#B08D57](https://placehold.co/14x14/B08D57/B08D57.png) `#B08D57` | PLA Silk Bronze | — |
-| `stl/second.stl` | second hand (84 mm) | ![#B08D57](https://placehold.co/14x14/B08D57/B08D57.png) `#B08D57` | PLA Silk Bronze (optional) | — |
+| `stl/floor.stl` | body | ![#F08A3C](https://placehold.co/14x14/F08A3C/F08A3C.png) `#F08A3C` | PLA Matte Mandarin Orange | 1 |
+| `stl/blades.stl` | body | ![#F8F2E7](https://placehold.co/14x14/F8F2E7/F8F2E7.png) `#F8F2E7` | PLA Matte Ivory White | 2 |
+| `stl/hour.stl` | hour hand (54 mm) | ![#2B2522](https://placehold.co/14x14/2B2522/2B2522.png) `#2B2522` | PLA Matte Charcoal | — |
+| `stl/minute.stl` | minute hand (82 mm) | ![#2B2522](https://placehold.co/14x14/2B2522/2B2522.png) `#2B2522` | PLA Matte Charcoal | — |
+| `stl/second.stl` | second hand (82 mm) | ![#F08A3C](https://placehold.co/14x14/F08A3C/F08A3C.png) `#F08A3C` | PLA Matte Mandarin Orange | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 
@@ -33,14 +39,14 @@ object with multiple parts?"* answer **Yes**, then give each part its AMS slot.
 ## Print settings (Bambu Studio / OrcaSlicer, 0.4 mm nozzle)
 | Setting | Value |
 |---|---|
-| orientation | Face up. Fins are 1.6 mm vertical walls (4 perimeters at 0.4 mm): set walls = 4 so they print solid; slow outer wall to 120 mm/s above 10 mm. |
+| orientation | Face up. floor + blades are one object; a single filament change at z = 3 mm. |
 | layer height | 0.2 |
 | walls | 4 |
 | top bottom | 4 / 4 |
 | infill | 12% gyroid |
 | supports | none |
 | hands | 0.12 mm, 100% |
-| time estimate | ~5 h |
+| time estimate | ~9 h |
 | tip | Hang it beside a window or under a wall-washer lamp: the shadows sweep across the day. |
 
 ## Edit it

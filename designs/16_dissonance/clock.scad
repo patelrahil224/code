@@ -32,7 +32,7 @@ module gold() {
         // minute beads engraved on the ring top
         for (m = [0:59]) if (m % 5) rotate(ca(m * 6)) translate([RING_IN + 9, 0, 5.4]) cylinder(r = 0.8, h = 2, $fn = 12);
         movement_cut(FACE_Z, pocket = false);
-        feet_sockets(78, 3, 0);
+        feet_sockets(109, 3, 0);      // under the solid ring: below the tiles they would open into the grout
     }
 }
 module tiles(list, t) {

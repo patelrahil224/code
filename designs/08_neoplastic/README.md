@@ -4,6 +4,10 @@
 
 ![NEOPLASTIC render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![NEOPLASTIC close-up](detail.jpg) | ![NEOPLASTIC in a room](room.jpg) |
+
 ## Concept
 - **Analogy:** De Stijl planes. *Hours* = only 4 primaries at 12/3/6/9,
   *centre* = deliberately off the visual centre (TRIZ 4, *Asymmetry*).

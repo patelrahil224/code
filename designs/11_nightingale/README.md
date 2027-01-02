@@ -4,6 +4,10 @@
 
 ![NIGHTINGALE render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![NIGHTINGALE close-up](detail.jpg) | ![NIGHTINGALE in a room](room.jpg) |
+
 ## Concept
 - **Analogy:** Florence Nightingale's polar-area "rose" diagram. *Hours* = 12
   equal-angle wedges whose radius grows hour by hour, so the silhouette is the
@@ -11,7 +15,8 @@
 - **Form:** 12 wedge plates with r(h) = 62 · 1.072^h mm. They step up in height
   with each hour and are separated by 1.5 mm gaps. The outline spirals like a
   nautilus.
-- **Palette:** a single-hue gradient (4 AMS tints) from pale to deep teal.
+- **Palette:** the colours of one sky, dawn to night: saffron → orange → scarlet →
+  plum (4 AMS tints), ivory hands.
 
 **Methods used:** Data visualisation: Nightingale polar-area rose · Growth series r = 62·1.072^h (outline = data) · Single-hue sequential palette (4 AMS tints) · Hand overruns the chart: time exceeds the data
 
@@ -20,13 +25,13 @@ Outline ≈ 192 × 228 mm · face datum (clamp surface) at z = 3 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/tint1.stl` | body | ![#CFE8E4](https://placehold.co/14x14/CFE8E4/CFE8E4.png) `#CFE8E4` | PLA Matte Ice Blue / Mint | 1 |
-| `stl/tint2.stl` | body | ![#7FC1B8](https://placehold.co/14x14/7FC1B8/7FC1B8.png) `#7FC1B8` | PLA Matte Aqua | 2 |
-| `stl/tint3.stl` | body | ![#2E8C84](https://placehold.co/14x14/2E8C84/2E8C84.png) `#2E8C84` | PLA Matte Teal | 3 |
-| `stl/tint4.stl` | body | ![#0F4C4A](https://placehold.co/14x14/0F4C4A/0F4C4A.png) `#0F4C4A` | PLA Matte Dark Green/Teal | 4 |
-| `stl/hour.stl` | hour hand (50 mm) | ![#1A1A1A](https://placehold.co/14x14/1A1A1A/1A1A1A.png) `#1A1A1A` | PLA Black | — |
-| `stl/minute.stl` | minute hand (96 mm) | ![#1A1A1A](https://placehold.co/14x14/1A1A1A/1A1A1A.png) `#1A1A1A` | PLA Black | — |
-| `stl/second.stl` | second hand (100 mm) | ![#E4572E](https://placehold.co/14x14/E4572E/E4572E.png) `#E4572E` | PLA Orange (optional) | — |
+| `stl/tint1.stl` | body | ![#F3B562](https://placehold.co/14x14/F3B562/F3B562.png) `#F3B562` | PLA Matte Mandarin / Saffron | 1 |
+| `stl/tint2.stl` | body | ![#EA7A3C](https://placehold.co/14x14/EA7A3C/EA7A3C.png) `#EA7A3C` | PLA Matte Mandarin Orange | 2 |
+| `stl/tint3.stl` | body | ![#C23A38](https://placehold.co/14x14/C23A38/C23A38.png) `#C23A38` | PLA Matte Scarlet Red | 3 |
+| `stl/tint4.stl` | body | ![#5A1E38](https://placehold.co/14x14/5A1E38/5A1E38.png) `#5A1E38` | PLA Matte Plum | 4 |
+| `stl/hour.stl` | hour hand (52 mm) | ![#FBF3E4](https://placehold.co/14x14/FBF3E4/FBF3E4.png) `#FBF3E4` | PLA Matte Ivory White | — |
+| `stl/minute.stl` | minute hand (96 mm) | ![#FBF3E4](https://placehold.co/14x14/FBF3E4/FBF3E4.png) `#FBF3E4` | PLA Matte Ivory White | — |
+| `stl/second.stl` | second hand (100 mm) | ![#2A1420](https://placehold.co/14x14/2A1420/2A1420.png) `#2A1420` | PLA Matte Charcoal | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 

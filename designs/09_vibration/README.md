@@ -4,27 +4,32 @@
 
 ![VIBRATION render](render.png)
 
-## Concept
-- **Analogy:** a Soto vibration piece. *Hours* = 12 nodes where the moiré
-  fringes converge.
-- **Form:** a back disc of concentric rings, plus a radial-line grille floating
-  6 mm in front of it on 12 posts (TRIZ 17, *Another dimension*). Walk past
-  the clock and the field shimmers.
-- **Palette:** black back, white grille, red seconds.
+| Up close | In a room |
+|---|---|
+| ![VIBRATION close-up](detail.jpg) | ![VIBRATION in a room](room.jpg) |
 
-**Methods used:** Op / kinetic art (Soto vibration, Riley) · Moiré: concentric field vs radial grille with parallax gap · TRIZ 17 Another dimension · Black/white + one signal red
+## Concept
+- **Analogy:** a Soto vibration piece. *Hours* = the 12 lobes of the moiré figure.
+- **Form:** a back plate with 180 straight rays and a grille with 180 bent rays
+  3.7 mm in front of it (TRIZ 17, *Another dimension*). The bend is 7° of twist
+  plus a twelve-lobed ripple, so the moiré settles into scalloped rings whose
+  lobes sit on the hours. Walk past and they crawl.
+- **Palette:** black plate, white rays and grille, red hands and hour pins.
+
+**Methods used:** Kinetic / Op art (Jesús Rafael Soto, Bridget Riley) · Moiré of two ray fields, phase-tuned to 12 lobes · TRIZ 17 Another dimension (parallax)
 
 ## Parts
 Outline ≈ 240 × 240 mm · face datum (clamp surface) at z = 9 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/plate.stl` | body | ![#141414](https://placehold.co/14x14/141414/141414.png) `#141414` | PLA Matte Black | 1 |
-| `stl/rings.stl` | body | ![#F5F5F2](https://placehold.co/14x14/F5F5F2/F5F5F2.png) `#F5F5F2` | PLA Matte White | 2 |
-| `stl/grille.stl` | body | ![#F5F5F2](https://placehold.co/14x14/F5F5F2/F5F5F2.png) `#F5F5F2` | PLA Matte White (separate print) | — |
-| `stl/hour.stl` | hour hand (60 mm) | ![#F5F5F2](https://placehold.co/14x14/F5F5F2/F5F5F2.png) `#F5F5F2` | PLA Matte White | — |
-| `stl/minute.stl` | minute hand (96 mm) | ![#F5F5F2](https://placehold.co/14x14/F5F5F2/F5F5F2.png) `#F5F5F2` | PLA Matte White | — |
-| `stl/second.stl` | second hand (100 mm) | ![#E10600](https://placehold.co/14x14/E10600/E10600.png) `#E10600` | PLA Red | — |
+| `stl/plate.stl` | body | ![#141414](https://placehold.co/14x14/141414/141414.png) `#141414` | PLA Matte Charcoal | 1 |
+| `stl/rays.stl` | body | ![#F5F5F2](https://placehold.co/14x14/F5F5F2/F5F5F2.png) `#F5F5F2` | PLA Matte Ivory White | 2 |
+| `stl/grille.stl` | body | ![#F5F5F2](https://placehold.co/14x14/F5F5F2/F5F5F2.png) `#F5F5F2` | PLA Matte Ivory White (separate plate) | 2 |
+| `stl/pins.stl` | body | ![#E3221B](https://placehold.co/14x14/E3221B/E3221B.png) `#E3221B` | PLA Matte Scarlet Red | 3 |
+| `stl/hour.stl` | hour hand (56 mm) | ![#E3221B](https://placehold.co/14x14/E3221B/E3221B.png) `#E3221B` | PLA Matte Scarlet Red | — |
+| `stl/minute.stl` | minute hand (96 mm) | ![#E3221B](https://placehold.co/14x14/E3221B/E3221B.png) `#E3221B` | PLA Matte Scarlet Red | — |
+| `stl/second.stl` | second hand (100 mm) | ![#141414](https://placehold.co/14x14/141414/141414.png) `#141414` | PLA Matte Charcoal | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 

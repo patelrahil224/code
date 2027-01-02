@@ -4,6 +4,10 @@
 
 ![DISSONANCE render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![DISSONANCE close-up](detail.jpg) | ![DISSONANCE in a room](room.jpg) |
+
 ## Concept
 - **Analogy:** girih / Penrose tenfold order (Darb-i Imam, 1453) against the
   twelvefold order of time.
@@ -19,12 +23,12 @@ Outline ≈ 236 × 236 mm · face datum (clamp surface) at z = 3 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/gold.stl` | body | ![#C59B3A](https://placehold.co/14x14/C59B3A/C59B3A.png) `#C59B3A` | PLA Silk Gold | 1 |
-| `stl/lapis.stl` | body | ![#1D3C8C](https://placehold.co/14x14/1D3C8C/1D3C8C.png) `#1D3C8C` | PLA Matte Lapis / Marine Blue | 2 |
+| `stl/gold.stl` | body | ![#D9A441](https://placehold.co/14x14/D9A441/D9A441.png) `#D9A441` | PLA Silk Gold | 1 |
+| `stl/lapis.stl` | body | ![#1D3C8C](https://placehold.co/14x14/1D3C8C/1D3C8C.png) `#1D3C8C` | PLA Matte Marine Blue | 2 |
 | `stl/turquoise.stl` | body | ![#2BA3A0](https://placehold.co/14x14/2BA3A0/2BA3A0.png) `#2BA3A0` | PLA Matte Turquoise | 3 |
-| `stl/hour.stl` | hour hand (58 mm) | ![#F2E6C9](https://placehold.co/14x14/F2E6C9/F2E6C9.png) `#F2E6C9` | PLA Matte Ivory | — |
-| `stl/minute.stl` | minute hand (88 mm) | ![#F2E6C9](https://placehold.co/14x14/F2E6C9/F2E6C9.png) `#F2E6C9` | PLA Matte Ivory | — |
-| `stl/second.stl` | second hand (92 mm) | ![#C59B3A](https://placehold.co/14x14/C59B3A/C59B3A.png) `#C59B3A` | PLA Silk Gold (optional) | — |
+| `stl/hour.stl` | hour hand (58 mm) | ![#FBF3E0](https://placehold.co/14x14/FBF3E0/FBF3E0.png) `#FBF3E0` | PLA Matte Ivory White | — |
+| `stl/minute.stl` | minute hand (88 mm) | ![#FBF3E0](https://placehold.co/14x14/FBF3E0/FBF3E0.png) `#FBF3E0` | PLA Matte Ivory White | — |
+| `stl/second.stl` | second hand (92 mm) | ![#D9A441](https://placehold.co/14x14/D9A441/D9A441.png) `#D9A441` | PLA Silk Gold | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 

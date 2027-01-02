@@ -4,13 +4,19 @@
 
 ![ASTROLABE render](render.png)
 
+| Up close | In a room |
+|---|---|
+| ![ASTROLABE close-up](detail.jpg) | ![ASTROLABE in a room](room.jpg) |
+
 ## Concept
 - **Analogy:** an astrolabe and orrery. *Hour hand* = a sun disc on a pierced
   arm, *minute hand* = a crescent moon, *dial* = the tympan.
-- **Form:** nested stand-off rings (mater, limb with 72 graduations, pierced
-  rete with star pointers). The tympan has almucantar-like arcs (TRIZ 7,
+- **Form:** nested stand-off rings: mater, limb with 72 graduations and Roman
+  hours as a flush dark inlay, and a pierced rete whose star pointers are
+  tendrils growing out of the ecliptic ring, all curling the same way round
+  (mirrored pairs read as a face). The tympan has almucantar-like arcs (TRIZ 7,
   *Nesting*).
-- **Palette:** antique brass / bronze PLA, a dark-blue tympan.
+- **Palette:** silk gold and bronze on a dark-blue tympan, silver moon hand.
 
 **Methods used:** Astronomy: astrolabe mater / tympan / rete · TRIZ 7 Nesting (stacked instrument layers) · Sun & moon hands (orrery analogy) · Roman numerals engraved on the limb
 
@@ -19,12 +25,13 @@ Outline ≈ 236 × 252 mm · face datum (clamp surface) at z = 3 mm.
 
 | Part | Role | Colour | Suggested filament | AMS |
 |---|---|---|---|---|
-| `stl/mater.stl` | body | ![#B08D57](https://placehold.co/14x14/B08D57/B08D57.png) `#B08D57` | PLA Silk Bronze / Antique Brass | 1 |
-| `stl/tympan.stl` | body | ![#1C2B4A](https://placehold.co/14x14/1C2B4A/1C2B4A.png) `#1C2B4A` | PLA Matte Dark Blue | 2 |
-| `stl/rete.stl` | body | ![#C9A45C](https://placehold.co/14x14/C9A45C/C9A45C.png) `#C9A45C` | PLA Silk Gold (separate print, glued) | — |
-| `stl/hour.stl` | hour hand (62 mm) | ![#D4AF37](https://placehold.co/14x14/D4AF37/D4AF37.png) `#D4AF37` | PLA Silk Gold | — |
-| `stl/minute.stl` | minute hand (90 mm) | ![#D9D9D9](https://placehold.co/14x14/D9D9D9/D9D9D9.png) `#D9D9D9` | PLA Silk Silver | — |
-| `stl/second.stl` | second hand (92 mm) | ![#D4AF37](https://placehold.co/14x14/D4AF37/D4AF37.png) `#D4AF37` | PLA Silk Gold (optional) | — |
+| `stl/mater.stl` | body | ![#C79A4E](https://placehold.co/14x14/C79A4E/C79A4E.png) `#C79A4E` | PLA Silk Gold / Bronze | 1 |
+| `stl/tympan.stl` | body | ![#1B2D55](https://placehold.co/14x14/1B2D55/1B2D55.png) `#1B2D55` | PLA Matte Dark Blue | 2 |
+| `stl/rete.stl` | body | ![#E2BC68](https://placehold.co/14x14/E2BC68/E2BC68.png) `#E2BC68` | PLA Silk Gold | 3 |
+| `stl/marks.stl` | body | ![#1B2D55](https://placehold.co/14x14/1B2D55/1B2D55.png) `#1B2D55` | PLA Matte Dark Blue | 2 |
+| `stl/hour.stl` | hour hand (62 mm) | ![#E8C468](https://placehold.co/14x14/E8C468/E8C468.png) `#E8C468` | PLA Silk Gold | — |
+| `stl/minute.stl` | minute hand (90 mm) | ![#E3E5E8](https://placehold.co/14x14/E3E5E8/E3E5E8.png) `#E3E5E8` | PLA Silk Silver | — |
+| `stl/second.stl` | second hand (92 mm) | ![#E8C468](https://placehold.co/14x14/E8C468/E8C468.png) `#E8C468` | PLA Silk Gold | — |
 | `stl/foot.stl` | stand-off foot ×2 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 | `stl/foot_key.stl` | stand-off foot ×1 | ![#888888](https://placehold.co/14x14/888888/888888.png) `#888888` | any PLA | — |
 

@@ -36,6 +36,7 @@ module wedge(h) {
         translate([0, 0, BASE]) linear_extrude(top(h) - BASE) wedge2d(h);
         grid_engrave(h);
         movement_cut(FACE_Z, pocket = false);
+        feet_sockets(48, 3, 15);      // the pegs are longer than the base is thick
     }
 }
 module hub() {
@@ -48,7 +49,7 @@ module base() {
     difference() {
         linear_extrude(BASE) outline2d();
         movement_cut(FACE_Z, pocket = false);
-        feet_sockets(48, 3, 30);
+        feet_sockets(48, 3, 15);      // mid-wedge: under a gap the socket would show through
     }
 }
 module tint_part(t) {
