@@ -18,7 +18,7 @@ sys.path.insert(0, str(HOME / "lib"))
 import furniture as F        # noqa: E402
 import kit as k              # noqa: E402
 import parts as P            # noqa: E402
-from assembly import mat, rot, rotz, Build, FLIP      # noqa: E402,F401
+from assembly import mat, rotz, Build      # noqa: E402
 from params import *         # noqa: E402,F401,F403
 
 TMP = Path(os.environ.get("HOLM_TMP", tempfile.gettempdir())) / "holm_render"
@@ -113,13 +113,13 @@ def shelf_props(p):
 def s_living():
     wy = 0.30
     sh = Placed(F.shelf(), -0.72, wy - 0.2155)
-    ct = Placed(F.coffee_table(), 0.62, -0.92)
+    ct = Placed(F.coffee_table(), 0.60, -0.74)
     la = Placed(F.lamp_stand(h=1500), 1.42, -0.18, rz=180)
     st = Placed(F.side_table(), -1.62, -0.35, rz=25)
     top = boards(ct, "round top")[0]
     zt = top.hi[2]
     return dict(pieces=[sh, ct, la, st], room="room", wall_y=wy, wall="#D8CFC0",
-                props=shelf_props(sh) + [pendant(la, r=0.15, drop=0.30), dict(type="rug", x=0.45, y=-0.95, w=2.1, d=1.5, color="#B9AD99"),
+                props=shelf_props(sh) + [pendant(la, r=0.15, drop=0.30), dict(type="rug", x=0.45, y=-0.86, w=2.1, d=1.5, color="#B9AD99"),
                                          on(ct, "bowl", -120, 70, zt, r=0.13), on(ct, "stack", 130, -20, zt, n=2, seed=7), on(ct, "mug", -20, -170, zt),
                                          dict(type="art", x=0.24, y=wy, z=1.42, w=0.52, h=0.72), dict(type="plant", x=1.95, y=-0.02, z=0, h=0.85, pot=0.14, n=34, seed=3),
                                          on(st, "vase", 10, 20, 480, h=0.2, r=0.055, color="#EDE6DA", branch=dict(h=0.34, seed=8)), on(st, "mug", 90, -90, 480, color="#C96A48")],
@@ -130,11 +130,11 @@ def s_work():
     wy = 0.30
     de = Placed(F.desk(), -0.25, wy - 0.315)
     dr = Placed(open_drawer(F.drawers(), 2, 130), 0.66, wy - 0.24)
-    ws = Placed(F.wall_shelf(z=1120, h=860), -0.25, wy - 0.045)
+    ws = Placed(F.wall_shelf(z=1120, h=860), -0.02, wy - 0.045)
     md = Placed(F.mini_drawers(), -0.62, wy - 0.215, 0.740)
     b = boards(ws, "shelf board")
     wsz = [i.hi[2] for i in b]
-    ws.b.on_post(P.cup(), (290, 0, 1510), 270)
+    ws.b.on_post(P.cup(), (290, 0, 1650), 270)
     return dict(pieces=[de, dr, ws, md], room="room", wall_y=wy, wall="#C9CFC6", window_x=-2.3,
                 props=[on(de, "laptop", 60, -60, 740, rz=0.06), on(de, "mug", 330, -90, 740, color="#C96A48"), on(de, "stack", 430, 120, 740, n=3, seed=3),
                        on(de, "vase", 250, 190, 740, h=0.17, r=0.05, branch=dict(h=0.30, seed=6)),
@@ -151,7 +151,6 @@ def s_hall():
     cr = Placed(F.coat_rack(), -0.62, wy - 0.27)
     be = Placed(F.bench(), 0.66, wy - 0.20)
     la = Placed(F.ladder(), 1.62, wy - 0.345)
-    z = 1620 - 33 + 15 + 14
     zr = 1620 - 33 + 15
     R = sorted(rungs(la), key=lambda q: q[2])
     lean = np.radians(11)
@@ -186,7 +185,7 @@ def s_kitchen():
                                      on(ws, "plant", 200, -130, wz[2], h=0.24, pot=0.055, n=18, seed=6), on(ws, "bottle", -260, -130, wz[2], color="#D9CDBB", glass=False),
                                      on(ca, "stack", -60, 20, 920, n=3, seed=6), on(ca, "vase", 130, 30, 920, h=0.22, r=0.065, color="#EDE6DA", branch=dict(h=0.36, seed=12)),
                                      on(ca, "bowl", 0, 0, cf, r=0.11, h=0.07, fruit=False, color="#C96A48"), on(ca, "jar", 110, 60, cf), on(ca, "basket", 0, 0, cl, w=0.34, d=0.25, h=0.16)],
-                cam=dict(loc=(0.75, -3.55, 1.35), target=(0.15, 0, 0.93), lens=38, straight=True), res=(1800, 1200))
+                cam=dict(loc=(0.72, -3.95, 1.40), target=(0.15, 0, 1.03), lens=38, straight=True), res=(1800, 1200))
 
 
 def studio(name, az=-28, el=13, lens=70, props=None, build=None, fill=0.80, top=None, **kw):
@@ -311,7 +310,7 @@ def s_parts():
     cat = {p.name: p for p in P.catalogue()}
     d, r, u = view_axes()
     up = np.array([-r[1], r[0], 0.0])               # on the table, away from the viewer
-    W, x_gap = 1500.0, 30.0
+    W = 1500.0
     b, labels, y = Build("parts", "", ""), [], 0.0
     for title, row in GROUPS:
         q = []

@@ -99,7 +99,6 @@ def shelf(w=1000, d=300, h=1650, levels=4, t=18, anchor=True, brace=False):
             b.lock(P.anchor(), mat(t=(s * px, py, z2 - 110)), side=s)
     if brace:
         # one diagonal in the plane of the back posts
-        run = 2 * px - np.sqrt(2) * 2 * P.BRACE0
         za = z1 + 130
         R1 = rotz(-90)
         b.lock(P.brace(), mat(R1, (-px, py, za)), side=-1)

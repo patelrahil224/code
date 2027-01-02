@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 import functools
 import numpy as np
 import manifold3d as mf
-from shapely.affinity import rotate, translate
+from shapely.affinity import translate
 from shapely.geometry import Point, Polygon, box as rect, LineString
 from shapely.ops import unary_union
 
@@ -164,7 +164,7 @@ def yz(poly, origin, u_dir):
 def key_in_seat(origin, u_dir, side=1):
     """4x4 placement of a KEY in a seat (origin on the bore axis, in y/z)."""
     c, s = u_dir
-    U, V, X = np.array([0, c, s]), np.array([0, -s, c]), np.array([1.0, 0, 0])
+    U, X = np.array([0, c, s]), np.array([1.0, 0, 0])
     ez = X * _es[0] * side + U * _es[1]
     ex = X * _ef[0] * side + U * _ef[1]
     ey = np.cross(ez, ex)

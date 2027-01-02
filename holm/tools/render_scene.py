@@ -130,7 +130,6 @@ def wood(name, light, dark, lamella=0.0, rough=0.5, scale=1.0, ply=False):
     g.link(col, hsv.inputs["Color"])
     out = hsv.outputs["Color"]
     if ply:          # veneer layers on the edges
-        geo = g.new("ShaderNodeNewGeometry")
         st = g.math("PINGPONG", g.math("MULTIPLY", z, 1000 / 1.3), 1.0)
         edge = g.new("ShaderNodeTexCoord").outputs["Normal"]
         es = g.new("ShaderNodeSeparateXYZ")
@@ -634,32 +633,33 @@ def p_shoes(x, y, z, color="#EDE8DE", rz=0.0, **_):
     """A simple pair of slip-ons, toes towards -y."""
     up = fabric("shoe", color, 1500, 0.3)
     sole = principled("sole", "#F4F1EA", rough=0.7)
+    dark = principled("lining", "#3B3732", rough=0.95)
+    n, m = 48, 24
+    ts = [0.5 - 0.5 * math.cos(math.pi * j / n) for j in range(n + 1)]          # dense at toe and heel
+
+    def half_width(t):
+        ends = max(0.0, 1 - (2 * t - 1) ** 6) ** 0.5                            # rounded toe and heel
+        return 0.046 * ends * (1 - 0.20 * math.sin(math.pi * max(0.0, t - 0.35) / 0.65))
     for s in (-1, 1):
         R = Matrix.Translation((x, y, z)) @ Matrix.Rotation(rz, 4, "Z") @ Matrix.Translation((s * 0.055, 0, 0))
-
-        def outline(t, k=1.0):           # half width along the foot, t 0 toe .. 1 heel
-            return k * (0.046 * math.sin(math.pi * min(1, t * 0.93 + 0.055)) ** 0.42 * (1 - 0.20 * math.sin(math.pi * max(0, t - 0.35) / 0.65)))
-        n, m = 30, 24
         for part, mat in (("sole", sole), ("upper", up)):
             v, f = [], []
-            for j in range(n + 1):
-                t = j / n
-                py = -0.135 + 0.27 * t
-                hw = outline(t, 1.05 if part == "sole" else 1.0)
-                top = 0.024 if part == "sole" else 0.024 + 0.030 + 0.040 * min(1, max(0, (t - 0.18) / 0.35))
+            for t in ts:
+                py, hw = -0.135 + 0.27 * t, max(1e-4, half_width(t) * (1.05 if part == "sole" else 1.0))
+                close = min(1.0, hw / 0.018)
+                top = 0.024 if part == "sole" else 0.024 + close * (0.030 + 0.040 * min(1, max(0, (t - 0.18) / 0.35)))
                 for i in range(m + 1):
                     a = math.pi * i / m
-                    if part == "sole":
-                        v.append(R @ Vector((hw * math.cos(a) if 0 < i < m else hw * math.cos(a), py, top * (1 if 0 < i < m else 0) * 1.0)))
-                    else:
-                        open_ = max(0.0, 1 - abs(t - 0.70) / 0.20) ** 0.5 if abs(t - 0.70) < 0.2 else 0
-                        zz = 0.02 + (top - 0.02) * math.sin(a) ** 0.62 - open_ * 0.040 * max(0, math.sin(a) - 0.72) / 0.28
-                        v.append(R @ Vector((hw * math.cos(a), py, zz)))
+                    zz = (top if 0 < i < m else 0.0) if part == "sole" else 0.02 + (top - 0.02) * math.sin(a) ** 0.62
+                    v.append(R @ Vector((hw * math.cos(a), py, zz)))
             for j in range(n):
                 for i in range(m):
-                    a = j * (m + 1) + i
-                    f.append((a, a + 1, a + m + 2, a + m + 1))
+                    q = j * (m + 1) + i
+                    f.append((q, q + 1, q + m + 2, q + m + 1))
             mesh_obj(part, v, f, mat, 50)
+        # opening
+        o = lathe([(0, 0), (0.95, 0), (1.0, -0.4)], (0, 0, 0), dark, seg=40)
+        o.matrix_world = R @ Matrix.Translation((0, 0.052, 0.0945)) @ Matrix.Diagonal((0.021, 0.046, 0.004, 1))
 
 
 def p_rug(x, y, z=0.0, w=2.0, d=1.4, color="#D8CCBA", rz=0.0, **_):

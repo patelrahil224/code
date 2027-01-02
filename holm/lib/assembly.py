@@ -1,6 +1,6 @@
 """Furniture as data: rods, boards, parts. Cut list, print list and the
 collision check all come from the same placed geometry."""
-from collections import Counter, defaultdict
+from collections import Counter
 import numpy as np
 
 import kit as k
